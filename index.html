@@ -38,6 +38,9 @@
       <button class="tab tab-quiz active" data-tab="quiz" role="tab" aria-selected="true">
         🎮 Luyện thi &amp; Chấm điểm <span class="new-pill">HOT</span>
       </button>
+      <button class="tab" data-tab="practice" role="tab" aria-selected="false">
+        ✍️ Đề mới (iPad) <span class="ipad-pill">MỚI</span>
+      </button>
       <button class="tab" data-tab="vocab" role="tab" aria-selected="false">
         🔤 Từ vựng &amp; Flashcards <span class="count-pill" id="vocabTotalCount">0</span>
       </button>
@@ -207,6 +210,36 @@
           <h3>📝 Sổ tay ôn lại các câu bé làm nhầm</h3>
           <div id="wrongReviewList" class="wrong-review-list"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB: NEW IPAD PRACTICE SHEETS -->
+    <section id="panel-practice" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-ipad">
+        <div>
+          <h2>✍️ Đề Luyện Tập Đổi Số Mới — Tối ưu thao tác trên iPad</h2>
+          <p>Đổi số &amp; câu hỏi mới hoàn toàn bám sát cấu trúc đề thi thật để bé không bị học vẹt. Bấm trực tiếp trên màn hình cảm ứng (có bàn phím số tự động &amp; chạm tay che thanh chục)!</p>
+        </div>
+      </div>
+
+      <div class="practice-toolbar">
+        <div id="practiceSheetTabs" class="filter-pills">
+          <button type="button" class="pill active" data-sheet="math">🔢 Toán đổi số (8 phần)</button>
+          <button type="button" class="pill" data-sheet="science">🔬 Khoa học mới (18 câu)</button>
+          <button type="button" class="pill" data-sheet="social">🏙️ Xã hội mới (18 câu)</button>
+        </div>
+        <div class="practice-actions-top">
+          <button id="newSheetBtn" class="btn btn-accent" type="button">🎲 Tạo đề mới (Đổi số)</button>
+          <button id="clearSheetBtn" class="btn btn-ghost" type="button">🧹 Xóa làm lại</button>
+        </div>
+      </div>
+
+      <div id="practiceResultBanner" class="practice-result-banner hidden"></div>
+
+      <div id="practiceSheetContainer" class="practice-sheet"></div>
+
+      <div class="practice-sticky-bar">
+        <button id="gradeSheetBtn" class="btn btn-start-quiz" type="button">✅ Chấm bài ngay!</button>
       </div>
     </section>
 
@@ -400,5 +433,6 @@
   <script src="data.js"></script>
   <script src="app.js"></script>
   <script src="quiz.js"></script>
+  <script src="practice.js"></script>
 </body>
 </html>

@@ -1414,6 +1414,348 @@ body {
   color: #475569;
 }
 
+/* ================= IPAD PRACTICE WORKSHEETS ================= */
+.ipad-pill {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.banner-ipad {
+  background: linear-gradient(135deg, #ecfeff 0%, #eff6ff 100%);
+  border-color: #bae6fd;
+  color: #0c4a6e;
+}
+
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.practice-actions-top {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.practice-result-banner {
+  background: linear-gradient(135deg, #fffbeb 0%, #ecfdf5 100%);
+  border: 2px solid #86efac;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.pr-stars {
+  font-size: 2.1rem;
+  letter-spacing: 3px;
+}
+
+.pr-info strong {
+  font-size: 1.15rem;
+  color: #065f46;
+}
+
+.pr-info p {
+  font-size: 0.92rem;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.practice-sheet {
+  display: grid;
+  gap: 18px;
+}
+
+.ws-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.ws-section h3 {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.ws-hint {
+  font-size: 0.9rem;
+  color: #0369a1;
+  background: #f0f9ff;
+  border-left: 4px solid #0ea5e9;
+  padding: 8px 12px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 14px;
+}
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.ws-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.ws-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ws-card {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.ws-eq-main {
+  font-size: 1.12rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ws-eq-sub {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ws-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+/* Large iPad-friendly numeric input */
+.ipad-num-input {
+  width: 72px;
+  height: 48px;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0f172a;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ipad-num-input::-webkit-outer-spin-button,
+.ipad-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ipad-num-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+}
+
+.ipad-num-input.input-correct {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.ipad-num-input.input-wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.inline-correction {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+/* Tappable Visual Ten-Rods */
+.rods-visual {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+  overflow-x: auto;
+}
+
+.rods-group {
+  display: flex;
+  gap: 6px;
+}
+
+.rod-bar {
+  width: 22px;
+  height: 76px;
+  border-radius: 6px;
+  border: 2px solid #2563eb;
+  background: repeating-linear-gradient(
+    to bottom,
+    #60a5fa 0px,
+    #60a5fa 6px,
+    #2563eb 6px,
+    #2563eb 7.5px
+  );
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.12s, filter 0.15s;
+  flex-shrink: 0;
+}
+
+.rod-bar:active {
+  transform: scale(0.94);
+}
+
+.rod-bar.covered {
+  opacity: 0.22;
+  filter: grayscale(1);
+  transform: scale(0.94);
+}
+
+.cubes-group {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+.unit-cube {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #4ade80;
+  border: 1.5px solid #16a34a;
+}
+
+/* Emoji groups */
+.emoji-groups-wrap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.emoji-group {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+}
+
+/* Touch Choice Pills for Science / Social */
+.ws-q-text {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.touch-choices {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.touch-pill {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.touch-pill:hover {
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.touch-pill.selected {
+  border-color: #2563eb;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.touch-pill.grade-correct {
+  border-color: #10b981;
+  background: #dcfce7;
+  color: #065f46;
+}
+
+.touch-pill.grade-wrong {
+  border-color: #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.ws-feedback-line {
+  margin-top: 9px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ws-feedback-line.fb-ok {
+  color: #059669;
+}
+
+.ws-feedback-line.fb-no {
+  color: #dc2626;
+}
+
+.practice-sticky-bar {
+  position: sticky;
+  bottom: 14px;
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  z-index: 15;
+}
+
+.practice-sticky-bar .btn-start-quiz {
+  padding: 15px 36px;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35);
+}
+
 /* Print Styles */
 @media print {
   .tabs-wrap,
