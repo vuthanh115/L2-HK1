@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi HK1 Lớp 2 (Starters 2) — Đáp Án & Từ Vựng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge-top">Starters 2 • Final Test 1 Review</span>
+        <h1>Ôn Thi HK1 Lớp 2</h1>
+        <p class="subtitle">Bộ đáp án chi tiết 4 môn &amp; Bảng từ vựng song ngữ Anh–Việt kèm phát âm cho bé</p>
+      </div>
+      <div class="hero-actions">
+        <button id="toggleAnswersBtn" class="btn btn-primary" type="button" aria-pressed="true">
+          <span id="toggleAnswersIcon">👁️</span>
+          <span id="toggleAnswersText">Đang hiện đáp án (Phụ huynh)</span>
+        </button>
+        <button id="printBtn" class="btn btn-ghost" type="button" title="In trang hiện tại">
+          🖨️ In tài liệu
+        </button>
+      </div>
+    </div>
+
+    <div class="container pdf-bar" id="pdfBar" aria-label="Mở đề gốc PDF">
+      <!-- Rendered by JS -->
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Chọn môn học">
+    <div class="container tabs" id="mainTabs" role="tablist">
+      <button class="tab active" data-tab="vocab" role="tab" aria-selected="true">
+        🔤 Từ vựng &amp; Flashcards <span class="count-pill" id="vocabTotalCount">0</span>
+      </button>
+      <button class="tab" data-tab="math" role="tab" aria-selected="false">
+        🔢 Math (15 bài)
+      </button>
+      <button class="tab" data-tab="science" role="tab" aria-selected="false">
+        🔬 Science (7 phần)
+      </button>
+      <button class="tab" data-tab="social" role="tab" aria-selected="false">
+        🏙️ Social Studies (6 phần)
+      </button>
+      <button class="tab" data-tab="listening" role="tab" aria-selected="false">
+        🎧 Listening &amp; Audio
+      </button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: VOCABULARY & FLASHCARDS -->
+    <section id="panel-vocab" class="tab-panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="filter-pills" id="vocabSubjectFilters">
+          <button class="pill active" data-subject="all">Tất cả</button>
+          <button class="pill" data-subject="math">Math</button>
+          <button class="pill" data-subject="science">Science</button>
+          <button class="pill" data-subject="social">Social Studies</button>
+          <button class="pill" data-subject="listening">Listening</button>
+          <button class="pill pill-star" data-subject="review">⭐ Cần ôn thêm (<span id="reviewCount">0</span>)</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input
+            id="vocabSearch"
+            class="search-input"
+            type="search"
+            placeholder="Tìm từ tiếng Anh hoặc tiếng Việt..."
+            aria-label="Tìm từ vựng"
+          />
+          <div class="view-switch" role="group" aria-label="Chế độ xem từ vựng">
+            <button id="viewTableBtn" class="switch-btn active" type="button">📋 Bảng tra cứu</button>
+            <button id="viewCardBtn" class="switch-btn" type="button">🃏 Thẻ Flashcard</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-card" id="vocabProgressCard">
+        <div class="progress-info">
+          <span>🎯 Tiến độ thuộc từ của bé: <strong id="masteredText">0 / 0</strong></span>
+          <button id="resetProgressBtn" class="link-btn" type="button">Đặt lại tiến độ</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="masteredBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div id="vocabTableView" class="vocab-table-wrap">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Môn</th>
+              <th>Tiếng Anh</th>
+              <th>Nghĩa tiếng Việt</th>
+              <th>Mẹo nhớ / Ngữ cảnh trong đề</th>
+              <th class="col-actions">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="vocabTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Flashcard View -->
+      <div id="vocabCardView" class="flashcard-stage hidden">
+        <div class="flashcard-meta">
+          <span id="cardCounter">Thẻ 1 / 1</span>
+          <div class="card-meta-actions">
+            <button id="shuffleCardsBtn" class="btn btn-sm btn-ghost" type="button">🔀 Trộn thẻ</button>
+            <button id="speakCardBtn" class="btn btn-sm btn-accent" type="button">🔊 Nghe phát âm</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrapper">
+          <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Bấm để lật thẻ từ vựng">
+            <div class="flashcard-face flashcard-front">
+              <span class="card-subject-tag" id="cardSubjectTag">SCIENCE</span>
+              <div class="card-word" id="cardWord">helmet</div>
+              <p class="card-hint">👆 Bấm vào thẻ (hoặc phím Space) để lật xem nghĩa</p>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="card-subject-tag" id="cardSubjectTagBack">SCIENCE</span>
+              <div class="card-meaning" id="cardMeaning">mũ bảo hiểm</div>
+              <p class="card-note" id="cardNote">Đội khi đi xe đạp để bảo vệ đầu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button id="prevCardBtn" class="btn btn-ghost" type="button">⬅️ Thẻ trước</button>
+          <button id="markReviewBtn" class="btn btn-warn" type="button">⭐ Cần ôn thêm</button>
+          <button id="markKnownBtn" class="btn btn-success" type="button">✅ Bé đã thuộc</button>
+          <button id="nextCardBtn" class="btn btn-primary" type="button">Thẻ sau ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATH -->
+    <section id="panel-math" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-math">
+        <div>
+          <h2>🔢 Đáp án chi tiết — Maths 2</h2>
+          <p>Trọn bộ 15 bài ôn tập phép trừ, phép nhân cơ bản, gia đình số và dãy số. Bấm vào từng ô đáp án để ẩn/hiện khi bé tự làm!</p>
+        </div>
+      </div>
+      <div id="mathContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 3: SCIENCE -->
+    <section id="panel-science" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-science">
+        <div>
+          <h2>🔬 Đáp án chi tiết — Science 2</h2>
+          <p>2 chủ đề chính: Sức khỏe &amp; An toàn (Health &amp; Habits) và Vật chất (Matter: Solid, Liquid, Gas). Các câu có nhãn <strong>⚠️ Câu bẫy</strong> là nơi bé hay chọn nhầm nhất.</p>
+        </div>
+      </div>
+      <div id="scienceContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 4: SOCIAL STUDIES -->
+    <section id="panel-social" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-social">
+        <div>
+          <h2>🏙️ Đáp án chi tiết — Social Studies 2</h2>
+          <p>3 chủ đề chính: Thành phố vs Nông thôn, Khu phố &amp; Hàng xóm tốt, Nguyên liệu thô &amp; Sản phẩm chế biến.</p>
+        </div>
+      </div>
+
+      <!-- Quick Comparison Cheat Sheet -->
+      <div class="cheatsheet-grid">
+        <div class="cheat-card">
+          <h3>🏙️ The City vs 🌾 The Country</h3>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Đặc điểm</th><th>The City (Thành phố)</th><th>The Country (Nông thôn)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nhà ở</td><td>live <strong>close together</strong></td><td>live <strong>far apart</strong></td></tr>
+              <tr><td>Nơi làm việc</td><td>work <strong>indoors</strong> (offices, computers)</td><td>work <strong>outdoors</strong> (farms)</td></tr>
+              <tr><td>Phương tiện</td><td><strong>taxis</strong>, <strong>subway</strong> (underground)</td><td>cars, trucks, <strong>tractors</strong></td></tr>
+              <tr><td>Hoạt động</td><td>Office workers use computers</td><td><strong>raise</strong> animals, <strong>grow</strong> vegetables</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🌿 Raw Materials vs 🏭 Manufactured Products</h3>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Raw materials (Nguyên liệu thô)</th><th>Manufactured products (Đã chế biến)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Có sẵn trong tự nhiên (<em>found in nature</em>)</td><td>Làm ra tại nhà máy (<em>factory</em>) từ nguyên liệu thô</td></tr>
+              <tr><td>Bông (cotton), gỗ (wood), quả cam (orange), cừu, trái cây, kim loại</td><td>Hộp sữa (milk), cá hộp, khăn len, sợi bông (cotton thread), phô mai</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="socialContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 5: LISTENING -->
+    <section id="panel-listening" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-listening">
+        <div>
+          <h2>🎧 Đáp án chi tiết — Listening 2 &amp; Audio</h2>
+          <p>Đáp án đã được kiểm tra chính xác theo file audio gốc. Phụ huynh có thể chỉnh tốc độ nghe chậm hơn (0.85x) nếu bé mới tập nghe lần đầu.</p>
+        </div>
+      </div>
+
+      <div class="audio-player-card">
+        <div class="audio-header">
+          <strong>🎵 File nghe chính thức: Listening 2 - Review for Final Test 1</strong>
+          <div class="speed-controls" aria-label="Tốc độ phát audio">
+            <span>Tốc độ:</span>
+            <button class="speed-btn" data-rate="0.85" type="button">0.85x (Chậm)</button>
+            <button class="speed-btn active" data-rate="1" type="button">1.0x (Chuẩn)</button>
+            <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
+          </div>
+        </div>
+        <audio id="listeningAudio" controls preload="metadata">
+          <source src="Listening%202%20-%20Audio%20-%20Review%20for%20Final%20Test%201%20-%202026.mp3" type="audio/mpeg" />
+          Trình duyệt của bạn không hỗ trợ phát audio.
+        </audio>
+      </div>
+
+      <div id="listeningContent" class="answer-sections"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>📚 Bộ tài liệu ôn thi HK1 Lớp 2 (Starters 2) — Chúc bé ôn tập thật vui và thi đạt điểm cao! 🌟</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
