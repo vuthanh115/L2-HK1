@@ -69,11 +69,26 @@
       )
       .join("");
 
+    const ipadQuickButtons = `
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="mathB">🔢 Làm Math B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceB">🔬 Làm Science B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialB">🏙️ Làm Social B trên iPad</button>
+    `;
+
     bar.innerHTML =
       `<div class="pdf-row"><span class="pdf-label">📄 Đề gốc PDF:</span>${origLinks}</div>` +
       (mockLinks
         ? `<div class="pdf-row"><span class="pdf-label">✨ Đề thi thử mới (In ra giấy):</span>${mockLinks}</div>`
-        : "");
+        : "") +
+      `<div class="pdf-row"><span class="pdf-label">📱 Làm Đề thi thử mới trên iPad:</span>${ipadQuickButtons}</div>`;
+
+    bar.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof window.openIpadPracticeSheet === "function") {
+          window.openIpadPracticeSheet(btn.dataset.openSheet);
+        }
+      });
+    });
   }
 
   // --- Tabs ---
