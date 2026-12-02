@@ -8,8 +8,21 @@
     socialData: null,
     selections: {}, // { questionKey: selectedValue }
     ticks: {}, // { tickKey: boolean }
+    listenRate: 0.85,
     graded: false
   };
+
+  function speakListening(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt không hỗ trợ đọc giọng tiếng Anh tự động.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = practiceState.listenRate;
+    window.speechSynthesis.speak(utter);
+  }
 
   function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -779,6 +792,179 @@
     bindTickCards(container);
   }
 
+  // ==================== PAPER B: LISTENING (4 PHẦN + GIỌNG ĐỌC TIẾNG ANH) ====================
+  function renderListeningPaperB(container) {
+    const p1 = [
+      { id: "lb1_0", num: 1, speak: "Number one. Cake. Cake.", opts: [{ val: "cake", icon: "🎂" }, { val: "lake", icon: "🏞️" }, { val: "bike", icon: "🚲" }], ans: "cake" },
+      { id: "lb1_1", num: 2, speak: "Number two. Bus. Bus.", opts: [{ val: "bus", icon: "🚌" }, { val: "cup", icon: "☕" }, { val: "sun", icon: "☀️" }], ans: "bus" },
+      { id: "lb1_2", num: 3, speak: "Number three. Bone. Bone.", opts: [{ val: "stone", icon: "🪨" }, { val: "bone", icon: "🦴" }, { val: "cone", icon: "🍦" }], ans: "bone" },
+      { id: "lb1_3", num: 4, speak: "Number four. Whale. Whale.", opts: [{ val: "snail", icon: "🐌" }, { val: "train", icon: "🚂" }, { val: "whale", icon: "🐋" }], ans: "whale" },
+      { id: "lb1_4", num: 5, speak: "Number five. Rose. Rose.", opts: [{ val: "rose", icon: "🌹" }, { val: "nose", icon: "👃" }, { val: "hose", icon: "🚿" }], ans: "rose" },
+      { id: "lb1_5", num: 6, speak: "Number six. Pot. Pot.", opts: [{ val: "hat", icon: "👒" }, { val: "bat", icon: "🏏" }, { val: "pot", icon: "🍲" }], ans: "pot" }
+    ];
+
+    const p2Audio = [
+      { num: 1, text: "Number one. The boy rides his red bike in the park." },
+      { num: 2, text: "Number two. A little bee flies to a yellow flower." },
+      { num: 3, text: "Number three. The happy duck swims in the blue pond." },
+      { num: 4, text: "Number four. My family eats dinner together at home." },
+      { num: 5, text: "Number five. The cat sleeps on a soft pillow." },
+      { num: 6, text: "Number six. Two friends play soccer on the green grass." }
+    ];
+
+    const p2Pics = [
+      { id: "lb2_0", icon: "🦆🌊", cap: "Duck swimming in pond", ans: "3" },
+      { id: "lb2_1", icon: "🚴🌳", cap: "Boy riding a bike", ans: "1" },
+      { id: "lb2_2", icon: "🐱🛏️", cap: "Cat sleeping on pillow", ans: "5" },
+      { id: "lb2_3", icon: "🐝🌼", cap: "Bee flying to flower", ans: "2" },
+      { id: "lb2_4", icon: "⚽👧👦", cap: "Friends playing soccer", ans: "6" },
+      { id: "lb2_5", icon: "👨‍👩‍👧🍽️", cap: "Family eating dinner", ans: "4" }
+    ];
+
+    const p3 = [
+      { id: "lb3_0", q: "1. Who gave Ben a new pet? Aunt", suffix: "", speak: "Question one. Hi Ben! Who gave you this cute pet? My Aunt Maya. M, A, Y, A. Maya.", ans: "maya" },
+      { id: "lb3_1", q: "2. What kind of pet is it? a", suffix: "", speak: "Question two. What kind of pet is it? It is a little puppy! A puppy.", ans: "puppy|dog" },
+      { id: "lb3_2", q: "3. How old is the pet?", suffix: "years old", speak: "Question three. How old is your puppy? He is two years old. Two.", ans: "2|two" },
+      { id: "lb3_3", q: "4. What color is the pet?", suffix: "", speak: "Question four. What color is he? He is brown. Brown.", ans: "brown" },
+      { id: "lb3_4", q: "5. What does it like to eat?", suffix: "", speak: "Question five. What does your puppy like to eat? He loves to eat fish! Fish.", ans: "fish" }
+    ];
+
+    const colors = [
+      { name: "blue", hex: "#3b82f6" },
+      { name: "red", hex: "#ef4444" },
+      { name: "orange", hex: "#f97316" },
+      { name: "yellow", hex: "#eab308" },
+      { name: "brown", hex: "#92400e" },
+      { name: "green", hex: "#22c55e" }
+    ];
+
+    const p4 = [
+      { id: "lb4_0", item: "1. 🐦🌳 The bird in the tree", speak: "Number one. Look at the bird in the tree. Color the bird blue. Blue.", ans: "blue" },
+      { id: "lb4_1", item: "2. ⚽🌿 The ball on the grass", speak: "Number two. Can you see the ball on the grass? Color the ball red. Red.", ans: "red" },
+      { id: "lb4_2", item: "3. 🐟🌊 The fish in the pond", speak: "Number three. Look at the fish swimming in the pond. Color the fish orange. Orange.", ans: "orange" },
+      { id: "lb4_3", item: "4. 🌼🪑 The flower next to the bench", speak: "Number four. Find the flower next to the bench. Color the flower yellow. Yellow.", ans: "yellow" },
+      { id: "lb4_4", item: "5. 🐕🚪 The dog near the gate", speak: "Number five. Now look at the dog near the gate. Color the dog brown. Brown.", ans: "brown" }
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note">🎧 <strong>Đề thi thử Listening B (4 phần)</strong> — Khớp 100% với file <em>Mock-Test-1-Listening-2.pdf</em>! Bấm từng nút <strong>🔊 Nghe</strong> để máy đọc tiếng Anh chuẩn cho bé làm ngay trên iPad.</div>
+
+      <div class="listen-speed-bar">
+        <strong>🎚️ Tốc độ giọng đọc tiếng Anh:</strong>
+        <div class="filter-pills" id="listenRatePills">
+          <button type="button" class="pill ${practiceState.listenRate === 0.72 ? "active" : ""}" data-lrate="0.72">🐢 Chậm (0.72x)</button>
+          <button type="button" class="pill ${practiceState.listenRate === 0.85 ? "active" : ""}" data-lrate="0.85">⭐ Vừa (0.85x)</button>
+          <button type="button" class="pill ${practiceState.listenRate === 1 ? "active" : ""}" data-lrate="1">🚀 Chuẩn (1.0x)</button>
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 1: Listen and tap the correct picture. (Nghe và chạm chọn đúng hình)</h3>
+        <div class="ws-grid">
+          ${p1.map((item) => {
+            const sel = practiceState.selections[item.id] || "";
+            return `
+              <div class="ws-card ws-row-choice">
+                <div class="listen-q-head">
+                  <strong>Câu ${item.num}</strong>
+                  <button type="button" class="listen-play-btn" data-speak-text="${item.speak}">🔊 Nghe câu ${item.num}</button>
+                </div>
+                <div class="touch-choices listen-pic-choices" data-choice-key="${item.id}" data-expected="${item.ans}">
+                  ${item.opts.map((o) => `
+                    <button type="button" class="touch-pill ${sel === o.val ? "selected" : ""}" data-val="${o.val}" aria-label="${o.val}">
+                      <span>${o.icon}</span>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 2: Listen and choose the number (1–6) for each picture.</h3>
+        <div class="ws-card" style="margin-bottom:14px;">
+          <div style="font-weight:800;margin-bottom:8px;">🎧 Bấm nghe từng câu mô tả (1 → 6):</div>
+          <div class="filter-pills">
+            ${p2Audio.map((a) => `
+              <button type="button" class="listen-play-btn" data-speak-text="${a.text}">🔊 Câu ${a.num}</button>
+            `).join("")}
+            <button type="button" class="listen-play-btn" data-speak-text="${p2Audio.map((a) => a.text).join(" ... ")}">▶️ Nghe cả 6 câu</button>
+          </div>
+        </div>
+        <div class="ws-grid">
+          ${p2Pics.map((pic) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text" style="font-size:1.35rem;">${pic.icon} <span style="font-size:0.95rem;color:#475569;">(${pic.cap})</span></div>
+              ${choicePillsHtml(pic.id, ["1", "2", "3", "4", "5", "6"], pic.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 3: Listen and write a word or a number. (Nghe hội thoại về Ben &amp; thú cưng)</h3>
+        <div class="ws-list">
+          ${p3.map((item) => `
+            <div class="ws-card">
+              <div class="listen-q-head">
+                <span class="ws-q-text" style="margin:0;">${item.q}</span>
+                <button type="button" class="listen-play-btn" data-speak-text="${item.speak}">🔊 Nghe câu này</button>
+              </div>
+              <div class="ws-inline" style="flex-wrap:wrap;">
+                <input class="ipad-text-input" type="text" data-expected-text="${item.ans}" placeholder="Nhập từ/số..." autocomplete="off" autocapitalize="off" />
+                ${item.suffix ? `<span>${item.suffix}</span>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 4: Listen and tap the right color! (Nghe và chạm chọn màu tô cho từng vật)</h3>
+        <div class="ws-list">
+          ${p4.map((item) => {
+            const sel = practiceState.selections[item.id] || "";
+            return `
+              <div class="ws-card ws-row-choice">
+                <div class="listen-q-head">
+                  <span class="ws-q-text" style="margin:0;">${item.item}</span>
+                  <button type="button" class="listen-play-btn" data-speak-text="${item.speak}">🔊 Nghe tô màu</button>
+                </div>
+                <div class="touch-choices color-swatch-row" data-choice-key="${item.id}" data-expected="${item.ans}">
+                  ${colors.map((c) => `
+                    <button type="button" class="touch-pill ${sel === c.name ? "selected" : ""}" data-val="${c.name}">
+                      <span class="color-dot" style="background:${c.hex};"></span>${c.name}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-speak-text]").forEach((btn) => {
+      btn.addEventListener("click", () => speakListening(btn.dataset.speakText));
+    });
+
+    container.querySelectorAll("#listenRatePills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        practiceState.listenRate = parseFloat(pill.dataset.lrate);
+        container.querySelectorAll("#listenRatePills .pill").forEach((p) =>
+          p.classList.toggle("active", p === pill)
+        );
+      });
+    });
+
+    bindChoicePills(container);
+  }
+
   // ==================== RANDOMIZED RENDERERS ====================
   function renderMathWorksheet(container, d) {
     container.innerHTML = `
@@ -1003,6 +1189,8 @@
       renderSciencePaperB(container);
     } else if (practiceState.activeSheet === "socialB") {
       renderSocialPaperB(container);
+    } else if (practiceState.activeSheet === "listeningB") {
+      renderListeningPaperB(container);
     } else if (practiceState.activeSheet === "math") {
       if (!practiceState.mathData) practiceState.mathData = generateMathSheet();
       renderMathWorksheet(container, practiceState.mathData);
@@ -1038,6 +1226,30 @@
         const corr = document.createElement("span");
         corr.className = "inline-correction";
         corr.textContent = `→ ${expected}`;
+        input.insertAdjacentElement("afterend", corr);
+      }
+    });
+
+    // 1b. Text inputs (Listening B Part 3)
+    container.querySelectorAll(".ipad-text-input").forEach((input) => {
+      total++;
+      const accepted = String(input.dataset.expectedText)
+        .toLowerCase()
+        .split("|")
+        .map((s) => s.trim());
+      const val = String(input.value).trim().toLowerCase();
+      const nextEl = input.nextElementSibling;
+      if (nextEl && nextEl.classList.contains("inline-correction")) nextEl.remove();
+
+      input.classList.remove("input-correct", "input-wrong");
+      if (val && accepted.includes(val)) {
+        correct++;
+        input.classList.add("input-correct");
+      } else {
+        input.classList.add("input-wrong");
+        const corr = document.createElement("span");
+        corr.className = "inline-correction";
+        corr.textContent = `→ ${accepted[0]}`;
         input.insertAdjacentElement("afterend", corr);
       }
     });
@@ -1110,7 +1322,7 @@
   function clearCurrentSheet() {
     practiceState.graded = false;
     const container = document.getElementById("practiceSheetContainer");
-    container.querySelectorAll(".ipad-num-input").forEach((input) => {
+    container.querySelectorAll(".ipad-num-input, .ipad-text-input").forEach((input) => {
       input.value = "";
       input.classList.remove("input-correct", "input-wrong");
       const nextEl = input.nextElementSibling;

@@ -73,6 +73,7 @@
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="mathB">🔢 Làm Math B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceB">🔬 Làm Science B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialB">🏙️ Làm Social B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningB">🎧 Làm Listening B trên iPad</button>
     `;
 
     bar.innerHTML =
