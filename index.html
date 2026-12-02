@@ -35,7 +35,10 @@
 
   <nav class="tabs-wrap" aria-label="Chọn môn học">
     <div class="container tabs" id="mainTabs" role="tablist">
-      <button class="tab active" data-tab="vocab" role="tab" aria-selected="true">
+      <button class="tab tab-quiz active" data-tab="quiz" role="tab" aria-selected="true">
+        🎮 Luyện thi &amp; Chấm điểm <span class="new-pill">HOT</span>
+      </button>
+      <button class="tab" data-tab="vocab" role="tab" aria-selected="false">
         🔤 Từ vựng &amp; Flashcards <span class="count-pill" id="vocabTotalCount">0</span>
       </button>
       <button class="tab" data-tab="math" role="tab" aria-selected="false">
@@ -54,8 +57,161 @@
   </nav>
 
   <main class="container main-content">
+    <!-- TAB 0: INTERACTIVE QUIZ & REWARDS -->
+    <section id="panel-quiz" class="tab-panel active" role="tabpanel">
+      <!-- Setup Screen -->
+      <div id="quizSetupScreen" class="quiz-setup">
+        <div class="trophy-shelf">
+          <div class="trophy-stat">
+            <span class="trophy-icon">⭐</span>
+            <div>
+              <div class="trophy-value" id="totalStarsEarned">0</div>
+              <div class="trophy-label">Tổng sao của bé</div>
+            </div>
+          </div>
+          <div class="trophy-stat">
+            <span class="trophy-icon">📝</span>
+            <div>
+              <div class="trophy-value" id="completedQuizzesCount">0</div>
+              <div class="trophy-label">Bài đã hoàn thành</div>
+            </div>
+          </div>
+          <div class="trophy-badges-wrap">
+            <div class="trophy-label">🏅 Huy hiệu đã mở khóa:</div>
+            <div id="unlockedBadges" class="trophy-badges"></div>
+          </div>
+        </div>
+
+        <div class="quiz-setup-card">
+          <div class="quiz-setup-head">
+            <div>
+              <h2>🎮 Chọn môn bé muốn thi thử</h2>
+              <p>Bấm chọn đáp án, chấm điểm tự động ngay lập tức và gom sao vàng đổi huy hiệu!</p>
+            </div>
+            <button id="quizSoundBtn" class="btn btn-sm btn-ghost" type="button">🔊 Âm thanh: Bật</button>
+          </div>
+
+          <div id="quizSubjectGrid" class="quiz-subj-grid">
+            <button type="button" class="quiz-subj-card active" data-quiz-subject="mixed">
+              <span class="qsc-icon">🌟</span>
+              <strong>Tổng hợp 4 môn</strong>
+              <span>Trộn ngẫu nhiên Toán, Khoa học, Xã hội &amp; Từ vựng</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="math">
+              <span class="qsc-icon">🔢</span>
+              <strong>Math (Toán 2)</strong>
+              <span>Trừ có nhớ, thanh chục, phép nhân &amp; dãy số</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="science">
+              <span class="qsc-icon">🔬</span>
+              <strong>Science (Khoa học)</strong>
+              <span>True/False câu bẫy, Solid/Liquid/Gas, An toàn</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="social">
+              <span class="qsc-icon">🏙️</span>
+              <strong>Social Studies</strong>
+              <span>City vs Country, Hàng xóm, Nguyên liệu thô</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="vocab">
+              <span class="qsc-icon">🔤</span>
+              <strong>Từ vựng nghe &amp; chọn</strong>
+              <span>Nghe phát âm tiếng Anh và chọn nghĩa đúng</span>
+            </button>
+          </div>
+
+          <div class="quiz-setup-footer">
+            <div class="quiz-len-wrap">
+              <span>Số câu hỏi:</span>
+              <div id="quizLengthGroup" class="filter-pills">
+                <button type="button" class="pill" data-len="5">5 câu (Nhanh)</button>
+                <button type="button" class="pill active" data-len="10">10 câu (Chuẩn)</button>
+                <button type="button" class="pill" data-len="all">Toàn bộ môn</button>
+              </div>
+            </div>
+
+            <button id="startQuizBtn" class="btn btn-start-quiz" type="button">
+              🚀 Bắt đầu làm bài!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Screen -->
+      <div id="quizPlayScreen" class="quiz-play hidden">
+        <div class="quiz-topbar">
+          <button id="quizQuitBtn" class="btn btn-sm btn-ghost" type="button">⬅️ Đổi môn</button>
+          <div class="quiz-live-stats">
+            <span id="quizProgressLabel" class="stat-chip">Câu 1 / 10</span>
+            <span id="quizScoreLive" class="stat-chip stat-score">Điểm: 0</span>
+            <span id="quizStreakLive" class="stat-chip stat-streak">🔥 Chuỗi đúng: 0</span>
+          </div>
+        </div>
+
+        <div class="progress-track quiz-progress-track">
+          <div id="quizProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-card-top">
+            <span id="quizQuestionTag" class="subj-badge subj-math">MATH</span>
+            <button id="quizSpeakBtn" class="btn btn-sm btn-accent hidden" type="button">🔊 Nghe đọc câu hỏi</button>
+          </div>
+
+          <h3 id="quizQuestionText" class="quiz-question-text"></h3>
+
+          <div id="quizOptions" class="quiz-options"></div>
+
+          <div id="quizFeedback" class="quiz-feedback hidden"></div>
+
+          <div class="quiz-next-wrap">
+            <button id="quizNextBtn" class="btn btn-primary btn-lg hidden" type="button">Câu tiếp theo ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result & Rewards Screen -->
+      <div id="quizResultScreen" class="quiz-result hidden">
+        <div class="result-card">
+          <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+          <div id="resultStars" class="result-stars">⭐⭐⭐</div>
+          <h2 id="resultRankTitle" class="result-title">🏆 Siêu Sao Nhí Xuất Sắc!</h2>
+          <p id="resultRankSub" class="result-sub"></p>
+
+          <div class="result-metrics">
+            <div class="metric-box">
+              <div class="metric-val" id="resultScoreBig">10 / 10</div>
+              <div class="metric-lbl">Số câu đúng</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="resultPercent">100%</div>
+              <div class="metric-lbl">Độ chính xác</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="resultBestStreak">10</div>
+              <div class="metric-lbl">Chuỗi đúng dài nhất</div>
+            </div>
+            <div class="metric-box metric-star">
+              <div class="metric-val" id="resultStarsGain">+3 ⭐</div>
+              <div class="metric-lbl">Thưởng sao</div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="retryWrongBtn" class="btn btn-warn hidden" type="button">🔁 Làm lại các câu sai</button>
+            <button id="playAgainBtn" class="btn btn-primary" type="button">🎮 Chơi vòng mới</button>
+            <button id="backToSetupBtn" class="btn btn-ghost" type="button">📚 Chọn môn khác</button>
+          </div>
+        </div>
+
+        <div id="wrongReviewWrap" class="wrong-review-card hidden">
+          <h3>📝 Sổ tay ôn lại các câu bé làm nhầm</h3>
+          <div id="wrongReviewList" class="wrong-review-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1: VOCABULARY & FLASHCARDS -->
-    <section id="panel-vocab" class="tab-panel active" role="tabpanel">
+    <section id="panel-vocab" class="tab-panel" role="tabpanel">
       <div class="toolbar">
         <div class="filter-pills" id="vocabSubjectFilters">
           <button class="pill active" data-subject="all">Tất cả</button>
@@ -243,5 +399,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="quiz.js"></script>
 </body>
 </html>

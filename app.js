@@ -3,7 +3,7 @@
 
   const state = {
     showAnswers: true,
-    activeTab: "vocab",
+    activeTab: "quiz",
     vocabFilter: "all",
     vocabSearch: "",
     vocabView: "table", // 'table' | 'cards'
