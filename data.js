@@ -28,6 +28,13 @@ const APP_DATA = {
     }
   ],
 
+  mockPdfs: [
+    { title: "Đề thi thử Math (Mới)", file: "mock-tests/Mock-Test-1-Math-Starters-2.pdf" },
+    { title: "Đề thi thử Science (Mới)", file: "mock-tests/Mock-Test-1-Science-2.pdf" },
+    { title: "Đề thi thử Social (Mới)", file: "mock-tests/Mock-Test-1-Social-Studies-2.pdf" },
+    { title: "Đáp án Đề thi thử (Phụ huynh)", file: "mock-tests/Mock-Test-1-Answer-Key.pdf" }
+  ],
+
   audioFile: "Listening 2 - Audio - Review for Final Test 1 - 2026.mp3",
 
   vocabulary: [

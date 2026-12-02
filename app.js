@@ -55,14 +55,25 @@
   // --- PDF Bar ---
   function renderPdfBar() {
     const bar = document.getElementById("pdfBar");
+    const origLinks = APP_DATA.pdfs
+      .map(
+        (pdf) =>
+          `<a class="pdf-link" href="${encodeURI(pdf.file)}" target="_blank" rel="noopener">📎 ${pdf.title}</a>`
+      )
+      .join("");
+
+    const mockLinks = (APP_DATA.mockPdfs || [])
+      .map(
+        (pdf) =>
+          `<a class="pdf-link pdf-link-mock" href="${encodeURI(pdf.file)}" target="_blank" rel="noopener">📝 ${pdf.title}</a>`
+      )
+      .join("");
+
     bar.innerHTML =
-      `<span class="pdf-label">📄 Đề gốc PDF:</span>` +
-      APP_DATA.pdfs
-        .map(
-          (pdf) =>
-            `<a class="pdf-link" href="${encodeURI(pdf.file)}" target="_blank" rel="noopener">📎 ${pdf.title}</a>`
-        )
-        .join("");
+      `<div class="pdf-row"><span class="pdf-label">📄 Đề gốc PDF:</span>${origLinks}</div>` +
+      (mockLinks
+        ? `<div class="pdf-row"><span class="pdf-label">✨ Đề thi thử mới (In ra giấy):</span>${mockLinks}</div>`
+        : "");
   }
 
   // --- Tabs ---
