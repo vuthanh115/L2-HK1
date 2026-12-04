@@ -56,6 +56,9 @@
       <button class="tab" data-tab="listening" role="tab" aria-selected="false">
         🎧 Listening &amp; Audio
       </button>
+      <button class="tab" data-tab="chinese" role="tab" aria-selected="false">
+        🐼 Chinese (中文)
+      </button>
     </div>
   </nav>
 
@@ -114,6 +117,11 @@
               <span class="qsc-icon">🏙️</span>
               <strong>Social Studies</strong>
               <span>City vs Country, Hàng xóm, Nguyên liệu thô</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="chinese">
+              <span class="qsc-icon">🐼</span>
+              <strong>Chinese (中文)</strong>
+              <span>Số 11–20, 19 từ vựng &amp; 6 câu Speak/Write</span>
             </button>
             <button type="button" class="quiz-subj-card" data-quiz-subject="vocab">
               <span class="qsc-icon">🔤</span>
@@ -228,6 +236,7 @@
           <button type="button" class="pill" data-sheet="scienceB">📝 Đề thi thử Science B (7 phần)</button>
           <button type="button" class="pill" data-sheet="socialB">📝 Đề thi thử Social B (6 phần)</button>
           <button type="button" class="pill" data-sheet="listeningB">🎧 Đề thi thử Listening B (4 phần)</button>
+          <button type="button" class="pill" data-sheet="chineseB">🐼 Đề Chinese (Speak &amp; Write)</button>
           <button type="button" class="pill" data-sheet="math">🎲 Toán đổi số</button>
           <button type="button" class="pill" data-sheet="science">🎲 Khoa học ngẫu nhiên</button>
           <button type="button" class="pill" data-sheet="social">🎲 Xã hội ngẫu nhiên</button>
@@ -256,6 +265,7 @@
           <button class="pill" data-subject="science">Science</button>
           <button class="pill" data-subject="social">Social Studies</button>
           <button class="pill" data-subject="listening">Listening</button>
+          <button class="pill" data-subject="chinese">🐼 Chinese</button>
           <button class="pill pill-star" data-subject="review">⭐ Cần ôn thêm (<span id="reviewCount">0</span>)</button>
         </div>
 
@@ -425,6 +435,17 @@
       </div>
 
       <div id="listeningContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 6: CHINESE -->
+    <section id="panel-chinese" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-chinese">
+        <div>
+          <h2>🐼 Đáp án &amp; Ôn tập — Chinese (中文 • Pages 29–38)</h2>
+          <p>Trọn bộ 19 từ vựng (Số 11–20 + 9 từ giao tiếp) và 6 mẫu câu trọng tâm thi <strong>Speak &amp; Write</strong>. Bấm vào nút <strong>🐼 Làm Chinese (Speak &amp; Write)</strong> trên đầu trang để bé tập nói &amp; tập viết chữ Hán ngay trên iPad!</p>
+        </div>
+      </div>
+      <div id="chineseContent" class="answer-sections"></div>
     </section>
   </main>
 

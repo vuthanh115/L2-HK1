@@ -965,6 +965,390 @@
     bindChoicePills(container);
   }
 
+  function speakChinese(text, rate) {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt không hỗ trợ đọc giọng tiếng Trung tự động.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "zh-CN";
+    utter.rate = rate || practiceState.listenRate || 0.8;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ==================== PAPER B: CHINESE (SPEAK & WRITE TRÊN IPAD) ====================
+  function renderChinesePaperB(container) {
+    const speakSentences = [
+      { id: "zh_s1", hanzi: "十一, 十二, 十三, 十四, 十五, 十六, 十七, 十八, 十九, 二十", pinyin: "shíyī → èrshí", meaning: "Đếm số từ 11 đến 20" },
+      { id: "zh_s2", hanzi: "我有书包。", pinyin: "Wǒ yǒu shūbāo.", meaning: "I have a schoolbag. (Tôi có cặp sách.)" },
+      { id: "zh_s3", hanzi: "老师，再见！", pinyin: "Lǎoshī, zàijiàn!", meaning: "Goodbye, teacher! (Em chào cô/thầy ạ!)" },
+      { id: "zh_s4", hanzi: "她是我的好朋友。", pinyin: "Tā shì wǒ de hǎo péngyou.", meaning: "She is my good friend. (Cô ấy là bạn thân của tôi.)" },
+      { id: "zh_s5", hanzi: "我爱妈妈。", pinyin: "Wǒ ài māma.", meaning: "I love Mom. (Con yêu mẹ.)" },
+      { id: "zh_s6", hanzi: "下课了！", pinyin: "Xiàkè le!", meaning: "Class is over! (Tan học rồi!)" }
+    ];
+
+    const writeChars = [
+      { ch: "书", py: "shū", vi: "sách (book)" },
+      { ch: "有", py: "yǒu", vi: "có (have)" },
+      { ch: "她", py: "tā", vi: "cô ấy (she)" },
+      { ch: "下", py: "xià", vi: "dưới / xuống (down)" },
+      { ch: "了", py: "le", vi: "rồi (particle)" },
+      { ch: "中", py: "zhōng", vi: "trung (trong 中国)" },
+      { ch: "国", py: "guó", vi: "quốc (trong 中国)" },
+      { ch: "妈", py: "mā", vi: "mẹ (trong 妈妈)" },
+      { ch: "包", py: "bāo", vi: "cặp (trong 书包)" },
+      { ch: "再", py: "zài", vi: "tạm biệt (再见)" },
+      { ch: "见", py: "jiàn", vi: "gặp lại (再见)" },
+      { ch: "十", py: "shí", vi: "10 (mười)" },
+      { ch: "一", py: "yī", vi: "1 (một)" },
+      { ch: "二", py: "èr", vi: "2 (hai)" },
+      { ch: "三", py: "sān", vi: "3 (ba)" },
+      { ch: "四", py: "sì", vi: "4 (bốn)" },
+      { ch: "五", py: "wǔ", vi: "5 (năm)" },
+      { ch: "六", py: "liù", vi: "6 (sáu)" },
+      { ch: "七", py: "qī", vi: "7 (bảy)" },
+      { ch: "八", py: "bā", vi: "8 (tám)" },
+      { ch: "九", py: "jiǔ", vi: "9 (chín)" }
+    ];
+
+    const p1Nums = [
+      ["十一", "shíyī", 11], ["十六", "shíliù", 16],
+      ["十二", "shíèr", 12], ["十七", "shíqī", 17],
+      ["十三", "shísān", 13], ["十八", "shíbā", 18],
+      ["十四", "shísì", 14], ["十九", "shíjiǔ", 19],
+      ["十五", "shíwǔ", 15], ["二十", "èrshí", 20]
+    ];
+
+    const p2Words = [
+      { id: "zhb2_0", hanzi: "有", py: "yǒu", opts: ["have (có)", "book (sách)", "mom (mẹ)"], ans: "have (có)" },
+      { id: "zhb2_1", hanzi: "书", py: "shū", opts: ["book (quyển sách)", "schoolbag (cặp)", "China (Trung Quốc)"], ans: "book (quyển sách)" },
+      { id: "zhb2_2", hanzi: "书包", py: "shūbāo", opts: ["schoolbag (cặp sách)", "book (sách)", "goodbye (tạm biệt)"], ans: "schoolbag (cặp sách)" },
+      { id: "zhb2_3", hanzi: "再见", py: "zàijiàn", opts: ["goodbye (tạm biệt)", "she (cô ấy)", "have (có)"], ans: "goodbye (tạm biệt)" },
+      { id: "zhb2_4", hanzi: "她", py: "tā", opts: ["she (cô ấy)", "mom (mẹ)", "down (dưới)"], ans: "she (cô ấy)" },
+      { id: "zhb2_5", hanzi: "中国", py: "Zhōngguó", opts: ["China (Trung Quốc)", "schoolbag (cặp)", "rồi (particle)"], ans: "China (Trung Quốc)" },
+      { id: "zhb2_6", hanzi: "妈妈", py: "māma", opts: ["mom (mẹ)", "she (cô ấy)", "goodbye (tạm biệt)"], ans: "mom (mẹ)" },
+      { id: "zhb2_7", hanzi: "下", py: "xià", opts: ["down / finish (dưới / xuống)", "rồi (particle)", "have (có)"], ans: "down / finish (dưới / xuống)" },
+      { id: "zhb2_8", hanzi: "了", py: "le", opts: ["rồi (completed particle)", "down (xuống)", "book (sách)"], ans: "rồi (completed particle)" }
+    ];
+
+    const p3Bank = ["书包", "再见", "她", "妈妈", "十五", "了"];
+    const p3Sentences = [
+      { id: "zhb3_0", q: "1. 我有 ___。(I have a schoolbag.)", ans: "书包" },
+      { id: "zhb3_1", q: "2. 老师，___！(Goodbye, teacher!)", ans: "再见" },
+      { id: "zhb3_2", q: "3. ___ 是我的好朋友。(She is my good friend.)", ans: "她" },
+      { id: "zhb3_3", q: "4. 我爱 ___。(I love Mom.)", ans: "妈妈" },
+      { id: "zhb3_4", q: "5. 10 + 5 = ___ (shíwǔ).", ans: "十五" },
+      { id: "zhb3_5", q: "6. 下课 ___！(Class is over!)", ans: "了" }
+    ];
+
+    const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#fff1f2;border-color:#fda4af;color:#9f1239;">
+        🐼 <strong>Chinese (中文) — Luyện thi SPEAK &amp; WRITE trên iPad</strong> (Pages 29–38 • 19 từ vựng). Bé vừa bấm nghe luyện <strong>NÓI</strong>, vừa dùng ngón tay / Apple Pencil tập <strong>VIẾT</strong> chữ Hán trong ô 田字格!
+      </div>
+
+      <!-- SPEAKING SECTION -->
+      <div class="ws-section">
+        <div class="listen-q-head">
+          <h3 style="margin:0;">🗣️ 1. Luyện NÓI (Speaking Practice — Nghe mẫu &amp; Đọc to)</h3>
+          <div class="filter-pills" id="zhRatePills">
+            <button type="button" class="pill ${practiceState.listenRate === 0.7 ? "active" : ""}" data-zrate="0.7">🐢 Chậm (0.7x)</button>
+            <button type="button" class="pill ${practiceState.listenRate !== 0.7 ? "active" : ""}" data-zrate="0.85">⭐ Chuẩn (0.85x)</button>
+          </div>
+        </div>
+        <div class="ws-grid">
+          ${speakSentences.map((s) => `
+            <div class="ws-card zh-speak-card">
+              <div class="zh-hanzi-line">${s.hanzi}</div>
+              <div class="zh-pinyin-line">${s.pinyin}</div>
+              <div class="zh-meaning-line">${s.meaning}</div>
+              <div class="zh-speak-actions">
+                <button type="button" class="listen-play-btn" data-zh-speak="${s.hanzi}">🔊 Nghe mẫu</button>
+                ${hasSpeechRec ? `<button type="button" class="btn btn-sm btn-accent" data-zh-mic="${s.hanzi}">🎤 Bé đọc thử</button>` : ""}
+                <button type="button" class="icon-toggle zh-done-btn" data-zh-done="${s.id}">✅ Đã đọc rõ</button>
+              </div>
+              <div class="zh-mic-result hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- WRITING CANVAS SECTION -->
+      <div class="ws-section">
+        <h3>✍️ 2. Bảng Tập VIẾT chữ Hán trên iPad (ô 田字格 — Dùng ngón tay / Apple Pencil)</h3>
+        <p class="ws-hint">Chọn một chữ bên dưới rồi đồ nét theo chữ mờ trong khung đỏ. Khi quen tay, bấm <strong>🙈 Ẩn chữ mẫu</strong> để bé tự viết nhớ mặt chữ!</p>
+
+        <div class="zh-char-picker" id="zhCharPicker">
+          ${writeChars.map((c, idx) => `
+            <button type="button" class="zh-char-btn ${idx === 0 ? "active" : ""}" data-char="${c.ch}" data-py="${c.py}" data-vi="${c.vi}">
+              <span class="zh-c-big">${c.ch}</span>
+              <span class="zh-c-py">${c.py}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="zh-canvas-stage">
+          <div class="zh-canvas-wrap">
+            <canvas id="zhWriteCanvas" width="280" height="280" aria-label="Bảng tập viết chữ Hán"></canvas>
+          </div>
+          <div class="zh-canvas-side">
+            <div class="zh-active-info">
+              <div id="zhActiveChar" class="zh-active-hanzi">书</div>
+              <div>
+                <div id="zhActivePy" style="font-size:1.25rem;font-weight:900;color:#b91c1c;">shū</div>
+                <div id="zhActiveVi" style="font-size:0.95rem;color:#475569;font-weight:700;">sách (book)</div>
+              </div>
+            </div>
+            <div class="zh-canvas-btns">
+              <button type="button" id="zhSpeakCharBtn" class="btn btn-accent">🔊 Nghe đọc chữ này</button>
+              <button type="button" id="zhToggleGuideBtn" class="btn btn-ghost">👁️ Đang hiện chữ mờ</button>
+              <button type="button" id="zhClearCanvasBtn" class="btn btn-warn">🧹 Xóa bảng viết lại</button>
+            </div>
+            <div class="zh-ink-row">
+              <span>Màu bút:</span>
+              <button type="button" class="ink-dot active" data-ink="#0f172a" style="background:#0f172a;" aria-label="Mực đen"></button>
+              <button type="button" class="ink-dot" data-ink="#1d4ed8" style="background:#1d4ed8;" aria-label="Mực xanh"></button>
+              <button type="button" class="ink-dot" data-ink="#dc2626" style="background:#dc2626;" aria-label="Mực đỏ"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 1: NUMBERS 11-20 -->
+      <div class="ws-section">
+        <h3>3. Kiểm tra Số 11–20 — Điền số tương ứng (Part 1)</h3>
+        <div class="ws-grid ws-grid-compact">
+          ${p1Nums.map(([hz, py, num], i) => `
+            <div class="ws-card ws-inline" style="justify-content:space-between;">
+              <span>
+                <button type="button" class="speak-mini" data-zh-speak="${hz}" title="Nghe đọc">🔊</button>
+                <strong style="font-size:1.3rem;color:#b91c1c;">${hz}</strong> <span style="font-size:0.88rem;color:#64748b;">(${py})</span> =
+              </span>
+              ${numInput(`zhb1_${i}`, num)}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- PART 2: EVERYDAY WORDS -->
+      <div class="ws-section">
+        <h3>4. Nối chữ Hán với nghĩa đúng — 9 từ vựng (Part 2)</h3>
+        <div class="ws-list">
+          ${p2Words.map((w, i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">
+                <button type="button" class="speak-mini" data-zh-speak="${w.hanzi}" title="Nghe đọc">🔊</button>
+                ${i + 1}. <strong style="font-size:1.35rem;color:#b91c1c;">${w.hanzi}</strong> (${w.py})
+              </div>
+              ${choicePillsHtml(w.id, w.opts, w.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- PART 3: CHOOSE CORRECT WORD -->
+      <div class="ws-section">
+        <h3>5. Chọn từ đúng điền vào câu (Part 3)</h3>
+        <div class="ws-list">
+          ${p3Sentences.map((s) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${s.q}</div>
+              ${choicePillsHtml(s.id, p3Bank, s.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    // Bind speaking buttons
+    container.querySelectorAll("[data-zh-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakChinese(btn.dataset.zhSpeak));
+    });
+
+    container.querySelectorAll("#zhRatePills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        practiceState.listenRate = parseFloat(pill.dataset.zrate);
+        container.querySelectorAll("#zhRatePills .pill").forEach((p) =>
+          p.classList.toggle("active", p === pill)
+        );
+      });
+    });
+
+    container.querySelectorAll(".zh-done-btn").forEach((btn) => {
+      btn.addEventListener("click", () => btn.classList.toggle("is-known"));
+    });
+
+    // Optional Speech Recognition for Speaking practice
+    if (hasSpeechRec) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      container.querySelectorAll("[data-zh-mic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".zh-speak-card");
+          const out = card.querySelector(".zh-mic-result");
+          out.classList.remove("hidden");
+          out.textContent = "🎤 Đang nghe bé đọc tiếng Trung...";
+          try {
+            const rec = new SpeechRec();
+            rec.lang = "zh-CN";
+            rec.interimResults = false;
+            rec.onresult = (ev) => {
+              const heard = ev.results[0][0].transcript;
+              out.textContent = `🗣️ Máy nghe được: "${heard}" — Giỏi lắm bé ơi! ⭐`;
+            };
+            rec.onerror = () => {
+              out.textContent = "⚠️ Chưa nhận được giọng đọc (bố mẹ nghe bé đọc và bấm '✅ Đã đọc rõ' nha!).";
+            };
+            rec.start();
+          } catch {
+            out.textContent = "⚠️ Thiết bị không bật micro — bố mẹ nghe bé đọc trực tiếp nhé!";
+          }
+        });
+      });
+    }
+
+    // Bind Interactive Tianzige Handwriting Canvas
+    initChineseCanvas(container);
+    bindChoicePills(container);
+  }
+
+  function initChineseCanvas(container) {
+    const canvas = container.querySelector("#zhWriteCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const size = 280;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = `${size}px`;
+    canvas.style.height = `${size}px`;
+    ctx.scale(dpr, dpr);
+
+    let currentChar = "书";
+    let showGuide = true;
+    let inkColor = "#0f172a";
+    let drawing = false;
+    let strokes = [];
+    let currentStroke = [];
+
+    function redraw() {
+      ctx.clearRect(0, 0, size, size);
+      // Background
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, size, size);
+
+      // Tianzige dashed cross & diagonals
+      ctx.save();
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.32)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(size / 2, 0); ctx.lineTo(size / 2, size);
+      ctx.moveTo(0, size / 2); ctx.lineTo(size, size / 2);
+      ctx.moveTo(0, 0); ctx.lineTo(size, size);
+      ctx.moveTo(size, 0); ctx.lineTo(0, size);
+      ctx.stroke();
+      ctx.restore();
+
+      // Faint trace character guide
+      if (showGuide) {
+        ctx.save();
+        ctx.fillStyle = "rgba(220, 38, 38, 0.16)";
+        ctx.font = '700 205px "Microsoft YaHei", "PingFang SC", "Noto Sans SC", serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(currentChar, size / 2, size / 2 + 12);
+        ctx.restore();
+      }
+
+      // Draw user strokes
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      strokes.forEach((st) => {
+        if (st.points.length < 2) return;
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x, st.points[i].y);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * size,
+        y: ((e.clientY - rect.top) / rect.height) * size
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      currentStroke = { color: inkColor, points: [getPos(e)] };
+      strokes.push(currentStroke);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      currentStroke.points.push(getPos(e));
+      redraw();
+    });
+
+    const stopDraw = () => {
+      drawing = false;
+    };
+    canvas.addEventListener("pointerup", stopDraw);
+    canvas.addEventListener("pointercancel", stopDraw);
+
+    // Character selector
+    container.querySelectorAll("#zhCharPicker .zh-char-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentChar = btn.dataset.char;
+        strokes = [];
+        container.querySelectorAll("#zhCharPicker .zh-char-btn").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        container.querySelector("#zhActiveChar").textContent = currentChar;
+        container.querySelector("#zhActivePy").textContent = btn.dataset.py;
+        container.querySelector("#zhActiveVi").textContent = btn.dataset.vi;
+        redraw();
+        speakChinese(currentChar);
+      });
+    });
+
+    container.querySelector("#zhSpeakCharBtn").addEventListener("click", () => speakChinese(currentChar));
+
+    const guideBtn = container.querySelector("#zhToggleGuideBtn");
+    guideBtn.addEventListener("click", () => {
+      showGuide = !showGuide;
+      guideBtn.textContent = showGuide ? "👁️ Đang hiện chữ mờ" : "🙈 Đang ẩn chữ mẫu (Tự viết)";
+      redraw();
+    });
+
+    container.querySelector("#zhClearCanvasBtn").addEventListener("click", () => {
+      strokes = [];
+      redraw();
+    });
+
+    container.querySelectorAll(".ink-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        inkColor = dot.dataset.ink;
+        container.querySelectorAll(".ink-dot").forEach((d) => d.classList.toggle("active", d === dot));
+      });
+    });
+
+    redraw();
+  }
+
   // ==================== RANDOMIZED RENDERERS ====================
   function renderMathWorksheet(container, d) {
     container.innerHTML = `
@@ -1191,6 +1575,8 @@
       renderSocialPaperB(container);
     } else if (practiceState.activeSheet === "listeningB") {
       renderListeningPaperB(container);
+    } else if (practiceState.activeSheet === "chineseB") {
+      renderChinesePaperB(container);
     } else if (practiceState.activeSheet === "math") {
       if (!practiceState.mathData) practiceState.mathData = generateMathSheet();
       renderMathWorksheet(container, practiceState.mathData);

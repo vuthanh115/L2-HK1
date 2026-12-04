@@ -29,16 +29,20 @@
     }
   }
 
-  function speakEnglish(text) {
+  function speakWord(text, isChinese) {
     if (!("speechSynthesis" in window)) {
       alert("Trình duyệt không hỗ trợ đọc phát âm tự động.");
       return;
     }
     window.speechSynthesis.cancel();
-    const cleanText = text.replace(/\s*\/\s*/g, ", ");
+    const hasHanzi = /[\u4e00-\u9fff]/.test(text);
+    const useZh = isChinese || hasHanzi;
+    const cleanText = useZh
+      ? text.replace(/\([^)]*\)/g, "").trim()
+      : text.replace(/\s*\/\s*/g, ", ");
     const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = "en-US";
-    utter.rate = 0.88;
+    utter.lang = useZh ? "zh-CN" : "en-US";
+    utter.rate = useZh ? 0.8 : 0.88;
     window.speechSynthesis.speak(utter);
   }
 
@@ -47,7 +51,8 @@
       math: "Math",
       science: "Science",
       social: "Social",
-      listening: "Listening"
+      listening: "Listening",
+      chinese: "Chinese"
     };
     return map[subj] || subj;
   }
@@ -74,6 +79,7 @@
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceB">🔬 Làm Science B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialB">🏙️ Làm Social B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningB">🎧 Làm Listening B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="chineseB">🐼 Làm Chinese (Speak &amp; Write)</button>
     `;
 
     bar.innerHTML =
@@ -210,6 +216,7 @@
     renderAnswerSections("scienceContent", APP_DATA.science);
     renderAnswerSections("socialContent", APP_DATA.social);
     renderAnswerSections("listeningContent", APP_DATA.listening);
+    renderAnswerSections("chineseContent", APP_DATA.chinese);
   }
 
   // --- Vocabulary & Flashcards ---
@@ -288,7 +295,7 @@
       .join("");
 
     tbody.querySelectorAll("[data-speak]").forEach((btn) => {
-      btn.addEventListener("click", () => speakEnglish(btn.dataset.speak));
+      btn.addEventListener("click", () => speakWord(btn.dataset.speak));
     });
 
     tbody.querySelectorAll("[data-status]").forEach((btn) => {
@@ -401,7 +408,7 @@
 
     document.getElementById("speakCardBtn").addEventListener("click", () => {
       const item = state.filteredVocab[state.cardIndex];
-      if (item) speakEnglish(item.en);
+      if (item) speakWord(item.speak || item.en, item.subject === "chinese");
     });
 
     document.getElementById("shuffleCardsBtn").addEventListener("click", () => {

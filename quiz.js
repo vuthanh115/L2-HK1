@@ -367,6 +367,24 @@ const QUIZ_BANK = {
       answer: "manufactured products (sản phẩm chế biến)",
       explain: "Đã qua chế biến và đóng gói ở nhà máy → manufactured products."
     }
+  ],
+
+  chinese: [
+    { q: "Số nào ứng với chữ 十一 (shíyī)?", speak: "十一", lang: "zh-CN", options: ["11", "12", "20", "10"], answer: "11", explain: "十一 = 十 (10) + 一 (1) = 11." },
+    { q: "Số nào ứng với chữ 十二 (shíèr)?", speak: "十二", lang: "zh-CN", options: ["12", "20", "14", "22"], answer: "12", explain: "⚠️ Cẩn thận nhầm! 十二 (十 đứng trước) = 12; còn 二十 = 20." },
+    { q: "Số nào ứng với chữ 二十 (èrshí)?", speak: "二十", lang: "zh-CN", options: ["12", "20", "18", "19"], answer: "20", explain: "二十 = 2 chục = 20 (èrshí)." },
+    { q: "10 + 5 = ___ (shíwǔ). Chọn chữ Hán đúng:", speak: "十五", lang: "zh-CN", options: ["十四", "十五", "十六", "十七"], answer: "十五", explain: "15 là 十五 (shíwǔ)." },
+    { q: "Số 18 trong tiếng Trung viết là gì?", speak: "十八", lang: "zh-CN", options: ["十六", "十七", "十八", "十九"], answer: "十八", explain: "18 là 十八 (shíbā)." },
+    { q: "Từ 有 (yǒu) nghĩa là gì?", speak: "有", lang: "zh-CN", options: ["have (có)", "book (sách)", "mom (mẹ)", "goodbye (tạm biệt)"], answer: "have (có)", explain: "有 (yǒu) = có. VD: 我有书包 (Tôi có cặp sách)." },
+    { q: "Từ 书 (shū) nghĩa là gì?", speak: "书", lang: "zh-CN", options: ["schoolbag (cặp sách)", "book (quyển sách)", "she (cô ấy)", "China (Trung Quốc)"], answer: "book (quyển sách)", explain: "书 (shū) = quyển sách." },
+    { q: "Từ 书包 (shūbāo) nghĩa là gì?", speak: "书包", lang: "zh-CN", options: ["book (sách)", "schoolbag (cặp sách)", "mom (mẹ)", "down (dưới)"], answer: "schoolbag (cặp sách)", explain: "书包 (shūbāo) = cặp sách." },
+    { q: "Từ 再见 (zàijiàn) nghĩa là gì?", speak: "再见", lang: "zh-CN", options: ["goodbye (tạm biệt)", "mom (mẹ)", "China (Trung Quốc)", "have (có)"], answer: "goodbye (tạm biệt)", explain: "老师，再见！(Chào tạm biệt thầy/cô!)." },
+    { q: "Từ 她 (tā) nghĩa là gì?", speak: "她", lang: "zh-CN", options: ["she (cô ấy)", "mom (mẹ)", "rồi", "down (xuống)"], answer: "she (cô ấy)", explain: "她 (tā) = cô ấy (có bộ nữ 女 bên trái)." },
+    { q: "Từ 中国 (Zhōngguó) nghĩa là gì?", speak: "中国", lang: "zh-CN", options: ["China (Trung Quốc)", "schoolbag (cặp sách)", "book (sách)", "goodbye (tạm biệt)"], answer: "China (Trung Quốc)", explain: "中国 (Zhōngguó) = Trung Quốc." },
+    { q: "Điền vào câu: 我有 ___。(I have a schoolbag.)", speak: "我有书包", lang: "zh-CN", options: ["书包", "再见", "妈妈", "下"], answer: "书包", explain: "我有书包。(Wǒ yǒu shūbāo.) = Tôi có cặp sách." },
+    { q: "Điền vào câu: 老师，___！(Goodbye, teacher!)", speak: "老师，再见", lang: "zh-CN", options: ["她", "再见", "中国", "了"], answer: "再见", explain: "老师，再见！(Lǎoshī, zàijiàn!)" },
+    { q: "Điền vào câu: 我爱 ___。(I love Mom.)", speak: "我爱妈妈", lang: "zh-CN", options: ["妈妈", "书包", "十五", "下"], answer: "妈妈", explain: "我爱妈妈。(Wǒ ài māma.) = Con yêu mẹ." },
+    { q: "Điền vào câu: 下课 ___！(Class is over!)", speak: "下课了", lang: "zh-CN", options: ["有", "她", "了", "书"], answer: "了", explain: "下课了！(Xiàkè le!) = Tan học rồi!" }
   ]
 };
 
@@ -468,12 +486,17 @@ const QUIZ_BANK = {
     }
   }
 
-  function speakText(text) {
+  function speakText(text, lang) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ", "));
-    utter.lang = "en-US";
-    utter.rate = 0.88;
+    const hasHanzi = /[\u4e00-\u9fff]/.test(text);
+    const useZh = lang === "zh-CN" || hasHanzi;
+    const clean = useZh
+      ? text.replace(/\([^)]*\)/g, "").trim()
+      : text.replace(/\s*\/\s*/g, ", ");
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = useZh ? "zh-CN" : "en-US";
+    utter.rate = useZh ? 0.8 : 0.88;
     window.speechSynthesis.speak(utter);
   }
 
@@ -513,11 +536,12 @@ const QUIZ_BANK = {
       return buildVocabQuestions(limit === "all" ? 20 : limit);
     }
     if (subject === "mixed") {
-      const m = shuffle(QUIZ_BANK.math).slice(0, 5).map((q) => ({ ...q, subject: "math" }));
-      const sc = shuffle(QUIZ_BANK.science).slice(0, 4).map((q) => ({ ...q, subject: "science" }));
-      const ss = shuffle(QUIZ_BANK.social).slice(0, 4).map((q) => ({ ...q, subject: "social" }));
+      const m = shuffle(QUIZ_BANK.math).slice(0, 4).map((q) => ({ ...q, subject: "math" }));
+      const sc = shuffle(QUIZ_BANK.science).slice(0, 3).map((q) => ({ ...q, subject: "science" }));
+      const ss = shuffle(QUIZ_BANK.social).slice(0, 3).map((q) => ({ ...q, subject: "social" }));
+      const zh = shuffle(QUIZ_BANK.chinese).slice(0, 3).map((q) => ({ ...q, subject: "chinese" }));
       const v = buildVocabQuestions(2);
-      pool = shuffle([...m, ...sc, ...ss, ...v]);
+      pool = shuffle([...m, ...sc, ...ss, ...zh, ...v]);
       return limit === "all" ? pool : pool.slice(0, limit);
     }
 
@@ -574,6 +598,7 @@ const QUIZ_BANK = {
       math: { label: "MATH", cls: "subj-math" },
       science: { label: "SCIENCE", cls: "subj-science" },
       social: { label: "SOCIAL STUDIES", cls: "subj-social" },
+      chinese: { label: "CHINESE 中文", cls: "subj-chinese" },
       vocab: { label: "VOCABULARY", cls: "subj-listening" }
     };
     return map[subj] || { label: "REVIEW", cls: "subj-math" };
@@ -600,7 +625,7 @@ const QUIZ_BANK = {
     const speakBtn = document.getElementById("quizSpeakBtn");
     if (item.speak) {
       speakBtn.classList.remove("hidden");
-      speakBtn.onclick = () => speakText(item.speak);
+      speakBtn.onclick = () => speakText(item.speak, item.lang);
     } else {
       speakBtn.classList.add("hidden");
     }

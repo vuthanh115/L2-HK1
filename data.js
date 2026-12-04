@@ -33,6 +33,7 @@ const APP_DATA = {
     { title: "Đề thi thử Science (Mới)", file: "mock-tests/Mock-Test-1-Science-2.pdf" },
     { title: "Đề thi thử Social (Mới)", file: "mock-tests/Mock-Test-1-Social-Studies-2.pdf" },
     { title: "Đề thi thử Listening (Mới)", file: "mock-tests/Mock-Test-1-Listening-2.pdf" },
+    { title: "Đề thi thử Chinese (Mới)", file: "mock-tests/Mock-Test-1-Chinese-2.pdf" },
     { title: "Đáp án Đề thi thử (Phụ huynh)", file: "mock-tests/Mock-Test-1-Answer-Key.pdf" }
   ],
 
@@ -125,7 +126,28 @@ const APP_DATA = {
     { id: "l15", subject: "listening", en: "fresh", vi: "tươi", note: "Part 3 - Câu 5: Cold water keeps flowers fresh" },
     { id: "l16", subject: "listening", en: "chick", vi: "gà con", note: "Part 4 - Câu 2: Tô màu đỏ (red) con gà con cạnh cái cây" },
     { id: "l17", subject: "listening", en: "swan", vi: "thiên nga", note: "Part 4 - Câu 5: Tô màu xanh dương (blue) con thiên nga dưới hồ" },
-    { id: "l18", subject: "listening", en: "bug", vi: "con bọ", note: "Part 4 - Câu 4: Tô màu vàng (yellow) con bọ trên tảng đá" }
+    { id: "l18", subject: "listening", en: "bug", vi: "con bọ", note: "Part 4 - Câu 4: Tô màu vàng (yellow) con bọ trên tảng đá" },
+
+    // --- CHINESE (19 VOCABULARY WORDS — PAGES 29-38) ---
+    { id: "zh1", subject: "chinese", en: "十一 (shíyī)", speak: "十一", vi: "11 — eleven (mười một)", note: "Numbers 11–20 • 十 (10) + 一 (1)" },
+    { id: "zh2", subject: "chinese", en: "十二 (shíèr)", speak: "十二", vi: "12 — twelve (mười hai)", note: "Numbers 11–20 • 十 (10) + 二 (2)" },
+    { id: "zh3", subject: "chinese", en: "十三 (shísān)", speak: "十三", vi: "13 — thirteen (mười ba)", note: "Numbers 11–20 • 十 (10) + 三 (3)" },
+    { id: "zh4", subject: "chinese", en: "十四 (shísì)", speak: "十四", vi: "14 — fourteen (mười bốn)", note: "Numbers 11–20 • 十 (10) + 四 (4)" },
+    { id: "zh5", subject: "chinese", en: "十五 (shíwǔ)", speak: "十五", vi: "15 — fifteen (mười lăm)", note: "Numbers 11–20 • 10 + 5 = 十五" },
+    { id: "zh6", subject: "chinese", en: "十六 (shíliù)", speak: "十六", vi: "16 — sixteen (mười sáu)", note: "Numbers 11–20 • 十 (10) + 六 (6)" },
+    { id: "zh7", subject: "chinese", en: "十七 (shíqī)", speak: "十七", vi: "17 — seventeen (mười bảy)", note: "Numbers 11–20 • 十 (10) + 七 (7)" },
+    { id: "zh8", subject: "chinese", en: "十八 (shíbā)", speak: "十八", vi: "18 — eighteen (mười tám)", note: "Numbers 11–20 • 十 (10) + 八 (8)" },
+    { id: "zh9", subject: "chinese", en: "十九 (shíjiǔ)", speak: "十九", vi: "19 — nineteen (mười chín)", note: "Numbers 11–20 • 十 (10) + 九 (9)" },
+    { id: "zh10", subject: "chinese", en: "二十 (èrshí)", speak: "二十", vi: "20 — twenty (hai mươi)", note: "Numbers 11–20 • 二 (2) + 十 (10) — cẩn thận nhầm với 十二 (12)!" },
+    { id: "zh11", subject: "chinese", en: "有 (yǒu)", speak: "有", vi: "have (có)", note: "Câu mẫu: 我有书包。(Tôi có cặp sách.)" },
+    { id: "zh12", subject: "chinese", en: "书 (shū)", speak: "书", vi: "book (quyển sách)", note: "Chữ tập viết trong ô 田字格" },
+    { id: "zh13", subject: "chinese", en: "书包 (shūbāo)", speak: "书包", vi: "schoolbag (cặp sách)", note: "Câu mẫu: 我有书包。(I have a schoolbag.)" },
+    { id: "zh14", subject: "chinese", en: "再见 (zàijiàn)", speak: "再见", vi: "goodbye (tạm biệt)", note: "Câu mẫu: 老师，再见！(Goodbye, teacher!)" },
+    { id: "zh15", subject: "chinese", en: "她 (tā)", speak: "她", vi: "she (cô ấy)", note: "Câu mẫu: 她是我的好朋友。(She is my good friend.)" },
+    { id: "zh16", subject: "chinese", en: "中国 (Zhōngguó)", speak: "中国", vi: "China (Trung Quốc)", note: "Chữ tập viết: 中 + 国" },
+    { id: "zh17", subject: "chinese", en: "妈妈 (māma)", speak: "妈妈", vi: "mom (mẹ)", note: "Câu mẫu: 我爱妈妈。(I love Mom.)" },
+    { id: "zh18", subject: "chinese", en: "下 (xià)", speak: "下", vi: "down / under / finish (dưới / xuống)", note: "Câu mẫu: 下课了！(Class is over!)" },
+    { id: "zh19", subject: "chinese", en: "了 (le)", speak: "了", vi: "rồi (trợ từ hoàn thành)", note: "Câu mẫu: 下课了！(Tan học rồi!)" }
   ],
 
   math: [
@@ -504,6 +526,61 @@ const APP_DATA = {
         { q: "4. Con bọ trên tảng đá (the bug on the rock)", a: "Tô màu VÀNG (yellow)" },
         { q: "5. Thiên nga dưới hồ (the swan in the lake)", a: "Tô màu XANH DƯƠNG (blue)" },
         { q: "6. Vẽ thêm trên bầu trời (draw)", a: "Vẽ ÔNG MẶT TRỜI (the sun in the sky)" }
+      ]
+    }
+  ],
+
+  chinese: [
+    {
+      title: "Part 1: Số đếm 11–20 (Numbers 11–20)",
+      tip: "⚠️ Hay nhầm 十二 (12 = 10 + 2) với 二十 (20 = 2 × 10)! Nhắc bé nhìn vị trí chữ 十 (10).",
+      items: [
+        { q: "十一 (shíyī)", a: "11" },
+        { q: "十二 (shíèr)", a: "12", trap: true, explain: "十 đứng trước = 10 + 2 = 12." },
+        { q: "十三 (shísān)", a: "13" },
+        { q: "十四 (shísì)", a: "14" },
+        { q: "十五 (shíwǔ)", a: "15" },
+        { q: "十六 (shíliù)", a: "16" },
+        { q: "十七 (shíqī)", a: "17" },
+        { q: "十八 (shíbā)", a: "18" },
+        { q: "十九 (shíjiǔ)", a: "19" },
+        { q: "二十 (èrshí)", a: "20", trap: true, explain: "二 đứng trước = 2 chục = 20." }
+      ]
+    },
+    {
+      title: "Part 2: Nối 9 từ vựng giao tiếp (Everyday Words)",
+      tip: "Cho bé nhìn chữ Hán + nghe đọc tiếng Trung rồi nói nghĩa tiếng Việt/tiếng Anh.",
+      items: [
+        { q: "1. 有 (yǒu)", a: "d) have (có)" },
+        { q: "2. 书 (shū)", a: "e) book (quyển sách)" },
+        { q: "3. 书包 (shūbāo)", a: "f) schoolbag (cặp sách)" },
+        { q: "4. 再见 (zàijiàn)", a: "a) goodbye (tạm biệt)" },
+        { q: "5. 她 (tā)", a: "g) she (cô ấy)" },
+        { q: "6. 中国 (Zhōngguó)", a: "c) China (Trung Quốc)" },
+        { q: "7. 妈妈 (māma)", a: "b) mom (mẹ)" },
+        { q: "8. 下 (xià)", a: "i) down / under / finish (dưới / xuống)" },
+        { q: "9. 了 (le)", a: "h) completed action particle (rồi)" }
+      ]
+    },
+    {
+      title: "Part 3: Điền từ vào câu (Choose the Correct Word)",
+      tip: "Đây cũng là 6 câu cực hay ra khi thi NÓI (Speaking)! Nhắc bé đọc to cả câu.",
+      items: [
+        { q: "1. 我有 ___。(I have a schoolbag.)", a: "书包 (shūbāo)" },
+        { q: "2. 老师，___！(Goodbye, teacher!)", a: "再见 (zàijiàn)" },
+        { q: "3. ___ 是我的好朋友。(She is my good friend.)", a: "她 (tā)" },
+        { q: "4. 我爱 ___。(I love Mom.)", a: "妈妈 (māma)" },
+        { q: "5. 10 + 5 = ___ (shíwǔ).", a: "十五 (shíwǔ)" },
+        { q: "6. 下课 ___！(Class is over!)", a: "了 (le)" }
+      ]
+    },
+    {
+      title: "Part 4: Các chữ trọng tâm thi VIẾT (Hanzi Writing)",
+      tip: "Bé có thể vào tab '✍️ Đề mới (iPad) → 🐼 Đề Chinese (Speak & Write)' để đồ nét trực tiếp bằng ngón tay hoặc Apple Pencil trên bảng 田字格!",
+      items: [
+        { q: "Nhóm chữ đơn 1 chữ", a: "书 (shū), 有 (yǒu), 她 (tā), 下 (xià), 了 (le)" },
+        { q: "Nhóm chữ ghép", a: "中国 (Zhōngguó), 妈妈 (māma), 再见 (zàijiàn), 书包 (shūbāo)" },
+        { q: "Nhóm số đếm", a: "十一 → 二十 (nhớ kỹ chữ 十 và 二)" }
       ]
     }
   ]
