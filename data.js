@@ -34,6 +34,7 @@ const APP_DATA = {
     { title: "Đề thi thử Social (Mới)", file: "mock-tests/Mock-Test-1-Social-Studies-2.pdf" },
     { title: "Đề thi thử Listening (Mới)", file: "mock-tests/Mock-Test-1-Listening-2.pdf" },
     { title: "Đề thi thử Chinese (Mới)", file: "mock-tests/Mock-Test-1-Chinese-2.pdf" },
+    { title: "Vở Tập Đọc & Viết Chinese (4 trang)", file: "mock-tests/Chinese-Speak-and-Write-Workbook.pdf" },
     { title: "Đáp án Đề thi thử (Phụ huynh)", file: "mock-tests/Mock-Test-1-Answer-Key.pdf" }
   ],
 
