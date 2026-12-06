@@ -974,6 +974,268 @@
       .replace(/>/g, "&gt;");
   }
 
+  // ==================== ROBUST SPEECH RECOGNITION + LOCAL VOICE RECORDER ====================
+  let activeRecognition = null;
+  let activeRecBtn = null;
+  let activeRecBtnLabel = "";
+
+  function stopActiveRecognition() {
+    if (activeRecognition) {
+      try {
+        activeRecognition.onend = null;
+        activeRecognition.onerror = null;
+        activeRecognition.onresult = null;
+        activeRecognition.abort();
+      } catch {
+        // Ignore abort errors
+      }
+      activeRecognition = null;
+    }
+    if (activeRecBtn) {
+      activeRecBtn.classList.remove("is-recording");
+      activeRecBtn.textContent = activeRecBtnLabel || "🎤 Bé nói thử";
+      activeRecBtn = null;
+    }
+  }
+
+  function startSpeechPractice({ btn, outEl, lang, keywords, defaultLabel, onResultText }) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      outEl.classList.remove("hidden");
+      outEl.textContent = "⚠️ Trình duyệt này không hỗ trợ nhận diện giọng nói. Bé hãy dùng nút '🎙️ Ghi âm' bên cạnh để nghe lại giọng mình nhé!";
+      return;
+    }
+
+    // If tapping the currently listening button, stop it cleanly to finalize transcript
+    if (activeRecBtn === btn && activeRecognition) {
+      try {
+        activeRecognition.stop();
+      } catch {
+        stopActiveRecognition();
+      }
+      return;
+    }
+
+    // Stop any previous recognition & cancel TTS so audio session doesn't conflict (critical on iPad)
+    stopActiveRecognition();
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore
+      }
+    }
+
+    outEl.classList.remove("hidden");
+    outEl.textContent = "🔴 Đang mở micro... Bé hãy nói to và rõ nhé!";
+
+    let latestTranscript = "";
+    let allAlternatives = [];
+    let hadError = false;
+    let finalized = false;
+
+    const finishEvaluation = () => {
+      if (finalized) return;
+      finalized = true;
+      if (activeRecBtn === btn) {
+        btn.classList.remove("is-recording");
+        btn.textContent = defaultLabel;
+        activeRecBtn = null;
+        activeRecognition = null;
+      }
+      if (hadError) return;
+      const clean = latestTranscript.trim();
+      if (!clean) {
+        outEl.textContent =
+          "⚠️ Micro không nhận được tiếng nào (kiểm tra xem micro máy có bị tắt tiếng không, hoặc thử nút '🎙️ Ghi âm' bên cạnh nhé!).";
+        return;
+      }
+      if (onResultText) {
+        outEl.textContent = onResultText(clean, allAlternatives);
+      } else if (keywords && keywords.length) {
+        const haystack = [clean, ...allAlternatives].join(" ").toLowerCase();
+        const hit = keywords.some((k) => haystack.includes(k.toLowerCase()));
+        outEl.textContent = hit
+          ? `🗣️ Máy nghe được: "${clean}" — Chuẩn từ khóa rồi, giỏi lắm bé ơi! ⭐⭐⭐`
+          : `🗣️ Máy nghe được: "${clean}" — Bé nói rất tự tin! Thử đọc rõ thêm từ khóa gợi ý nhé! ⭐`;
+      } else {
+        outEl.textContent = `🗣️ Máy nghe được: "${clean}" — Giỏi lắm bé ơi! ⭐`;
+      }
+    };
+
+    try {
+      const rec = new SpeechRec();
+      rec.lang = lang || "en-US";
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 3;
+
+      activeRecognition = rec;
+      activeRecBtn = btn;
+      activeRecBtnLabel = defaultLabel;
+      btn.classList.add("is-recording");
+      btn.textContent = "⏹️ Đang nghe... (Bấm dừng)";
+
+      rec.onstart = () => {
+        outEl.textContent = "🎙️ Micro đã sẵn sàng! Bé nói ngay bây giờ nhé...";
+      };
+
+      rec.onaudiostart = () => {
+        outEl.textContent = "🎙️ Đang thu âm giọng bé... (nói xong đợi 1 giây hoặc bấm 'Đang nghe' để dừng)";
+      };
+
+      rec.onresult = (ev) => {
+        let combined = "";
+        const alts = [];
+        for (let i = 0; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          if (res[0] && res[0].transcript) {
+            combined += (combined ? " " : "") + res[0].transcript;
+          }
+          for (let j = 0; j < res.length; j++) {
+            if (res[j] && res[j].transcript) alts.push(res[j].transcript);
+          }
+        }
+        latestTranscript = combined.trim();
+        allAlternatives = alts;
+        if (latestTranscript) {
+          outEl.textContent = `🎙️ Đang nghe thấy: "${latestTranscript}"...`;
+        }
+      };
+
+      rec.onerror = (ev) => {
+        hadError = true;
+        const code = ev && ev.error ? ev.error : "unknown";
+        if (code === "aborted") {
+          hadError = false;
+          return;
+        }
+        const msgMap = {
+          "not-allowed":
+            "⚠️ Trình duyệt đang CHẶN quyền Micro (not-allowed). Hãy bấm biểu tượng ổ khóa/cài đặt trên thanh địa chỉ → Cho phép Micro rồi tải lại trang!",
+          "service-not-allowed":
+            "⚠️ Dịch vụ nhận diện giọng nói bị tắt (service-not-allowed). Trên iPad: vào Cài đặt → Cài đặt chung → Bàn phím → bật 'Đọc chính tả' (Enable Dictation), hoặc dùng nút '🎙️ Ghi âm'!",
+          network:
+            "⚠️ Lỗi kết nối dịch vụ giọng nói (network — thường gặp trên trình duyệt Brave/mạng chặn Google Speech). Hãy mở bằng Chrome/Safari hoặc dùng nút '🎙️ Ghi âm' bên cạnh (chạy offline 100%)!",
+          "audio-capture":
+            "⚠️ Không tìm thấy Micro (audio-capture). Kiểm tra lại tai nghe/micro trên máy hoặc ứng dụng khác đang dùng micro!",
+          "no-speech":
+            "⚠️ Micro đã mở nhưng chưa nhận được giọng nói (no-speech). Hãy nói to và gần micro hơn, hoặc kiểm tra micro có đang bị Mute không!"
+        };
+        outEl.textContent =
+          msgMap[code] ||
+          `⚠️ Chưa nhận được tín hiệu micro (mã lỗi: ${code}). Bé có thể bấm nút '🎙️ Ghi âm' bên cạnh để thu âm nghe lại nhé!`;
+        if (activeRecBtn === btn) {
+          btn.classList.remove("is-recording");
+          btn.textContent = defaultLabel;
+          activeRecBtn = null;
+          activeRecognition = null;
+        }
+      };
+
+      rec.onend = () => {
+        finishEvaluation();
+      };
+
+      rec.start();
+    } catch (err) {
+      hadError = true;
+      stopActiveRecognition();
+      outEl.textContent = `⚠️ Không mở được micro (${err && err.message ? err.message : "lỗi trình duyệt"}). Bé hãy dùng nút '🎙️ Ghi âm' bên cạnh nhé!`;
+    }
+  }
+
+  let activeRecorder = null;
+  let activeRecStream = null;
+  let activeRecorderBtn = null;
+
+  async function toggleLocalRecorder(btn, outEl) {
+    // Stop if already recording on this button
+    if (activeRecorder && activeRecorderBtn === btn) {
+      try {
+        activeRecorder.stop();
+      } catch {
+        // Ignore
+      }
+      return;
+    }
+
+    // Stop any previous recorder or speech recognition
+    stopActiveRecognition();
+    if (activeRecorder) {
+      try {
+        activeRecorder.stop();
+      } catch {
+        // Ignore
+      }
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore
+      }
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      outEl.classList.remove("hidden");
+      outEl.textContent = "⚠️ Trình duyệt không hỗ trợ ghi âm trực tiếp — bé hãy đọc to cho ba mẹ nghe nhé!";
+      return;
+    }
+
+    outEl.classList.remove("hidden");
+    outEl.textContent = "🎙️ Đang xin quyền Micro để ghi âm...";
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks = [];
+      const recorder = new MediaRecorder(stream);
+
+      activeRecorder = recorder;
+      activeRecStream = stream;
+      activeRecorderBtn = btn;
+
+      btn.classList.add("is-recording");
+      btn.textContent = "⏹️ Dừng ghi âm";
+      outEl.textContent = "🔴 Đang ghi âm giọng bé... Nói xong bấm '⏹️ Dừng ghi âm' để nghe lại!";
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        if (activeRecStream) {
+          activeRecStream.getTracks().forEach((t) => t.stop());
+          activeRecStream = null;
+        }
+        btn.classList.remove("is-recording");
+        btn.textContent = "🎙️ Ghi âm";
+        activeRecorder = null;
+        activeRecorderBtn = null;
+
+        if (!chunks.length) {
+          outEl.textContent = "⚠️ Chưa thu được âm thanh nào — bé thử bấm ghi âm lại nhé!";
+          return;
+        }
+        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        const url = URL.createObjectURL(blob);
+        outEl.innerHTML = `
+          <div style="margin-bottom:6px;">🎧 <strong>Nghe lại giọng bé vừa đọc</strong> (so sánh với nút 🔊 Nghe mẫu):</div>
+          <audio controls src="${url}" style="width:100%;max-width:340px;height:38px;"></audio>
+        `;
+      };
+
+      recorder.start();
+    } catch (err) {
+      btn.classList.remove("is-recording");
+      btn.textContent = "🎙️ Ghi âm";
+      outEl.textContent =
+        err && err.name === "NotAllowedError"
+          ? "⚠️ Bạn chưa cấp quyền Micro cho trang web này. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để Cho phép Micro!"
+          : `⚠️ Không mở được micro để ghi âm (${err && err.name ? err.name : "lỗi thiết bị"}).`;
+    }
+  }
+
   // ==================== PAPER B: SPEAKING ENGLISH (NEW CORNERSTONE 2 — IPAD) ====================
   function renderSpeakingPaperB(container) {
     const examinerQAs = [
@@ -1149,6 +1411,7 @@
     ];
 
     const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    const hasRecorder = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined");
 
     container.innerHTML = `
       <div class="paper-b-note" style="background:#f0fdfa;border-color:#5eead4;color:#115e59;">
@@ -1178,6 +1441,7 @@
                 <button type="button" class="btn btn-sm btn-ghost sp-toggle-hint">👀 Gợi ý</button>
                 <button type="button" class="btn btn-sm btn-accent" data-sp-speak="${escapeAttr(item.a)}">🔊 Nghe mẫu</button>
                 ${hasSpeechRec ? `<button type="button" class="btn btn-sm btn-primary" data-sp-mic="${item.id}">🎤 Bé nói thử</button>` : ""}
+                ${hasRecorder ? `<button type="button" class="btn btn-sm btn-warn" data-sp-rec="${item.id}">🎙️ Ghi âm</button>` : ""}
                 <button type="button" class="icon-toggle sp-done-btn" data-sp-done="${item.id}">✅ Đã nói tốt</button>
               </div>
               <div class="zh-mic-result hidden"></div>
@@ -1239,6 +1503,7 @@
           <div class="zh-speak-actions" style="margin-top:10px;">
             <button type="button" id="spPlaySpeechBtn" class="listen-play-btn">🔊 Nghe toàn bộ bài nói của bé</button>
             ${hasSpeechRec ? `<button type="button" id="spMicSpeechBtn" class="btn btn-sm btn-primary">🎤 Bé thuyết trình thử</button>` : ""}
+            ${hasRecorder ? `<button type="button" id="spRecSpeechBtn" class="btn btn-sm btn-warn">🎙️ Ghi âm</button>` : ""}
           </div>
           <div id="spSpeechMicOut" class="zh-mic-result hidden"></div>
         </div>
@@ -1336,35 +1601,20 @@
       });
     }
 
-    // Optional English Speech Recognition
+    // English Speech Recognition (robust manager with interim results & clear error diagnosis)
     if (hasSpeechRec) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       container.querySelectorAll("[data-sp-mic]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".sp-qa-card");
           const out = card.querySelector(".zh-mic-result");
           const keywords = (card.dataset.keywords || "").split(",").filter(Boolean);
-          out.classList.remove("hidden");
-          out.textContent = "🎤 Đang nghe bé nói tiếng Anh...";
-          try {
-            const rec = new SpeechRec();
-            rec.lang = "en-US";
-            rec.interimResults = false;
-            rec.onresult = (ev) => {
-              const heard = ev.results[0][0].transcript;
-              const lower = heard.toLowerCase();
-              const hit = keywords.some((k) => lower.includes(k));
-              out.textContent = hit
-                ? `🗣️ Máy nghe được: "${heard}" — Chuẩn từ khóa rồi, giỏi lắm bé ơi! ⭐⭐⭐`
-                : `🗣️ Máy nghe được: "${heard}" — Bé nói rất tự tin! Thử đọc rõ thêm từ khóa gợi ý nhé! ⭐`;
-            };
-            rec.onerror = () => {
-              out.textContent = "⚠️ Chưa nghe rõ giọng bé (hãy cấp quyền micro trên iPad hoặc nói gần hơn nhé!).";
-            };
-            rec.start();
-          } catch {
-            out.textContent = "⚠️ Trình duyệt chưa mở được micro — bé hãy đọc to cho ba mẹ nghe nhé!";
-          }
+          startSpeechPractice({
+            btn,
+            outEl: out,
+            lang: "en-US",
+            keywords,
+            defaultLabel: "🎤 Bé nói thử"
+          });
         });
       });
 
@@ -1372,23 +1622,32 @@
       if (micSpeechBtn) {
         micSpeechBtn.addEventListener("click", () => {
           const out = container.querySelector("#spSpeechMicOut");
-          out.classList.remove("hidden");
-          out.textContent = "🎤 Đang nghe bé thuyết trình...";
-          try {
-            const rec = new SpeechRec();
-            rec.lang = "en-US";
-            rec.interimResults = false;
-            rec.onresult = (ev) => {
-              const heard = ev.results[0][0].transcript;
-              out.textContent = `🗣️ Máy nghe được: "${heard}" — Thuyết trình tuyệt vời quá bé ơi! 🌟`;
-            };
-            rec.onerror = () => {
-              out.textContent = "⚠️ Chưa nghe rõ micro — bé cứ đứng thẳng và đọc to cho ba mẹ chấm sao nhé!";
-            };
-            rec.start();
-          } catch {
-            out.textContent = "⚠️ Trình duyệt chưa hỗ trợ micro — bé cứ đọc to bài thuyết trình nhé!";
-          }
+          startSpeechPractice({
+            btn: micSpeechBtn,
+            outEl: out,
+            lang: "en-US",
+            defaultLabel: "🎤 Bé thuyết trình thử",
+            onResultText: (heard) => `🗣️ Máy nghe được: "${heard}" — Thuyết trình tuyệt vời quá bé ơi! 🌟`
+          });
+        });
+      }
+    }
+
+    // Local Voice Recorder fallback (works 100% offline on iPad Safari, Chrome, Edge, Brave)
+    if (hasRecorder) {
+      container.querySelectorAll("[data-sp-rec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".sp-qa-card");
+          const out = card.querySelector(".zh-mic-result");
+          toggleLocalRecorder(btn, out);
+        });
+      });
+
+      const recSpeechBtn = container.querySelector("#spRecSpeechBtn");
+      if (recSpeechBtn) {
+        recSpeechBtn.addEventListener("click", () => {
+          const out = container.querySelector("#spSpeechMicOut");
+          toggleLocalRecorder(recSpeechBtn, out);
         });
       }
     }
@@ -1474,6 +1733,7 @@
     ];
 
     const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    const hasRecorder = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined");
 
     container.innerHTML = `
       <div class="paper-b-note" style="background:#fff1f2;border-color:#fda4af;color:#9f1239;">
@@ -1613,30 +1873,19 @@
       btn.addEventListener("click", () => btn.classList.toggle("is-known"));
     });
 
-    // Optional Speech Recognition for Speaking practice
+    // Optional Speech Recognition for Chinese Speaking practice (using shared robust manager)
     if (hasSpeechRec) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       container.querySelectorAll("[data-zh-mic]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".zh-speak-card");
           const out = card.querySelector(".zh-mic-result");
-          out.classList.remove("hidden");
-          out.textContent = "🎤 Đang nghe bé đọc tiếng Trung...";
-          try {
-            const rec = new SpeechRec();
-            rec.lang = "zh-CN";
-            rec.interimResults = false;
-            rec.onresult = (ev) => {
-              const heard = ev.results[0][0].transcript;
-              out.textContent = `🗣️ Máy nghe được: "${heard}" — Giỏi lắm bé ơi! ⭐`;
-            };
-            rec.onerror = () => {
-              out.textContent = "⚠️ Chưa nhận được giọng đọc (bố mẹ nghe bé đọc và bấm '✅ Đã đọc rõ' nha!).";
-            };
-            rec.start();
-          } catch {
-            out.textContent = "⚠️ Thiết bị không bật micro — bố mẹ nghe bé đọc trực tiếp nhé!";
-          }
+          startSpeechPractice({
+            btn,
+            outEl: out,
+            lang: "zh-CN",
+            defaultLabel: "🎤 Bé đọc thử",
+            onResultText: (heard) => `🗣️ Máy nghe được: "${heard}" — Giỏi lắm bé ơi! ⭐`
+          });
         });
       });
     }
