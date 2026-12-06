@@ -385,6 +385,129 @@ const QUIZ_BANK = {
     { q: "Điền vào câu: 老师，___！(Goodbye, teacher!)", speak: "老师，再见", lang: "zh-CN", options: ["她", "再见", "中国", "了"], answer: "再见", explain: "老师，再见！(Lǎoshī, zàijiàn!)" },
     { q: "Điền vào câu: 我爱 ___。(I love Mom.)", speak: "我爱妈妈", lang: "zh-CN", options: ["妈妈", "书包", "十五", "下"], answer: "妈妈", explain: "我爱妈妈。(Wǒ ài māma.) = Con yêu mẹ." },
     { q: "Điền vào câu: 下课 ___！(Class is over!)", speak: "下课了", lang: "zh-CN", options: ["有", "她", "了", "书"], answer: "了", explain: "下课了！(Xiàkè le!) = Tan học rồi!" }
+  ],
+
+  speaking: [
+    {
+      q: "In 'The Ugly Duckling', what does the duckling become at the end of the story?",
+      speak: "In The Ugly Duckling, what does the duckling become at the end of the story?",
+      options: ["A beautiful swan", "A big goose", "A brown horse", "A little chick"],
+      answer: "A beautiful swan",
+      explain: "Cuối truyện (p. 90), chú vịt con lớn lên thành một chú thiên nga xinh đẹp (a beautiful swan)!"
+    },
+    {
+      q: "Why is the duckling sad in 'The Ugly Duckling'?",
+      speak: "Why is the duckling sad in The Ugly Duckling?",
+      options: [
+        "The animals are not kind and call him ugly",
+        "He lost his schoolbag",
+        "The pool is too cold",
+        "He cannot ride a bicycle"
+      ],
+      answer: "The animals are not kind and call him ugly",
+      explain: "Đàn ngỗng và anh chị em không tốt với chú, gọi chú là xấu xí (ugly) nên chú buồn và bỏ đi."
+    },
+    {
+      q: "In 'Fun on a Hot Day', what is Rosa's idea to stay cool?",
+      speak: "In Fun on a Hot Day, what is Rosa's idea to stay cool?",
+      options: [
+        "Swim in Uncle Jake's cool pool",
+        "Go to the beach to play baseball",
+        "Ride a horse in the park",
+        "Eat eggs and toast"
+      ],
+      answer: "Swim in Uncle Jake's cool pool",
+      explain: "Rosa nghĩ ra ý tưởng sang bơi ở hồ bơi mát lạnh nhà chú Jake (Uncle Jake's cool pool)."
+    },
+    {
+      q: "In 'Fun on a Hot Day', who calls Uncle Jake on the phone?",
+      speak: "In Fun on a Hot Day, who calls Uncle Jake on the phone?",
+      options: ["Joe", "Rosa", "Kate", "Jan"],
+      answer: "Joe",
+      explain: "Joe nói: 'I will call Uncle Jake to ask him if we can swim in his pool.'"
+    },
+    {
+      q: "In 'Who Woke Up?', what does Joe get from the hen's nest?",
+      speak: "In Who Woke Up, what does Joe get from the hen's nest?",
+      options: ["Lots of eggs", "Cold milk", "Sweet honey", "A soccer ball"],
+      answer: "Lots of eggs",
+      explain: "Trang 142: Joe is getting lots of eggs from the hen's nest."
+    },
+    {
+      q: "In 'Who Woke Up?', what is Kate getting from the beehive?",
+      speak: "In Who Woke Up, what is Kate getting from the beehive?",
+      options: ["Honey", "Milk", "Eggs", "Toast"],
+      answer: "Honey",
+      explain: "Trang 144: Kate is checking the bees in the beehive and getting honey."
+    },
+    {
+      q: "In 'Who Woke Up?', what is Jan doing in the park?",
+      speak: "In Who Woke Up, what is Jan doing in the park?",
+      options: [
+        "She is riding a big brown horse named Rose",
+        "She is swimming in a cool pool",
+        "She is playing bowling",
+        "She is feeding a swan"
+      ],
+      answer: "She is riding a big brown horse named Rose",
+      explain: "Trang 146: Jan is riding Rose, a big brown horse, in the park."
+    },
+    {
+      q: "Description Game (p. 170): 'It's long, thin, and yellow. We use it to write. Can you guess what it is?'",
+      speak: "It's long, thin, and yellow. We use it to write. Can you guess what it is?",
+      options: ["A pencil", "A soccer ball", "A horse", "A helmet"],
+      answer: "A pencil",
+      explain: "Ví dụ trang 170: long, thin, yellow, write → A pencil!"
+    },
+    {
+      q: "Description Game: 'It's round, black and white. You kick it in a game. Can you guess what it is?'",
+      speak: "It's round, black and white. You kick it in a game. Can you guess what it is?",
+      options: ["A soccer ball", "A pencil", "A beehive", "A swan"],
+      answer: "A soccer ball",
+      explain: "Quả bóng tròn đen trắng và dùng chân đá (kick) → A soccer ball!"
+    },
+    {
+      q: "Playing Ball (p. 165): How many players are on a baseball team?",
+      speak: "How many players are on a baseball team?",
+      options: ["9 players", "2 players", "5 players", "11 players"],
+      answer: "9 players",
+      explain: "Trang 165: 'There are nine players on a baseball team.'"
+    },
+    {
+      q: "Grammar (Will + Verb): 'When I grow up, I ___ a doctor.'",
+      speak: "When I grow up, I will be a doctor.",
+      options: ["will be", "will being", "am will", "will to be"],
+      answer: "will be",
+      explain: "Sau 'will' luôn dùng động từ nguyên mẫu (will + be)."
+    },
+    {
+      q: "Grammar (Object Pronoun): 'The duckling is a swan now. People watch ___ swim.'",
+      speak: "The duckling is a swan now. People watch him swim.",
+      options: ["him", "he", "she", "they"],
+      answer: "him",
+      explain: "Sau động từ 'watch' dùng đại từ tân ngữ (Object Pronoun): him."
+    },
+    {
+      q: "Grammar (Present Progressive): 'Dan and Nan ___ drinking cold milk.'",
+      speak: "Dan and Nan are drinking cold milk.",
+      options: ["are", "is", "am", "will"],
+      answer: "are",
+      explain: "Dan and Nan (2 người = They) đi với 'are' + V-ing."
+    },
+    {
+      q: "Grammar (Plural Nouns): 'Today we visited two ___.' (beach)",
+      speak: "Today we visited two beaches.",
+      options: ["beaches", "beachs", "beach", "beachies"],
+      answer: "beaches",
+      explain: "Danh từ tận cùng bằng -ch thêm -es: beach → beaches."
+    },
+    {
+      q: "Grammar (Simple Present): 'My friends and I ___ in the park after school.'",
+      speak: "My friends and I play in the park after school.",
+      options: ["play", "plays", "playing", "is play"],
+      answer: "play",
+      explain: "'My friends and I' = We → Simple Present giữ nguyên động từ 'play'."
+    }
   ]
 };
 
@@ -538,10 +661,11 @@ const QUIZ_BANK = {
     if (subject === "mixed") {
       const m = shuffle(QUIZ_BANK.math).slice(0, 4).map((q) => ({ ...q, subject: "math" }));
       const sc = shuffle(QUIZ_BANK.science).slice(0, 3).map((q) => ({ ...q, subject: "science" }));
-      const ss = shuffle(QUIZ_BANK.social).slice(0, 3).map((q) => ({ ...q, subject: "social" }));
-      const zh = shuffle(QUIZ_BANK.chinese).slice(0, 3).map((q) => ({ ...q, subject: "chinese" }));
+      const ss = shuffle(QUIZ_BANK.social).slice(0, 2).map((q) => ({ ...q, subject: "social" }));
+      const sp = shuffle(QUIZ_BANK.speaking).slice(0, 3).map((q) => ({ ...q, subject: "speaking" }));
+      const zh = shuffle(QUIZ_BANK.chinese).slice(0, 2).map((q) => ({ ...q, subject: "chinese" }));
       const v = buildVocabQuestions(2);
-      pool = shuffle([...m, ...sc, ...ss, ...zh, ...v]);
+      pool = shuffle([...m, ...sc, ...ss, ...sp, ...zh, ...v]);
       return limit === "all" ? pool : pool.slice(0, limit);
     }
 
@@ -598,6 +722,7 @@ const QUIZ_BANK = {
       math: { label: "MATH", cls: "subj-math" },
       science: { label: "SCIENCE", cls: "subj-science" },
       social: { label: "SOCIAL STUDIES", cls: "subj-social" },
+      speaking: { label: "SPEAKING ENGLISH", cls: "subj-speaking" },
       chinese: { label: "CHINESE 中文", cls: "subj-chinese" },
       vocab: { label: "VOCABULARY", cls: "subj-listening" }
     };

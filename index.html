@@ -56,6 +56,9 @@
       <button class="tab" data-tab="listening" role="tab" aria-selected="false">
         🎧 Listening &amp; Audio
       </button>
+      <button class="tab" data-tab="speaking" role="tab" aria-selected="false">
+        🗣️ Speaking English <span class="ipad-pill">MỚI</span>
+      </button>
       <button class="tab" data-tab="chinese" role="tab" aria-selected="false">
         🐼 Chinese (中文)
       </button>
@@ -117,6 +120,11 @@
               <span class="qsc-icon">🏙️</span>
               <strong>Social Studies</strong>
               <span>City vs Country, Hàng xóm, Nguyên liệu thô</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="speaking">
+              <span class="qsc-icon">🗣️</span>
+              <strong>Speaking English</strong>
+              <span>NCS2 Unit 2–3: Stories, Description Game &amp; Grammar</span>
             </button>
             <button type="button" class="quiz-subj-card" data-quiz-subject="chinese">
               <span class="qsc-icon">🐼</span>
@@ -236,6 +244,7 @@
           <button type="button" class="pill" data-sheet="scienceB">📝 Đề thi thử Science B (7 phần)</button>
           <button type="button" class="pill" data-sheet="socialB">📝 Đề thi thử Social B (6 phần)</button>
           <button type="button" class="pill" data-sheet="listeningB">🎧 Đề thi thử Listening B (4 phần)</button>
+          <button type="button" class="pill" data-sheet="speakingB">🗣️ Luyện Speaking English (NCS2)</button>
           <button type="button" class="pill" data-sheet="chineseB">🐼 Đề Chinese (Speak &amp; Write)</button>
           <button type="button" class="pill" data-sheet="math">🎲 Toán đổi số</button>
           <button type="button" class="pill" data-sheet="science">🎲 Khoa học ngẫu nhiên</button>
@@ -265,6 +274,7 @@
           <button class="pill" data-subject="science">Science</button>
           <button class="pill" data-subject="social">Social Studies</button>
           <button class="pill" data-subject="listening">Listening</button>
+          <button class="pill" data-subject="speaking">🗣️ Speaking</button>
           <button class="pill" data-subject="chinese">🐼 Chinese</button>
           <button class="pill pill-star" data-subject="review">⭐ Cần ôn thêm (<span id="reviewCount">0</span>)</button>
         </div>
@@ -435,6 +445,48 @@
       </div>
 
       <div id="listeningContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 5B: SPEAKING ENGLISH (NEW CORNERSTONE 2) -->
+    <section id="panel-speaking" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-speaking">
+        <div>
+          <h2>🗣️ Ôn tập Speaking English — New Cornerstone 2 (Units 2 &amp; 3)</h2>
+          <p>Bám sát đề cương Final Term 1 (Student Book trang 80–91, 96–105, 110–111, 120–125, 138–149, 164–174). Bấm biểu tượng <strong>🔊</strong> để nghe giám khảo hỏi &amp; nghe câu trả lời mẫu, hoặc vào <strong>🗣️ Luyện Speaking English trên iPad</strong> để tập nói tương tác!</p>
+        </div>
+      </div>
+
+      <div class="cheatsheet-grid">
+        <div class="cheat-card">
+          <h3>🌟 3 Mẹo Ghi Điểm Cao Khi Thi Nói</h3>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Kỹ năng</th><th>Cách thực hiện (Speaking Tips)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Giọng nói</strong></td><td>Nói to, rõ ràng (<em>speak clearly and loudly</em>) để thầy cô nghe rõ.</td></tr>
+              <tr><td><strong>Biểu cảm</strong></td><td>Dùng cử chỉ tay (<em>gestures</em>), mỉm cười và lên xuống giọng tự nhiên.</td></tr>
+              <tr><td><strong>Trả lời đủ câu</strong></td><td>Luôn nói cả câu (VD: <em>"It's a swan."</em> thay vì chỉ nói <em>"Swan"</em>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cheat-card">
+          <h3>🔮 Mẫu Câu Trò Chơi Đoán Đồ Vật (p. 170–171)</h3>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Vai</th><th>Mẫu câu (Useful Language)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Người mô tả</strong></td><td><em>"It's <strong>___</strong> and <strong>___</strong>. Can you guess what it is?"</em></td></tr>
+              <tr><td><strong>Người đoán</strong></td><td><em>"Is it a <strong>___</strong>?"</em></td></tr>
+              <tr><td><strong>Trả lời</strong></td><td><em>"Yes, it is!"</em> hoặc <em>"No, it isn't. Guess again."</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="speakingContent" class="answer-sections"></div>
     </section>
 
     <!-- TAB 6: CHINESE -->

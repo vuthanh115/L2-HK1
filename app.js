@@ -52,6 +52,7 @@
       science: "Science",
       social: "Social",
       listening: "Listening",
+      speaking: "Speaking",
       chinese: "Chinese"
     };
     return map[subj] || subj;
@@ -79,6 +80,7 @@
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceB">🔬 Làm Science B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialB">🏙️ Làm Social B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningB">🎧 Làm Listening B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="speakingB">🗣️ Luyện Speaking English trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="chineseB">🐼 Làm Chinese (Speak &amp; Write)</button>
     `;
 
@@ -153,6 +155,12 @@
         const itemsHtml = sec.items
           .map((item, iIdx) => {
             const trapBadge = item.trap ? `<span class="trap-tag">⚠️ Câu bẫy</span>` : "";
+            const speakQBtn = item.speakQ
+              ? `<button type="button" class="speak-mini" data-qa-speak="${escapeHtml(item.speakQ)}" title="Nghe câu hỏi">🔊</button> `
+              : "";
+            const speakABtn = item.speakA
+              ? `<button type="button" class="speak-mini speak-mini-ans" data-qa-speak="${escapeHtml(item.speakA)}" title="Nghe câu trả lời mẫu">🔊 Nghe mẫu</button>`
+              : "";
             const maskedClass = state.showAnswers ? "" : "masked";
             const answerDisplay = state.showAnswers ? `✅ ${item.a}` : "👀 Bấm để xem đáp án";
             const explainHtml =
@@ -164,14 +172,17 @@
 
             return `
               <div class="qa-item ${item.trap ? "is-trap" : ""}">
-                <div class="qa-q">${item.q}${trapBadge}</div>
-                <button
-                  type="button"
-                  class="qa-answer-btn ${maskedClass}"
-                  data-answer="${escapeHtml(item.a)}"
-                  data-revealed="${state.showAnswers ? "1" : "0"}"
-                  aria-label="Hiện hoặc ẩn đáp án câu ${sIdx + 1}.${iIdx + 1}"
-                >${answerDisplay}</button>
+                <div class="qa-q">${speakQBtn}${item.q}${trapBadge}</div>
+                <div class="qa-ans-row">
+                  <button
+                    type="button"
+                    class="qa-answer-btn ${maskedClass}"
+                    data-answer="${escapeHtml(item.a)}"
+                    data-revealed="${state.showAnswers ? "1" : "0"}"
+                    aria-label="Hiện hoặc ẩn đáp án câu ${sIdx + 1}.${iIdx + 1}"
+                  >${answerDisplay}</button>
+                  ${speakABtn}
+                </div>
                 ${explainHtml}
               </div>
             `;
@@ -195,7 +206,7 @@
       btn.addEventListener("click", () => {
         const isRevealed = btn.dataset.revealed === "1";
         const answer = btn.dataset.answer;
-        const explainEl = btn.parentElement.querySelector("[data-explain]");
+        const explainEl = btn.closest(".qa-item").querySelector("[data-explain]");
         if (isRevealed) {
           btn.dataset.revealed = "0";
           btn.classList.add("masked");
@@ -209,6 +220,11 @@
         }
       });
     });
+
+    // Bind Speaking audio buttons in Q&A sections
+    container.querySelectorAll("[data-qa-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakWord(btn.dataset.qaSpeak, false));
+    });
   }
 
   function renderAllAnswerTabs() {
@@ -216,6 +232,7 @@
     renderAnswerSections("scienceContent", APP_DATA.science);
     renderAnswerSections("socialContent", APP_DATA.social);
     renderAnswerSections("listeningContent", APP_DATA.listening);
+    renderAnswerSections("speakingContent", APP_DATA.speaking);
     renderAnswerSections("chineseContent", APP_DATA.chinese);
   }
 

@@ -965,6 +965,437 @@
     bindChoicePills(container);
   }
 
+  function escapeAttr(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  // ==================== PAPER B: SPEAKING ENGLISH (NEW CORNERSTONE 2 — IPAD) ====================
+  function renderSpeakingPaperB(container) {
+    const examinerQAs = [
+      {
+        id: "sp_q1",
+        tag: "Unit 2 • The Ugly Duckling",
+        q: "Why is the duckling sad?",
+        a: "He is sad because the other animals are not kind to him. They call him ugly.",
+        vi: "Chú vịt con buồn vì các con vật khác không tốt với chú và gọi chú là xấu xí.",
+        keywords: ["sad", "ugly", "kind", "animals", "duckling"]
+      },
+      {
+        id: "sp_q2",
+        tag: "Unit 2 • The Ugly Duckling",
+        q: "What happened to the duckling at the end of the story?",
+        a: "He grows up into a beautiful swan! Other swans are his friends.",
+        vi: "Chú lớn lên thành một chú thiên nga xinh đẹp và kết bạn với các chú thiên nga khác.",
+        keywords: ["swan", "beautiful", "friends"]
+      },
+      {
+        id: "sp_q3",
+        tag: "Unit 2 • Fun on a Hot Day",
+        q: "What is Rosa's idea on the hot day?",
+        a: "Rosa's idea is to swim in Uncle Jake's cool pool.",
+        vi: "Ý tưởng của Rosa là sang bơi ở hồ bơi mát lạnh nhà chú Jake.",
+        keywords: ["pool", "cool", "swim", "jake", "uncle"]
+      },
+      {
+        id: "sp_q4",
+        tag: "Unit 2 • Personal Question",
+        q: "What do you want to be when you grow up?",
+        a: "When I grow up, I want to be a doctor. I will help people stay healthy!",
+        vi: "Khi lớn lên, con muốn làm bác sĩ (hoặc nghề bé thích + I will...).",
+        keywords: ["grow", "want", "will", "doctor", "teacher", "pilot", "artist", "soccer"]
+      },
+      {
+        id: "sp_q5",
+        tag: "Unit 3 • Who Woke Up?",
+        q: "What does Joe get from the hen's nest?",
+        a: "Joe is getting lots of eggs from the hen's nest.",
+        vi: "Joe đang lấy rất nhiều trứng từ ổ gà mái.",
+        keywords: ["eggs", "egg", "hen", "nest", "getting"]
+      },
+      {
+        id: "sp_q6",
+        tag: "Unit 3 • Who Woke Up?",
+        q: "What happens in the park?",
+        a: "Jan is riding a big brown horse in the park. Her friends are petting its soft nose.",
+        vi: "Jan đang cưỡi chú ngựa nâu to tên Rose trong công viên.",
+        keywords: ["horse", "riding", "park", "rose", "brown", "petting"]
+      },
+      {
+        id: "sp_q7",
+        tag: "Unit 3 • Personal Question",
+        q: "What do you do when you wake up?",
+        a: "When I wake up, I brush my teeth, eat breakfast, and go to school.",
+        vi: "Khi thức dậy, con đánh răng, ăn sáng và đi học.",
+        keywords: ["wake", "brush", "teeth", "breakfast", "school", "eat"]
+      },
+      {
+        id: "sp_q8",
+        tag: "Unit 3 • Playing Ball",
+        q: "What ball game or sport do you like?",
+        a: "I like soccer! You kick a round ball and run fast.",
+        vi: "Con thích bóng đá! (Hoặc basketball, bowling, baseball.)",
+        keywords: ["like", "soccer", "basketball", "baseball", "bowling", "ball", "kick"]
+      }
+    ];
+
+    const descGameItems = [
+      {
+        id: "sp_dg0",
+        clue: "It's long, thin, and yellow. We use it to write. Can you guess what it is?",
+        opts: ["✏️ Pencil", "⚽ Soccer ball", "🐴 Horse", "⛑️ Helmet"],
+        ans: "✏️ Pencil",
+        explain: "Unit 3 p. 170: long, thin, yellow, write → Pencil!"
+      },
+      {
+        id: "sp_dg1",
+        clue: "It's round, black and white. You kick it in a game. Can you guess what it is?",
+        opts: ["⚽ Soccer ball", "✏️ Pencil", "🦢 Swan", "🍊 Orange"],
+        ans: "⚽ Soccer ball",
+        explain: "Quả bóng tròn đen trắng dùng chân đá → Soccer ball!"
+      },
+      {
+        id: "sp_dg2",
+        clue: "It's big and brown. It has a soft nose, and you can ride it in the park. Can you guess what it is?",
+        opts: ["🐴 Horse", "🦢 Swan", "✏️ Pencil", "⚽ Soccer ball"],
+        ans: "🐴 Horse",
+        explain: "Chú ngựa Rose to màu nâu có cái mũi mềm → Horse!"
+      },
+      {
+        id: "sp_dg3",
+        clue: "It's white and beautiful. It swims in the water. Can you guess what it is?",
+        opts: ["🦢 Swan", "🐴 Horse", "🍊 Orange", "⛑️ Helmet"],
+        ans: "🦢 Swan",
+        explain: "Màu trắng, xinh đẹp, bơi dưới nước → Swan!"
+      },
+      {
+        id: "sp_dg4",
+        clue: "It's hard and round. You wear it on your head when you ride a bike. Can you guess what it is?",
+        opts: ["⛑️ Helmet", "⚽ Soccer ball", "✏️ Pencil", "🍊 Orange"],
+        ans: "⛑️ Helmet",
+        explain: "Cứng, tròn, đội trên đầu khi đi xe đạp → Helmet!"
+      }
+    ];
+
+    const grammarSpeakItems = [
+      {
+        id: "sp_gr0",
+        q: "1. [Simple Present] My friends and I ___ in the park after school.",
+        speak: "My friends and I play in the park after school.",
+        opts: ["play", "plays", "playing"],
+        ans: "play",
+        explain: "I / You / We / They + động từ nguyên mẫu (play)."
+      },
+      {
+        id: "sp_gr1",
+        q: "2. [Object Pronoun] The swan is beautiful. People watch ___ swim.",
+        speak: "The swan is beautiful. People watch him swim.",
+        opts: ["him", "he", "they"],
+        ans: "him",
+        explain: "Sau động từ 'watch' dùng Object Pronoun: him."
+      },
+      {
+        id: "sp_gr2",
+        q: "3. [Will + Verb] Tomorrow is hot. I ___ Uncle Jake!",
+        speak: "Tomorrow is hot. I will call Uncle Jake!",
+        opts: ["will call", "will calling", "am call"],
+        ans: "will call",
+        explain: "Will + động từ nguyên mẫu (will call)."
+      },
+      {
+        id: "sp_gr3",
+        q: "4. [Plural Nouns] We went to two ___ this summer. (beach)",
+        speak: "We went to two beaches this summer.",
+        opts: ["beaches", "beachs", "beach"],
+        ans: "beaches",
+        explain: "Danh từ tận cùng -ch thêm -es: beach → beaches."
+      },
+      {
+        id: "sp_gr4",
+        q: "5. [Present Progressive] Look! Kate ___ honey from the beehive.",
+        speak: "Look! Kate is getting honey from the beehive.",
+        opts: ["is getting", "are getting", "get"],
+        ans: "is getting",
+        explain: "Kate (She) đi với 'is + V-ing' → is getting."
+      },
+      {
+        id: "sp_gr5",
+        q: "6. [Present Progressive] Mike and Jim ___ eggs and toast.",
+        speak: "Mike and Jim are eating eggs and toast.",
+        opts: ["are eating", "is eating", "am eating"],
+        ans: "are eating",
+        explain: "Mike and Jim (They) đi với 'are + V-ing' → are eating."
+      },
+      {
+        id: "sp_gr6",
+        q: "7. [Phonics Long a — p. 97] Từ nào có âm Long a giống 'cake'?",
+        speak: "snake, lock, chick",
+        opts: ["snake", "lock", "chick"],
+        ans: "snake",
+        explain: "Long a (a_e): cake, bake, snake, plate, lake, whale."
+      },
+      {
+        id: "sp_gr7",
+        q: "8. [Phonics Long o — p. 139] Từ nào có âm Long o giống 'rose'?",
+        speak: "bone, bun, hill",
+        opts: ["bone", "bun", "hill"],
+        ans: "bone",
+        explain: "Long o (o_e): rose, hole, nose, note, rope, pole, bone."
+      }
+    ];
+
+    const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#f0fdfa;border-color:#5eead4;color:#115e59;">
+        🗣️ <strong>Speaking English — Luyện nói tương tác trên iPad</strong> (New Cornerstone 2 • Units 2 &amp; 3). Bé bấm <strong>🔊 Nghe giám khảo hỏi</strong>, tự trả lời to rõ ràng, rồi bấm <strong>🎤 Bé nói thử</strong> hoặc lật xem gợi ý nhé!
+      </div>
+
+      <!-- SECTION 1: EXAMINER Q&A -->
+      <div class="ws-section">
+        <div class="listen-q-head">
+          <h3 style="margin:0;">🎤 1. Phỏng vấn Giám khảo (8 câu trọng tâm Unit 2 &amp; Unit 3)</h3>
+          <div class="filter-pills" id="spRatePills">
+            <button type="button" class="pill ${practiceState.listenRate <= 0.78 ? "active" : ""}" data-srate="0.75">🐢 Chậm (0.75x)</button>
+            <button type="button" class="pill ${practiceState.listenRate > 0.78 ? "active" : ""}" data-srate="0.9">⭐ Chuẩn (0.9x)</button>
+          </div>
+        </div>
+        <div class="ws-grid">
+          ${examinerQAs.map((item, idx) => `
+            <div class="ws-card sp-qa-card" data-keywords="${item.keywords.join(",")}">
+              <div class="sp-card-tag">${item.tag}</div>
+              <div class="sp-q-line">${idx + 1}. ${item.q}</div>
+              <div class="sp-hint-box hidden">
+                <div class="sp-model-en">💬 <strong>Mẫu:</strong> ${item.a}</div>
+                <div class="sp-model-vi">🇻🇳 ${item.vi}</div>
+              </div>
+              <div class="zh-speak-actions">
+                <button type="button" class="listen-play-btn" data-sp-speak="${escapeAttr(item.q)}">🔊 Nghe câu hỏi</button>
+                <button type="button" class="btn btn-sm btn-ghost sp-toggle-hint">👀 Gợi ý</button>
+                <button type="button" class="btn btn-sm btn-accent" data-sp-speak="${escapeAttr(item.a)}">🔊 Nghe mẫu</button>
+                ${hasSpeechRec ? `<button type="button" class="btn btn-sm btn-primary" data-sp-mic="${item.id}">🎤 Bé nói thử</button>` : ""}
+                <button type="button" class="icon-toggle sp-done-btn" data-sp-done="${item.id}">✅ Đã nói tốt</button>
+              </div>
+              <div class="zh-mic-result hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- SECTION 2: DESCRIPTION GAME (UNIT 3 p. 170-171) -->
+      <div class="ws-section">
+        <h3>🔮 2. Trò chơi Đoán đồ vật — Description Game (Unit 3, p. 170–171)</h3>
+        <p class="ws-hint">Bấm <strong>🔊 Nghe mô tả</strong>, chọn đồ vật đúng, rồi tập đọc to lại câu mô tả: <em>"It's ___ and ___. Can you guess what it is?"</em> (Sẽ được chấm điểm khi bấm <strong>✅ Chấm bài ngay!</strong>)</p>
+        <div class="ws-list">
+          ${descGameItems.map((item, i) => `
+            <div class="ws-card ws-row-choice" data-explain="${escapeAttr(item.explain)}">
+              <div class="ws-q-text">
+                <button type="button" class="listen-play-btn" style="padding:5px 12px;font-size:0.86rem;margin-right:6px;" data-sp-speak="${escapeAttr(item.clue)}">🔊 Nghe mô tả ${i + 1}</button>
+                <span>"${item.clue}"</span>
+              </div>
+              ${choicePillsHtml(item.id, item.opts, item.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- SECTION 3: INTERACTIVE "WHEN I GROW UP" SPEECH BUILDER -->
+      <div class="ws-section">
+        <h3>🌟 3. Ghép bài thuyết trình "When I Grow Up" (Unit 2, p. 110–111)</h3>
+        <p class="ws-hint">Bé bấm chọn thông tin của mình để ghép thành bài nói hoàn chỉnh 4 câu, nghe máy đọc mẫu rồi thuyết trình trước ba mẹ nhé!</p>
+        <div class="sp-builder-card">
+          <div class="sp-builder-row">
+            <span class="sp-builder-lbl">🎂 Tuổi của bé:</span>
+            <div class="filter-pills" id="spBuildAge">
+              <button type="button" class="pill" data-val="seven">7 years old</button>
+              <button type="button" class="pill active" data-val="eight">8 years old</button>
+              <button type="button" class="pill" data-val="nine">9 years old</button>
+            </div>
+          </div>
+          <div class="sp-builder-row">
+            <span class="sp-builder-lbl">🚲 Bé biết làm gì:</span>
+            <div class="filter-pills" id="spBuildCan">
+              <button type="button" class="pill active" data-val="ride a bicycle and read books">ride a bicycle &amp; read books</button>
+              <button type="button" class="pill" data-val="swim and play soccer">swim &amp; play soccer</button>
+              <button type="button" class="pill" data-val="draw pictures and sing songs">draw pictures &amp; sing songs</button>
+            </div>
+          </div>
+          <div class="sp-builder-row">
+            <span class="sp-builder-lbl">🚀 Ước mơ lớn lên:</span>
+            <div class="filter-pills" id="spBuildJob">
+              <button type="button" class="pill active" data-val="a doctor|help people stay healthy">🩺 Doctor</button>
+              <button type="button" class="pill" data-val="a teacher|help children learn">👩‍🏫 Teacher</button>
+              <button type="button" class="pill" data-val="a pilot|fly big airplanes">✈️ Pilot</button>
+              <button type="button" class="pill" data-val="an artist|paint beautiful pictures">🎨 Artist</button>
+              <button type="button" class="pill" data-val="a soccer player|score many goals">⚽ Soccer player</button>
+            </div>
+          </div>
+          <div class="sp-speech-output" id="spSpeechOutput"></div>
+          <div class="zh-speak-actions" style="margin-top:10px;">
+            <button type="button" id="spPlaySpeechBtn" class="listen-play-btn">🔊 Nghe toàn bộ bài nói của bé</button>
+            ${hasSpeechRec ? `<button type="button" id="spMicSpeechBtn" class="btn btn-sm btn-primary">🎤 Bé thuyết trình thử</button>` : ""}
+          </div>
+          <div id="spSpeechMicOut" class="zh-mic-result hidden"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: SPEAKING GRAMMAR & PHONICS CHECK -->
+      <div class="ws-section">
+        <h3>🔤 4. Kiểm tra Ngữ pháp &amp; Phonics khi nói (8 câu — Tự chấm điểm)</h3>
+        <p class="ws-hint">Chọn đáp án đúng để nói chuẩn 5 điểm ngữ pháp trọng tâm và phát âm chuẩn Long a / Long o!</p>
+        <div class="ws-list">
+          ${grammarSpeakItems.map((item) => `
+            <div class="ws-card ws-row-choice" data-explain="${escapeAttr(item.explain)}">
+              <div class="ws-q-text">
+                <button type="button" class="speak-mini" data-sp-speak="${escapeAttr(item.speak)}" title="Nghe đọc câu">🔊</button>
+                ${item.q}
+              </div>
+              ${choicePillsHtml(item.id, item.opts, item.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    // Bind audio speed selector
+    container.querySelectorAll("#spRatePills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        practiceState.listenRate = parseFloat(pill.dataset.srate);
+        container.querySelectorAll("#spRatePills .pill").forEach((p) =>
+          p.classList.toggle("active", p === pill)
+        );
+      });
+    });
+
+    // Bind speak buttons
+    container.querySelectorAll("[data-sp-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakListening(btn.dataset.spSpeak));
+    });
+
+    // Bind hint toggles
+    container.querySelectorAll(".sp-toggle-hint").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest(".sp-qa-card").querySelector(".sp-hint-box");
+        const isHidden = box.classList.toggle("hidden");
+        btn.textContent = isHidden ? "👀 Gợi ý" : "🙈 Ẩn gợi ý";
+      });
+    });
+
+    // Bind self-check done buttons
+    container.querySelectorAll(".sp-done-btn").forEach((btn) => {
+      btn.addEventListener("click", () => btn.classList.toggle("is-known"));
+    });
+
+    // Speech Builder logic
+    let buildAge = "eight";
+    let buildCan = "ride a bicycle and read books";
+    let buildJob = "a doctor|help people stay healthy";
+
+    function updateSpeechBuilder() {
+      const [jobName, jobAction] = buildJob.split("|");
+      const speech =
+        `Hello! I am ${buildAge} years old. ` +
+        `When I was a baby, I was very small and light. ` +
+        `Now I can ${buildCan}. ` +
+        `When I grow up, I want to be ${jobName}. I will ${jobAction}!`;
+      const outEl = container.querySelector("#spSpeechOutput");
+      if (outEl) {
+        outEl.innerHTML = `<div class="sp-speech-text">"${speech}"</div>`;
+        outEl.dataset.speech = speech;
+      }
+    }
+
+    function bindBuilderGroup(groupId, onSelect) {
+      const group = container.querySelector(`#${groupId}`);
+      if (!group) return;
+      group.querySelectorAll(".pill").forEach((p) => {
+        p.addEventListener("click", () => {
+          group.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === p));
+          onSelect(p.dataset.val);
+          updateSpeechBuilder();
+        });
+      });
+    }
+
+    bindBuilderGroup("spBuildAge", (v) => (buildAge = v));
+    bindBuilderGroup("spBuildCan", (v) => (buildCan = v));
+    bindBuilderGroup("spBuildJob", (v) => (buildJob = v));
+    updateSpeechBuilder();
+
+    const playSpeechBtn = container.querySelector("#spPlaySpeechBtn");
+    if (playSpeechBtn) {
+      playSpeechBtn.addEventListener("click", () => {
+        const speech = container.querySelector("#spSpeechOutput").dataset.speech;
+        if (speech) speakListening(speech);
+      });
+    }
+
+    // Optional English Speech Recognition
+    if (hasSpeechRec) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      container.querySelectorAll("[data-sp-mic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".sp-qa-card");
+          const out = card.querySelector(".zh-mic-result");
+          const keywords = (card.dataset.keywords || "").split(",").filter(Boolean);
+          out.classList.remove("hidden");
+          out.textContent = "🎤 Đang nghe bé nói tiếng Anh...";
+          try {
+            const rec = new SpeechRec();
+            rec.lang = "en-US";
+            rec.interimResults = false;
+            rec.onresult = (ev) => {
+              const heard = ev.results[0][0].transcript;
+              const lower = heard.toLowerCase();
+              const hit = keywords.some((k) => lower.includes(k));
+              out.textContent = hit
+                ? `🗣️ Máy nghe được: "${heard}" — Chuẩn từ khóa rồi, giỏi lắm bé ơi! ⭐⭐⭐`
+                : `🗣️ Máy nghe được: "${heard}" — Bé nói rất tự tin! Thử đọc rõ thêm từ khóa gợi ý nhé! ⭐`;
+            };
+            rec.onerror = () => {
+              out.textContent = "⚠️ Chưa nghe rõ giọng bé (hãy cấp quyền micro trên iPad hoặc nói gần hơn nhé!).";
+            };
+            rec.start();
+          } catch {
+            out.textContent = "⚠️ Trình duyệt chưa mở được micro — bé hãy đọc to cho ba mẹ nghe nhé!";
+          }
+        });
+      });
+
+      const micSpeechBtn = container.querySelector("#spMicSpeechBtn");
+      if (micSpeechBtn) {
+        micSpeechBtn.addEventListener("click", () => {
+          const out = container.querySelector("#spSpeechMicOut");
+          out.classList.remove("hidden");
+          out.textContent = "🎤 Đang nghe bé thuyết trình...";
+          try {
+            const rec = new SpeechRec();
+            rec.lang = "en-US";
+            rec.interimResults = false;
+            rec.onresult = (ev) => {
+              const heard = ev.results[0][0].transcript;
+              out.textContent = `🗣️ Máy nghe được: "${heard}" — Thuyết trình tuyệt vời quá bé ơi! 🌟`;
+            };
+            rec.onerror = () => {
+              out.textContent = "⚠️ Chưa nghe rõ micro — bé cứ đứng thẳng và đọc to cho ba mẹ chấm sao nhé!";
+            };
+            rec.start();
+          } catch {
+            out.textContent = "⚠️ Trình duyệt chưa hỗ trợ micro — bé cứ đọc to bài thuyết trình nhé!";
+          }
+        });
+      }
+    }
+
+    bindChoicePills(container);
+  }
+
   function speakChinese(text, rate) {
     if (!("speechSynthesis" in window)) {
       alert("Trình duyệt không hỗ trợ đọc giọng tiếng Trung tự động.");
@@ -1575,6 +2006,8 @@
       renderSocialPaperB(container);
     } else if (practiceState.activeSheet === "listeningB") {
       renderListeningPaperB(container);
+    } else if (practiceState.activeSheet === "speakingB") {
+      renderSpeakingPaperB(container);
     } else if (practiceState.activeSheet === "chineseB") {
       renderChinesePaperB(container);
     } else if (practiceState.activeSheet === "math") {

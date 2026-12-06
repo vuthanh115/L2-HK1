@@ -25,6 +25,12 @@ const APP_DATA = {
       title: "Đề Listening",
       file: "Listening 2 - Review for Final Test 1 - 2026.pdf",
       color: "listening"
+    },
+    {
+      id: "review-all",
+      title: "Đề cương HK1 (Tổng)",
+      file: "REVIEW FOR FINAL TERM 1 STARTERS 2.pdf",
+      color: "speaking"
     }
   ],
 
@@ -148,7 +154,29 @@ const APP_DATA = {
     { id: "zh16", subject: "chinese", en: "中国 (Zhōngguó)", speak: "中国", vi: "China (Trung Quốc)", note: "Chữ tập viết: 中 + 国" },
     { id: "zh17", subject: "chinese", en: "妈妈 (māma)", speak: "妈妈", vi: "mom (mẹ)", note: "Câu mẫu: 我爱妈妈。(I love Mom.)" },
     { id: "zh18", subject: "chinese", en: "下 (xià)", speak: "下", vi: "down / under / finish (dưới / xuống)", note: "Câu mẫu: 下课了！(Class is over!)" },
-    { id: "zh19", subject: "chinese", en: "了 (le)", speak: "了", vi: "rồi (trợ từ hoàn thành)", note: "Câu mẫu: 下课了！(Tan học rồi!)" }
+    { id: "zh19", subject: "chinese", en: "了 (le)", speak: "了", vi: "rồi (trợ từ hoàn thành)", note: "Câu mẫu: 下课了！(Tan học rồi!)" },
+
+    // --- SPEAKING ENGLISH (NEW CORNERSTONE 2 — UNITS 2 & 3) ---
+    { id: "sp1", subject: "speaking", en: "duckling", vi: "vịt con", note: "Unit 2 (p.83): The Ugly Duckling — chú vịt con xấu xí" },
+    { id: "sp2", subject: "speaking", en: "ugly / beautiful", vi: "xấu xí / xinh đẹp", note: "Unit 2 (p.80, 90): The new swan is the most beautiful of all." },
+    { id: "sp3", subject: "speaking", en: "cry", vi: "khóc / kêu lên", note: "Unit 2 (p.80): They cry when they want food." },
+    { id: "sp4", subject: "speaking", en: "away", vi: "đi xa / tránh ra", note: "Unit 2 (p.80, 87): The poor duckling runs away." },
+    { id: "sp5", subject: "speaking", en: "left", vi: "còn lại", note: "Unit 2 (p.80, 85): There is one big egg left in the nest." },
+    { id: "sp6", subject: "speaking", en: "people", vi: "mọi người", note: "Unit 2 (p.80, 90): People like to watch this beautiful swan." },
+    { id: "sp7", subject: "speaking", en: "grown-up", vi: "người lớn", note: "Unit 2 (p.110): What do you want to be when you grow up?" },
+    { id: "sp8", subject: "speaking", en: "pool", vi: "hồ bơi", note: "Unit 2 (p.96): Uncle Jake has a cool pool." },
+    { id: "sp9", subject: "speaking", en: "cool", vi: "mát mẻ", note: "Unit 2 (p.96): The water in the pool is cool." },
+    { id: "sp10", subject: "speaking", en: "stay", vi: "ở lại", note: "Unit 2 (p.96): We will have to stay home and find things to do." },
+    { id: "sp11", subject: "speaking", en: "place", vi: "nơi / nhà của ai đó", note: "Unit 2 (p.96): Going to Uncle Jake's place is a great idea." },
+    { id: "sp12", subject: "speaking", en: "idea", vi: "ý tưởng", note: "Unit 2 (p.96): That's a great idea, Rosa!" },
+    { id: "sp13", subject: "speaking", en: "special", vi: "đặc biệt", note: "Unit 3 (p.124): My birthday is a special day." },
+    { id: "sp14", subject: "speaking", en: "laugh", vi: "cười lớn", note: "Unit 3 (p.124): I laugh with my family." },
+    { id: "sp15", subject: "speaking", en: "beach", vi: "bãi biển", note: "Unit 3 (p.124): Today we had fun at the beach. (Số nhiều: beaches)" },
+    { id: "sp16", subject: "speaking", en: "baseball", vi: "bóng chày", note: "Unit 3 (p.124, 165): There are nine players on a baseball team." },
+    { id: "sp17", subject: "speaking", en: "horse", vi: "con ngựa", note: "Unit 3 (p.138, 146): Jan is riding Rose, a big brown horse." },
+    { id: "sp18", subject: "speaking", en: "honey", vi: "mật ong", note: "Unit 3 (p.144): Kate is getting honey from the beehive." },
+    { id: "sp19", subject: "speaking", en: "toast", vi: "bánh mì nướng", note: "Unit 3 (p.143): Mike and Jim are eating eggs and toast." },
+    { id: "sp20", subject: "speaking", en: "guess", vi: "đoán", note: "Unit 3 (p.170): It's long and yellow. Can you guess what it is?" }
   ],
 
   math: [
@@ -582,6 +610,248 @@ const APP_DATA = {
         { q: "Nhóm chữ đơn 1 chữ", a: "书 (shū), 有 (yǒu), 她 (tā), 下 (xià), 了 (le)" },
         { q: "Nhóm chữ ghép", a: "中国 (Zhōngguó), 妈妈 (māma), 再见 (zàijiàn), 书包 (shūbāo)" },
         { q: "Nhóm số đếm", a: "十一 → 二十 (nhớ kỹ chữ 十 và 二)" }
+      ]
+    }
+  ],
+
+  speaking: [
+    {
+      title: "Part 1: Unit 2 — The Ugly Duckling (Student Book p. 80–91)",
+      tip: "Speaking Tip (p. 91): Khi kể lại truyện hoặc trả lời câu hỏi, bé nhớ dùng cử chỉ tay (gestures) và lên xuống giọng tự nhiên (intonation) nhé!",
+      items: [
+        {
+          q: "1. Why is the duckling sad?",
+          a: "The duckling is sad because the geese and his brothers and sisters are not kind to him. They call him ugly.",
+          speakQ: "Why is the duckling sad?",
+          speakA: "The duckling is sad because the geese and his brothers and sisters are not kind to him. They call him ugly.",
+          explain: "Vì đàn ngỗng và anh chị em không tốt với chú, gọi chú là xấu xí và đuổi đi ('Go away!')."
+        },
+        {
+          q: "2. Why do the animals not like the duckling?",
+          a: "They do not like him because he is big and does not look like the other little ducklings.",
+          speakQ: "Why do the animals not like the duckling?",
+          speakA: "They do not like him because he is big and does not look like the other little ducklings.",
+          explain: "Chú nở ra từ quả trứng to còn lại (one big egg left) và trông khác với các vịt con khác."
+        },
+        {
+          q: "3. What does the duckling see in the water?",
+          a: "He sees himself in the water. He is not an ugly duckling—he is a beautiful swan!",
+          speakQ: "What does the duckling see in the water?",
+          speakA: "He sees himself in the water. He is not an ugly duckling. He is a beautiful swan!",
+          explain: "Câu hỏi Make Inferences (p. 91): Chú cúi đầu nhìn xuống nước và thấy mình đã thành thiên nga xinh đẹp."
+        },
+        {
+          q: "4. What happened to the duckling at the end of the story?",
+          a: "He becomes a beautiful swan. Other swans are his friends, and people watch him swim and throw bread to him.",
+          speakQ: "What happened to the duckling at the end of the story?",
+          speakA: "He becomes a beautiful swan. Other swans are his friends, and people watch him swim and throw bread to him.",
+          explain: "Kết truyện (p. 90): Chú có bạn thiên nga mới và được mọi người khen là chú thiên nga đẹp nhất."
+        },
+        {
+          q: "5. Retell 'The Ugly Duckling' (Kể tóm tắt 4 câu ngắn)",
+          a: "First, a big egg cracks and a big duckling comes out. Next, the other animals call him ugly, so he runs away. Then, winter is cold and he is alone. Finally, in spring he grows up into a beautiful swan!",
+          speakQ: "Tell the story, The Ugly Duckling, in your own words.",
+          speakA: "First, a big egg cracks and a big duckling comes out. Next, the other animals call him ugly, so he runs away. Then, winter is cold and he is alone. Finally, in spring he grows up into a beautiful swan!",
+          explain: "Dùng 4 từ nối cực ăn điểm khi thi nói: First → Next → Then → Finally."
+        }
+      ]
+    },
+    {
+      title: "Part 2: Unit 2 — Fun on a Hot Day (Student Book p. 96–105)",
+      tip: "Nhớ cặp từ khóa Problem (Vấn đề: trời quá nóng) và Solution (Giải pháp: gọi điện xin sang bơi ở hồ bơi nhà chú Jake).",
+      items: [
+        {
+          q: "1. What is the problem in the story?",
+          a: "It is a very hot day, and Rosa and Joe do not want to stay indoors at home.",
+          speakQ: "What is the problem in the story?",
+          speakA: "It is a very hot day, and Rosa and Joe do not want to stay indoors at home.",
+          explain: "Trời nắng nóng (heat), mẹ bảo ở trong nhà nhưng Rosa và Joe chán ở nhà."
+        },
+        {
+          q: "2. What is Rosa's idea to solve the problem?",
+          a: "Rosa's idea is to swim in Uncle Jake's cool pool.",
+          speakQ: "What is Rosa's idea to solve the problem?",
+          speakA: "Rosa's idea is to swim in Uncle Jake's cool pool.",
+          explain: "Từ khóa trong đề: idea, pool, cool, place."
+        },
+        {
+          q: "3. Who calls Uncle Jake?",
+          a: "Joe calls Uncle Jake to ask if they can swim in his pool.",
+          speakQ: "Who calls Uncle Jake?",
+          speakA: "Joe calls Uncle Jake to ask if they can swim in his pool.",
+          explain: "Joe nói: 'I will call Uncle Jake to ask him if we can swim in his pool.'"
+        },
+        {
+          q: "4. How is the problem solved?",
+          a: "Uncle Jake invites them over, Mom drives them to his place, and they stay cool in the pool!",
+          speakQ: "How is the problem solved?",
+          speakA: "Uncle Jake invites them over, Mom drives them to his place, and they stay cool in the pool!",
+          explain: "Cả hai bạn được sang nhà chú Jake bơi mát lạnh."
+        },
+        {
+          q: "5. What do you do on a hot day? (Câu hỏi mở về bé)",
+          a: "On a hot day, I drink cold water and go swimming with my family.",
+          speakQ: "What do you do on a hot day?",
+          speakA: "On a hot day, I drink cold water and go swimming with my family.",
+          explain: "Bé có thể thay bằng hoạt động bé thích: eat ice cream, stay indoors, read books..."
+        }
+      ]
+    },
+    {
+      title: "Part 3: Unit 2 Speaking Workshop — When I Grow Up (p. 110–111)",
+      tip: "Câu hỏi lớn (Big Question): 'What do you want to be when you grow up?' — Bé luyện nói liền mạch 4–5 câu về bản thân và ước mơ nhé!",
+      items: [
+        {
+          q: "1. How old are you now? What can you do?",
+          a: "I am eight years old. Now I can ride a bicycle and read books.",
+          speakQ: "How old are you now? What can you do?",
+          speakA: "I am eight years old. Now I can ride a bicycle and read books.",
+          explain: "Bé thay số tuổi thật của mình (seven / eight years old) và điều bé biết làm."
+        },
+        {
+          q: "2. What were you like when you were a baby?",
+          a: "When I was a baby, I was very small and light.",
+          speakQ: "What were you like when you were a baby?",
+          speakA: "When I was a baby, I was very small and light.",
+          explain: "Ôn lại tính từ bài Reading 1: baby, small, light."
+        },
+        {
+          q: "3. What do you want to be when you grow up?",
+          a: "When I grow up, I want to be a doctor. I will help people stay healthy!",
+          speakQ: "What do you want to be when you grow up?",
+          speakA: "When I grow up, I want to be a doctor. I will help people stay healthy!",
+          explain: "Gợi ý nghề khác: a teacher (teach children), a pilot (fly planes), an artist (draw pictures), a soccer player (play soccer). Dùng 'I will + verb'!"
+        }
+      ]
+    },
+    {
+      title: "Part 4: Unit 3 — Who Woke Up? & Playing Ball (p. 138–149, 164–165)",
+      tip: "Speaking Tip (p. 149): Nói to, rõ ràng để cả lớp và giám khảo nghe rõ! Chú ý dùng thì Hiện tại tiếp diễn (is / are + V-ing) khi tả các bạn đang làm gì.",
+      items: [
+        {
+          q: "1. What does Joe get from the hen's nest?",
+          a: "Joe is getting lots of eggs from the hen's nest. He will keep some and sell some.",
+          speakQ: "What does Joe get from the hen's nest?",
+          speakA: "Joe is getting lots of eggs from the hen's nest. He will keep some and sell some.",
+          explain: "Trang 142: The hens are roosting in nests."
+        },
+        {
+          q: "2. What do Mike and Jim eat?",
+          a: "Mike and Jim are eating eggs and toast.",
+          speakQ: "What do Mike and Jim eat?",
+          speakA: "Mike and Jim are eating eggs and toast.",
+          explain: "Trang 143: Eggs from Joe's farm + toast."
+        },
+        {
+          q: "3. What happened when Kate woke up?",
+          a: "Kate is checking the bees in the beehive and getting honey to take home to eat.",
+          speakQ: "What happened when Kate woke up?",
+          speakA: "Kate is checking the bees in the beehive and getting honey to take home to eat.",
+          explain: "Câu hỏi Find Details (p. 149): bees, beehive, honey."
+        },
+        {
+          q: "4. What happens in the park?",
+          a: "Jan is riding Rose, a big brown horse, in the park. Cam, Ron, and Sal are petting Rose on her soft nose.",
+          speakQ: "What happens in the park?",
+          speakA: "Jan is riding Rose, a big brown horse, in the park. Cam, Ron, and Sal are petting Rose on her soft nose.",
+          explain: "Trang 146–147: big brown horse, soft nose, making them smile."
+        },
+        {
+          q: "5. What do you do when you wake up? (Câu hỏi mở về bé)",
+          a: "When I wake up, I brush my teeth, eat breakfast, and go to school.",
+          speakQ: "What do you do when you wake up?",
+          speakA: "When I wake up, I brush my teeth, eat breakfast, and go to school.",
+          explain: "Trang 149 câu 4 — câu hỏi cá nhân giám khảo cực hay hỏi!"
+        },
+        {
+          q: "6. What ball game or sport do you like? (Playing Ball, p. 164–165)",
+          a: "I like soccer! Soccer needs two teams, and you kick a round ball. (Hoặc: In basketball, the ball goes through a hoop.)",
+          speakQ: "What ball game or sport do you like?",
+          speakA: "I like soccer! Soccer needs two teams, and you kick a round ball.",
+          explain: "4 môn bóng trang 164–165: Soccer (two teams, kick), Basketball (hoop), Bowling (knocks down pins), Baseball (nine players)."
+        }
+      ]
+    },
+    {
+      title: "Part 5: Unit 3 Speaking Workshop — Description Game (p. 170–171)",
+      tip: "Trò chơi Mô tả & Đoán đồ vật! Mẫu câu bắt buộc nhớ: 'It's ___ and ___. Can you guess what it is?' — 'Is it a ___?' — 'Yes, it is! / No, it isn't. Guess again.'",
+      items: [
+        {
+          q: "✏️ Mô tả cây bút chì (Pencil — ví dụ trong sách p. 170)",
+          a: "It's long, thin, and yellow. We use it to write. Can you guess what it is? → It's a pencil!",
+          speakQ: "Describe a pencil.",
+          speakA: "It's long, thin, and yellow. We use it to write. Can you guess what it is?",
+          explain: "4 từ trong sơ đồ mạng (word web) trang 170: thin, write, yellow, long."
+        },
+        {
+          q: "⚽ Mô tả quả bóng đá (Soccer ball)",
+          a: "It's round, black and white. You kick it in a game. Can you guess what it is? → It's a soccer ball!",
+          speakQ: "Describe a soccer ball.",
+          speakA: "It's round, black and white. You kick it in a game. Can you guess what it is?",
+          explain: "Kết hợp tính từ hình dạng (round) + màu sắc (black and white)."
+        },
+        {
+          q: "🐴 Mô tả con ngựa (Horse)",
+          a: "It's big and brown. It has a soft nose, and you can ride it. Can you guess what it is? → It's a horse!",
+          speakQ: "Describe a horse.",
+          speakA: "It's big and brown. It has a soft nose, and you can ride it. Can you guess what it is?",
+          explain: "Dùng đúng chi tiết chú ngựa Rose trong truyện Who Woke Up?"
+        },
+        {
+          q: "🦢 Mô tả con thiên nga (Swan)",
+          a: "It's white and beautiful. It swims in the water. Can you guess what it is? → It's a swan!",
+          speakQ: "Describe a swan.",
+          speakA: "It's white and beautiful. It swims in the water. Can you guess what it is?",
+          explain: "Dùng từ vựng truyện The Ugly Duckling."
+        },
+        {
+          q: "⛑️ Mô tả mũ bảo hiểm (Helmet)",
+          a: "It's hard and round. You wear it on your head to stay safe. Can you guess what it is? → It's a helmet!",
+          speakQ: "Describe a helmet.",
+          speakA: "It's hard and round. You wear it on your head to stay safe. Can you guess what it is?",
+          explain: "Kết hợp từ vựng môn Science (hard, round, helmet, stay safe)."
+        }
+      ]
+    },
+    {
+      title: "Part 6: 5 Điểm Ngữ Pháp Trọng Tâm Khi Nói (Grammar Review)",
+      tip: "Đề cương HK1 nhấn mạnh 5 chủ điểm ngữ pháp này — bé luyện nói thành câu hoàn chỉnh để không bị mất điểm ngữ pháp khi thi Speaking!",
+      items: [
+        {
+          q: "1. Simple Present (I, You, We, They + V nguyên mẫu)",
+          a: "I play soccer after school. / We do not watch TV. / They like animals.",
+          speakQ: "Simple Present with I, You, We, They.",
+          speakA: "I play soccer after school. We do not watch TV.",
+          explain: "Trang 78–79: Với I, You, We, They, động từ giữ nguyên (không thêm -s)."
+        },
+        {
+          q: "2. Subject & Object Pronouns (I/me, he/him, she/her, they/them)",
+          a: "He is my brother. I like him. / She is my friend. People watch them swim.",
+          speakQ: "Subject and Object Pronouns.",
+          speakA: "He is my brother. I like him. People watch them swim.",
+          explain: "Trang 94–95: Đầu câu dùng Subject (He/She/They), sau động từ dùng Object (him/her/them)."
+        },
+        {
+          q: "3. Future with Will + Verb (Thì tương lai)",
+          a: "I will call Uncle Jake. / When I grow up, I will be a doctor.",
+          speakQ: "Future tense with will plus verb.",
+          speakA: "I will call Uncle Jake. When I grow up, I will be a doctor.",
+          explain: "Trang 106–107: Sau 'will' động từ luôn giữ nguyên mẫu."
+        },
+        {
+          q: "4. Nouns — Số ít & Số nhiều (+s / +es / -ies)",
+          a: "one egg → eggs | one beach → beaches | one family → families",
+          speakQ: "Singular and plural nouns.",
+          speakA: "One egg, two eggs. One beach, two beaches. One family, two families.",
+          explain: "Trang 136–137: Tận cùng ch/sh/s/x thêm -es (beaches); phụ âm + y đổi thành -ies (families)."
+        },
+        {
+          q: "5. Present Progressive (am / is / are + V-ing)",
+          a: "I am reading a book. / Joe is getting eggs. / They are drinking cold milk.",
+          speakQ: "Present Progressive.",
+          speakA: "I am reading a book. Joe is getting eggs. They are drinking cold milk.",
+          explain: "Trang 150–151: Cực quan trọng khi mô tả tranh! I am / He-She-It is / We-You-They are + V-ing."
+        }
       ]
     }
   ]

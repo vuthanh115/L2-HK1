@@ -540,6 +540,7 @@ body {
 .subj-social { background: var(--social-bg); color: var(--social); }
 .subj-listening { background: var(--listening-bg); color: var(--listening); }
 .subj-chinese { background: #ffe4e6; color: #be123c; }
+.subj-speaking { background: #ccfbf1; color: #0f766e; }
 
 .status-btns {
   display: flex;
@@ -705,6 +706,7 @@ body {
 .banner-social { background: var(--social-bg); border-color: #fde68a; color: #78350f; }
 .banner-listening { background: var(--listening-bg); border-color: #ddd6fe; color: #4c1d95; }
 .banner-chinese { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.banner-speaking { background: #f0fdfa; border-color: #5eead4; color: #115e59; }
 
 /* Answer Sections */
 .answer-sections {
@@ -2175,6 +2177,113 @@ body {
 .ink-dot.active {
   box-shadow: 0 0 0 3px #e11d48;
   transform: scale(1.1);
+}
+
+/* ================= SPEAKING ENGLISH (NCS2 — IPAD) ================= */
+.qa-ans-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.speak-mini-ans {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  border: 1.5px solid #5eead4;
+  color: #0f766e;
+  cursor: pointer;
+}
+
+.speak-mini-ans:hover {
+  background: #ccfbf1;
+}
+
+.sp-qa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-card-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0f766e;
+  background: #ccfbf1;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.sp-q-line {
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.sp-hint-box {
+  background: #f0fdfa;
+  border: 1.5px solid #99f6e4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sp-model-en {
+  font-size: 0.94rem;
+  color: #115e59;
+  line-height: 1.45;
+}
+
+.sp-model-vi {
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.sp-builder-card {
+  background: #f0fdfa;
+  border: 2px solid #5eead4;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-builder-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sp-builder-lbl {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #115e59;
+  min-width: 145px;
+}
+
+.sp-speech-output {
+  background: #ffffff;
+  border: 2px dashed #14b8a6;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.sp-speech-text {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.6;
 }
 
 /* Print Styles */
