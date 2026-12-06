@@ -1148,8 +1148,25 @@
   let activeRecorder = null;
   let activeRecStream = null;
   let activeRecorderBtn = null;
+  let activeRecorderTimer = null;
 
-  async function toggleLocalRecorder(btn, outEl) {
+  function pickRecorderMimeType() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+      return "";
+    }
+    const candidates = [
+      "audio/mp4",
+      "audio/webm;codecs=opus",
+      "audio/webm",
+      "audio/ogg;codecs=opus"
+    ];
+    return candidates.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+  }
+
+  async function toggleLocalRecorder(btn, outEl, defaultLabel) {
+    const idleLabel = defaultLabel || btn.dataset.idleLabel || "🎤 Bé nói thử";
+    btn.dataset.idleLabel = idleLabel;
+
     // Stop if already recording on this button
     if (activeRecorder && activeRecorderBtn === btn) {
       try {
@@ -1184,32 +1201,50 @@
     }
 
     outEl.classList.remove("hidden");
-    outEl.textContent = "🎙️ Đang xin quyền Micro để ghi âm...";
+    outEl.textContent = "🎙️ Đang mở Micro để ghi âm...";
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const chunks = [];
-      const recorder = new MediaRecorder(stream);
+      const mimeType = pickRecorderMimeType();
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
 
       activeRecorder = recorder;
       activeRecStream = stream;
       activeRecorderBtn = btn;
 
+      let seconds = 0;
+      const updateTimerText = () => {
+        const mm = Math.floor(seconds / 60);
+        const ss = String(seconds % 60).padStart(2, "0");
+        outEl.textContent = `🔴 Đang ghi âm giọng bé (${mm}:${ss})... Nói xong bấm '⏹️ Dừng ghi' để nghe lại!`;
+      };
+
       btn.classList.add("is-recording");
-      btn.textContent = "⏹️ Dừng ghi âm";
-      outEl.textContent = "🔴 Đang ghi âm giọng bé... Nói xong bấm '⏹️ Dừng ghi âm' để nghe lại!";
+      btn.textContent = "⏹️ Dừng ghi";
+      updateTimerText();
+
+      if (activeRecorderTimer) clearInterval(activeRecorderTimer);
+      activeRecorderTimer = setInterval(() => {
+        seconds++;
+        updateTimerText();
+      }, 1000);
 
       recorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) chunks.push(e.data);
       };
 
       recorder.onstop = () => {
+        if (activeRecorderTimer) {
+          clearInterval(activeRecorderTimer);
+          activeRecorderTimer = null;
+        }
         if (activeRecStream) {
           activeRecStream.getTracks().forEach((t) => t.stop());
           activeRecStream = null;
         }
         btn.classList.remove("is-recording");
-        btn.textContent = "🎙️ Ghi âm";
+        btn.textContent = idleLabel;
         activeRecorder = null;
         activeRecorderBtn = null;
 
@@ -1217,21 +1252,34 @@
           outEl.textContent = "⚠️ Chưa thu được âm thanh nào — bé thử bấm ghi âm lại nhé!";
           return;
         }
-        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        if (outEl.dataset.blobUrl) {
+          try {
+            URL.revokeObjectURL(outEl.dataset.blobUrl);
+          } catch {
+            // Ignore
+          }
+        }
+        const blobType = recorder.mimeType || mimeType || "audio/mp4";
+        const blob = new Blob(chunks, { type: blobType });
         const url = URL.createObjectURL(blob);
+        outEl.dataset.blobUrl = url;
         outEl.innerHTML = `
-          <div style="margin-bottom:6px;">🎧 <strong>Nghe lại giọng bé vừa đọc</strong> (so sánh với nút 🔊 Nghe mẫu):</div>
-          <audio controls src="${url}" style="width:100%;max-width:340px;height:38px;"></audio>
+          <div style="margin-bottom:6px;">🎧 <strong>Nghe lại giọng bé vừa nói</strong> (so sánh với nút 🔊 Nghe mẫu):</div>
+          <audio controls playsinline src="${url}" style="width:100%;max-width:340px;height:40px;"></audio>
         `;
       };
 
       recorder.start();
     } catch (err) {
+      if (activeRecorderTimer) {
+        clearInterval(activeRecorderTimer);
+        activeRecorderTimer = null;
+      }
       btn.classList.remove("is-recording");
-      btn.textContent = "🎙️ Ghi âm";
+      btn.textContent = idleLabel;
       outEl.textContent =
         err && err.name === "NotAllowedError"
-          ? "⚠️ Bạn chưa cấp quyền Micro cho trang web này. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để Cho phép Micro!"
+          ? "⚠️ Bạn chưa cấp quyền Micro cho trang web này. Hãy bấm biểu tượng aA / ổ khóa trên thanh địa chỉ → Cho phép Micro!"
           : `⚠️ Không mở được micro để ghi âm (${err && err.name ? err.name : "lỗi thiết bị"}).`;
     }
   }
@@ -1440,8 +1488,7 @@
                 <button type="button" class="listen-play-btn" data-sp-speak="${escapeAttr(item.q)}">🔊 Nghe câu hỏi</button>
                 <button type="button" class="btn btn-sm btn-ghost sp-toggle-hint">👀 Gợi ý</button>
                 <button type="button" class="btn btn-sm btn-accent" data-sp-speak="${escapeAttr(item.a)}">🔊 Nghe mẫu</button>
-                ${hasSpeechRec ? `<button type="button" class="btn btn-sm btn-primary" data-sp-mic="${item.id}">🎤 Bé nói thử</button>` : ""}
-                ${hasRecorder ? `<button type="button" class="btn btn-sm btn-warn" data-sp-rec="${item.id}">🎙️ Ghi âm</button>` : ""}
+                ${hasRecorder ? `<button type="button" class="btn btn-sm btn-primary" data-sp-rec="${item.id}">🎤 Bé nói thử</button>` : ""}
                 <button type="button" class="icon-toggle sp-done-btn" data-sp-done="${item.id}">✅ Đã nói tốt</button>
               </div>
               <div class="zh-mic-result hidden"></div>
@@ -1502,8 +1549,7 @@
           <div class="sp-speech-output" id="spSpeechOutput"></div>
           <div class="zh-speak-actions" style="margin-top:10px;">
             <button type="button" id="spPlaySpeechBtn" class="listen-play-btn">🔊 Nghe toàn bộ bài nói của bé</button>
-            ${hasSpeechRec ? `<button type="button" id="spMicSpeechBtn" class="btn btn-sm btn-primary">🎤 Bé thuyết trình thử</button>` : ""}
-            ${hasRecorder ? `<button type="button" id="spRecSpeechBtn" class="btn btn-sm btn-warn">🎙️ Ghi âm</button>` : ""}
+            ${hasRecorder ? `<button type="button" id="spRecSpeechBtn" class="btn btn-sm btn-primary">🎤 Bé thuyết trình thử</button>` : ""}
           </div>
           <div id="spSpeechMicOut" class="zh-mic-result hidden"></div>
         </div>
@@ -1601,45 +1647,13 @@
       });
     }
 
-    // English Speech Recognition (robust manager with interim results & clear error diagnosis)
-    if (hasSpeechRec) {
-      container.querySelectorAll("[data-sp-mic]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const card = btn.closest(".sp-qa-card");
-          const out = card.querySelector(".zh-mic-result");
-          const keywords = (card.dataset.keywords || "").split(",").filter(Boolean);
-          startSpeechPractice({
-            btn,
-            outEl: out,
-            lang: "en-US",
-            keywords,
-            defaultLabel: "🎤 Bé nói thử"
-          });
-        });
-      });
-
-      const micSpeechBtn = container.querySelector("#spMicSpeechBtn");
-      if (micSpeechBtn) {
-        micSpeechBtn.addEventListener("click", () => {
-          const out = container.querySelector("#spSpeechMicOut");
-          startSpeechPractice({
-            btn: micSpeechBtn,
-            outEl: out,
-            lang: "en-US",
-            defaultLabel: "🎤 Bé thuyết trình thử",
-            onResultText: (heard) => `🗣️ Máy nghe được: "${heard}" — Thuyết trình tuyệt vời quá bé ơi! 🌟`
-          });
-        });
-      }
-    }
-
-    // Local Voice Recorder fallback (works 100% offline on iPad Safari, Chrome, Edge, Brave)
+    // Local Voice Recorder for '🎤 Bé nói thử' & '🎤 Bé thuyết trình thử' (works reliably on iPad Safari & all browsers)
     if (hasRecorder) {
       container.querySelectorAll("[data-sp-rec]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".sp-qa-card");
           const out = card.querySelector(".zh-mic-result");
-          toggleLocalRecorder(btn, out);
+          toggleLocalRecorder(btn, out, "🎤 Bé nói thử");
         });
       });
 
@@ -1647,7 +1661,7 @@
       if (recSpeechBtn) {
         recSpeechBtn.addEventListener("click", () => {
           const out = container.querySelector("#spSpeechMicOut");
-          toggleLocalRecorder(recSpeechBtn, out);
+          toggleLocalRecorder(recSpeechBtn, out, "🎤 Bé thuyết trình thử");
         });
       }
     }
@@ -1757,7 +1771,7 @@
               <div class="zh-meaning-line">${s.meaning}</div>
               <div class="zh-speak-actions">
                 <button type="button" class="listen-play-btn" data-zh-speak="${s.hanzi}">🔊 Nghe mẫu</button>
-                ${hasSpeechRec ? `<button type="button" class="btn btn-sm btn-accent" data-zh-mic="${s.hanzi}">🎤 Bé đọc thử</button>` : ""}
+                ${hasRecorder ? `<button type="button" class="btn btn-sm btn-accent" data-zh-mic="${s.hanzi}">🎤 Bé đọc thử</button>` : ""}
                 <button type="button" class="icon-toggle zh-done-btn" data-zh-done="${s.id}">✅ Đã đọc rõ</button>
               </div>
               <div class="zh-mic-result hidden"></div>
@@ -1873,19 +1887,13 @@
       btn.addEventListener("click", () => btn.classList.toggle("is-known"));
     });
 
-    // Optional Speech Recognition for Chinese Speaking practice (using shared robust manager)
-    if (hasSpeechRec) {
+    // Local Voice Recorder for Chinese Speaking practice (works reliably on iPad Safari)
+    if (hasRecorder) {
       container.querySelectorAll("[data-zh-mic]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".zh-speak-card");
           const out = card.querySelector(".zh-mic-result");
-          startSpeechPractice({
-            btn,
-            outEl: out,
-            lang: "zh-CN",
-            defaultLabel: "🎤 Bé đọc thử",
-            onResultText: (heard) => `🗣️ Máy nghe được: "${heard}" — Giỏi lắm bé ơi! ⭐`
-          });
+          toggleLocalRecorder(btn, out, "🎤 Bé đọc thử");
         });
       });
     }
