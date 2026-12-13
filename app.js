@@ -75,6 +75,13 @@
       )
       .join("");
 
+    const origWebButtons = `
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="mathA">🔢 Đề gốc Math (15 bài)</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceA">🔬 Đề gốc Science (7 phần)</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialA">🏙️ Đề gốc Social (6 phần)</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningA">🎧 Đề gốc Listening (Audio gốc)</button>
+    `;
+
     const ipadQuickButtons = `
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="mathB">🔢 Làm Math B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="scienceB">🔬 Làm Science B trên iPad</button>
@@ -86,6 +93,7 @@
 
     bar.innerHTML =
       `<div class="pdf-row"><span class="pdf-label">📄 Đề gốc PDF:</span>${origLinks}</div>` +
+      `<div class="pdf-row"><span class="pdf-label">✍️ Làm Đề gốc trên Web/iPad:</span>${origWebButtons}</div>` +
       (mockLinks
         ? `<div class="pdf-row"><span class="pdf-label">✨ Đề thi thử mới (In ra giấy):</span>${mockLinks}</div>`
         : "") +

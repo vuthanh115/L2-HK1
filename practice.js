@@ -2,7 +2,7 @@
 
 (() => {
   const practiceState = {
-    activeSheet: "mathB", // 'mathB' | 'scienceB' | 'socialB' | 'math' | 'science' | 'social'
+    activeSheet: "mathA", // 'mathA' | 'scienceA' | 'socialA' | 'listeningA' | 'mathB' | 'scienceB' | 'socialB' | 'listeningB' | 'speakingB' | 'chineseB' | 'math' | 'science' | 'social'
     mathData: null,
     scienceData: null,
     socialData: null,
@@ -244,6 +244,711 @@
     return `<div class="emoji-groups-wrap">${Array.from({ length: groups })
       .map(() => `<span class="emoji-group">${icon.repeat(perGroup)}</span>`)
       .join("")}</div>`;
+  }
+
+  // ==================== ORIGINAL PAPER A: MATH (15 BÀI GIỐNG HỆT ĐỀ GỐC PDF) ====================
+  function renderMathPaperA(container) {
+    const p1 = [
+      { l: "a", total: 49, tens: 40, ones: 9, sub: 3, ans: 46 },
+      { l: "b", total: 27, tens: 20, ones: 7, sub: 5, ans: 22 },
+      { l: "c", total: 66, tens: 60, ones: 6, sub: 2, ans: 64 }
+    ];
+    const p2 = [
+      ["a", 17, 9, 8], ["b", 14, 7, 7], ["c", 13, 6, 7],
+      ["d", 15, 8, 7], ["e", 16, 8, 8], ["f", 13, 7, 6]
+    ];
+    const p3 = [
+      ["a", 6, 3, 3], ["b", 9, 4, 5], ["c", 8, 2, 6],
+      ["d", 5, 1, 4], ["e", 7, 3, 4], ["f", 6, 4, 2]
+    ];
+    const p4 = [
+      ["a", 47, 5, 42], ["b", 56, 2, 54], ["c", 39, 6, 33],
+      ["d", 48, 5, 43], ["e", 26, 1, 25], ["f", 88, 3, 85]
+    ];
+    const p5 = [
+      ["a", 6, 7, 40, 27], ["b", 4, 2, 10, 32],
+      ["c", 4, 5, 20, 25], ["d", 8, 6, 50, 36]
+    ];
+    const p6 = [
+      ["a", 57, 30, 27], ["b", 95, 60, 35], ["c", 68, 40, 28],
+      ["d", 75, 43, 32], ["e", 67, 34, 33], ["f", 88, 44, 44]
+    ];
+    const p7 = [
+      ["a", 3, 5, 15, "🔵"], ["b", 4, 4, 16, "🟢"],
+      ["c", 4, 3, 12, "🔴"], ["d", 2, 10, 20, "🟡"]
+    ];
+    const p8 = [
+      ["a", 3, 5, 15, "🎳"], ["b", 3, 4, 12, "🍃"],
+      ["c", 4, 2, 8, "🚩"], ["d", 2, 3, 6, "🍀"]
+    ];
+    const p9 = [
+      ["a", "5 + 5 + 5", "5 multiplied by 3", 15, 3, 5, "🟠"],
+      ["b", "3 + 3 + 3 + 3 + 3 + 3 + 3", "3 multiplied by 7", 21, 7, 3, "🟢"],
+      ["c", "4 + 4 + 4 + 4", "4 multiplied by 4", 16, 4, 4, "🔴"],
+      ["d", "10 + 10 + 10", "10 multiplied by 3", 30, 3, 10, "🔵"]
+    ];
+    const p10 = [
+      ["a", "6 + 6 + 6 + 6 + 6", "6 × 5", 30],
+      ["b", "4 + 4 + 4 + 4 + 4 + 4 + 4", "4 × 7", 28],
+      ["c", "7 + 7 + 7", "7 × 3", 21],
+      ["d", "2 + 2 + 2 + 2 + 2", "2 × 5", 10],
+      ["e", "5 + 5 + 5 + 5 + 5 + 5", "5 × 6", 30],
+      ["f", "4 + 4", "4 × 2", 8]
+    ];
+    const p11 = [
+      ["a", 5, 2, 10, "🧅"], ["b", 4, 5, 20, "🌽"],
+      ["c", 3, 3, 9, "🥬"], ["d", 6, 4, 24, "🍓"]
+    ];
+    const p12 = [
+      ["a", "4 × 1 =", 4], ["b", "5 × 0 =", 0], ["c", "[ ? ] × 1 = 8", 8], ["d", "7 × [ ? ] = 0", 0],
+      ["e", "6 × 0 =", 0], ["f", "3 × [ ? ] = 3", 1], ["g", "0 × 9 =", 0], ["h", "[ ? ] × 1 = 5", 5]
+    ];
+    const p13 = [
+      ["a", 16, 9, 7], ["b", 13, 8, 5], ["c", 11, 6, 5], ["d", 12, 4, 8]
+    ];
+    const p14 = [
+      ["a", 5, 10, 20], ["b", 7, 14, 28], ["c", 4, 8, 16], ["d", 1, 2, 4]
+    ];
+    const p15 = [
+      ["a", "4 , 6 , 8", 10, 12], ["b", "12 , 16 , 20", 24, 28],
+      ["c", "22 , 26 , 30", 34, 38], ["d", "32 , 34 , 36", 38, 40]
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;">📄 <strong>Đề gốc Math — Handout Final Test 1 (15 bài)</strong> — Khớp 100% số liệu tờ đề gốc <em>Handout for Final Test 1 - Math - Starters 2.pdf</em> để bé làm trực tiếp và chấm điểm ngay trên Web/iPad!</div>
+
+      <div class="ws-section">
+        <h3>1- Complete these. (Tách số để trừ)</h3>
+        <div class="ws-grid">
+          ${p1.map((x) => `
+            <div class="ws-card">
+              <div class="ws-eq-main">${x.l}) ${x.total} − ${x.sub} = ${numInput(`ma1_${x.l}1`, x.ans)}</div>
+              <div class="ws-eq-sub">${x.tens} + ${numInput(`ma1_${x.l}2`, x.ones)} − ${x.sub} = ${numInput(`ma1_${x.l}3`, x.ans)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>2- Answer these. (Trừ có nhớ trong phạm vi 20)</h3>
+        <div class="ws-grid ws-grid-compact">
+          ${p2.map(([l, a, b, ans]) => `
+            <div class="ws-card ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma2_${l}`, ans)}</div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>3- Write the answers. (Trừ số tròn chục)</h3>
+        <div class="ws-grid">
+          ${p3.map(([l, a, b, ans]) => `
+            <div class="ws-card">
+              <div class="ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma3_${l}1`, ans)}</div>
+              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${a * 10} − ${b * 10} =</span>${numInput(`ma3_${l}2`, ans * 10)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>4- Complete these. (Trừ 2 chữ số cho 1 chữ số)</h3>
+        <div class="ws-grid ws-grid-compact">
+          ${p4.map(([l, a, b, ans]) => `
+            <div class="ws-card ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma4_${l}`, ans)}</div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>5- Cover the rods to help you answer these. (👆 Chạm thanh xanh để che!)</h3>
+        <div class="ws-grid">
+          ${p5.map(([l, tens, ones, sub, ans]) => `
+            <div class="ws-card rods-card">
+              ${renderRodsBlock(tens, ones)}
+              <div class="ws-inline" style="margin-top:10px;">
+                <strong>${l}) ${tens * 10 + ones} − ${sub} =</strong>${numInput(`ma5_${l}`, ans)}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>6- Answer these. (Đặt tính rồi tính)</h3>
+        <div class="ws-grid ws-grid-compact">
+          ${p6.map(([l, a, b, ans]) => `
+            <div class="ws-card col-sub-card">
+              <div class="col-sub-lbl">${l})</div>
+              <div class="col-sub">
+                <div>&nbsp;&nbsp;${a}</div>
+                <div class="col-sub-line">− ${b}</div>
+                <div style="margin-top:6px;">${numInput(`ma6_${l}`, ans)}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>7- Count these groups. (Đếm số nhóm và tổng)</h3>
+        <div class="ws-grid">
+          ${p7.map(([l, g, per, ans, icon]) => `
+            <div class="ws-card">
+              ${renderDotGroups(g, per, icon)}
+              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                <strong>${l})</strong>${numInput(`ma7_${l}1`, g)}<span>groups of ${per} makes</span>${numInput(`ma7_${l}2`, ans)}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>8- Count these objects in groups. (Đếm đồ vật theo nhóm)</h3>
+        <div class="ws-grid">
+          ${p8.map(([l, g, per, ans, icon]) => `
+            <div class="ws-card">
+              ${renderDotGroups(g, per, icon)}
+              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                <strong>${l})</strong>${numInput(`ma8_${l}1`, g)}<span>groups of</span>${numInput(`ma8_${l}2`, per)}<span>=</span>${numInput(`ma8_${l}3`, ans)}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>9- Multiply these. (Phép cộng lặp → Phép nhân)</h3>
+        <div class="ws-grid">
+          ${p9.map(([l, addStr, multStr, ans, g, per, icon]) => `
+            <div class="ws-card">
+              ${renderDotGroups(g, per, icon)}
+              <div class="ws-inline" style="margin-top:10px;"><span>${l}) ${addStr} =</span>${numInput(`ma9_${l}1`, ans)}</div>
+              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma9_${l}2`, ans)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>10- Answer these. (Tính tổng và tích)</h3>
+        <div class="ws-grid">
+          ${p10.map(([l, addStr, multStr, ans]) => `
+            <div class="ws-card">
+              <div class="ws-inline"><span>${l}) ${addStr} =</span>${numInput(`ma10_${l}1`, ans)}</div>
+              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma10_${l}2`, ans)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>11- Write multiplications to match these pictures.</h3>
+        <div class="ws-grid">
+          ${p11.map(([l, g, per, ans, icon]) => `
+            <div class="ws-card">
+              ${renderDotGroups(g, per, icon)}
+              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                <strong>${l})</strong>${numInput(`ma11_${l}1`, g)}<span>×</span>${numInput(`ma11_${l}2`, per)}<span>=</span>${numInput(`ma11_${l}3`, ans)}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>12- Answer these. (Nhân với 0 và 1)</h3>
+        <div class="ws-grid ws-grid-compact">
+          ${p12.map(([l, eq, ans]) => `
+            <div class="ws-card ws-inline"><span>${l}) ${eq}</span>${numInput(`ma12_${l}`, ans)}</div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>13- Write the answers. (Gia đình số — Fact Families)</h3>
+        <div class="ws-grid">
+          ${p13.map(([l, sum, a, b]) => `
+            <div class="ws-card ff-card">
+              <div class="ff-nums"><span>${l}) Bộ số:</span><strong>${sum}</strong><strong>${a}</strong><strong>${b}</strong></div>
+              <div class="ws-inline"><span>${a} + ${b} =</span>${numInput(`ma13_${l}1`, sum)}</div>
+              <div class="ws-inline"><span>${b} + ${a} =</span>${numInput(`ma13_${l}2`, sum)}</div>
+              <div class="ws-inline"><span>${sum} − ${a} =</span>${numInput(`ma13_${l}3`, b)}</div>
+              <div class="ws-inline"><span>${sum} − ${b} =</span>${numInput(`ma13_${l}4`, a)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>14- Complete these. (Liên hệ bảng nhân 2 và nhân 4 — Gấp đôi!)</h3>
+        <div class="ws-grid">
+          ${p14.map(([l, mult, a2, a4]) => `
+            <div class="ws-card">
+              <div class="ws-inline"><span>${l}) 2 × ${mult} =</span>${numInput(`ma14_${l}1`, a2)}</div>
+              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; 4 × ${mult} =</span>${numInput(`ma14_${l}2`, a4)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>15- Write the next two numbers in each sequence.</h3>
+        <div class="ws-grid">
+          ${p15.map(([l, seq, a1, a2]) => `
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <strong>${l}) ${seq} ,</strong>${numInput(`ma15_${l}1`, a1)}<span>,</span>${numInput(`ma15_${l}2`, a2)}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll(".rod-bar").forEach((rod) => {
+      rod.addEventListener("click", () => rod.classList.toggle("covered"));
+    });
+  }
+
+  // ==================== ORIGINAL PAPER A: SCIENCE (7 PHẦN GIỐNG HỆT ĐỀ GỐC) ====================
+  function renderSciencePaperA(container) {
+    const p1 = [
+      ["1. It is good to wash a cut with soap and water.", "True", "Rửa vết cắt bằng xà phòng và nước là việc tốt."],
+      ["2. Exercise is bad for your heart.", "False", "⚠️ Câu bẫy từ 'bad' — tập thể dục TỐT cho tim!"],
+      ["3. Eating well means eating different types of food.", "True", "Ăn uống tốt là ăn đa dạng nhiều loại thực phẩm."],
+      ["4. Germs can get inside your body and make you sick.", "True", "Vi trùng vào cơ thể có thể làm bé bị ốm."],
+      ["5. Iron can turn into rust.", "True", "Sắt có thể bị biến thành gỉ sắt (rust)."],
+      ["6. Air is a gas.", "True", "Không khí ở thể khí (gas)."],
+      ["7. Freeze means to heat a liquid until it becomes a gas.", "False", "⚠️ Câu bẫy! Freeze là làm lạnh từ lỏng sang rắn."],
+      ["8. Your skin cannot heal itself.", "False", "⚠️ Câu bẫy từ 'cannot' — da có thể tự lành lại."]
+    ];
+    const p2 = [
+      ["🪑 table (cái bàn)", "solid"],
+      ["🚰 water (nước chảy từ vòi)", "liquid"],
+      ["♨️ steam (hơi nước từ ấm)", "gas"],
+      ["🍋🥤 lemonade / juice (nước trong ly)", "liquid"],
+      ["🧸 teddy bear (gấu bông)", "solid"]
+    ];
+    const p3 = [
+      ["😮✋ Touch your mouth, nose, or eyes with your hands", "4"],
+      ["🔍🦠 You get germs on your hands", "3"],
+      ["🤧 A sick person sneezes", "1"],
+      ["📱🦠 Germs land on something you touch", "2"]
+    ];
+    const p4 = [
+      ["1. Wear a ___ when you ride your bike. It will protect your head if you fall.", ["a. helmet", "b. life jacket"], "a. helmet"],
+      ["2. ___ means to stay on top of a liquid.", ["a. Sink", "b. Float"], "b. Float"],
+      ["3. A ___ is something that you do again and again.", ["a. habit", "b. healthy"], "a. habit"],
+      ["4. Oxygen is a ___ in the air.", ["a. gas", "b. solid"], "a. gas"],
+      ["5. ___ is anything that takes up space and has mass.", ["a. Weight", "b. Matter"], "b. Matter"],
+      ["6. ___ means to change from a liquid to a solid.", ["a. Melt", "b. Freeze"], "b. Freeze"],
+      ["7. Using a ___ on a cut helps it stay clean.", ["a. bandage", "b. sunscreen"], "a. bandage"]
+    ];
+    const p5 = [
+      ["🥤 1) You can ___ a plastic straw.", "bend"],
+      ["🥤 2) It changes ___.", "shape"],
+      ["🪵🔥 3) Wood can ___.", "burn"],
+      ["🪵🔥 4) It changes ___.", "color"]
+    ];
+    const p6 = [
+      ["🧼✋", "Wash hands with clean water", true],
+      ["🍔🍟", "Eat too much fast food", false],
+      ["😴🌙", "Get enough sleep", true],
+      ["🥾💦", "Play in dirty puddles", false],
+      ["🏃‍♂️", "Do exercise", true],
+      ["🩺👨‍⚕️", "Go to the doctor", true]
+    ];
+    const p7 = [
+      ["1. It is light, long, and thin.", "pencil"],
+      ["2. It is big, heavy, and hard.", "table"],
+      ["3. It is round and soft.", "donut"],
+      ["4. It is liquid and cold.", "lemonade"]
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;">📄 <strong>Đề gốc Science 2 (7 phần)</strong> — Khớp 100% tờ đề gốc <em>Review for Final Test 1 - Science 2 - 2026.pdf</em> để bé làm trực tiếp và tự chấm điểm!</div>
+
+      <div class="ws-section">
+        <h3>Part 1. Circle True or False.</h3>
+        <div class="ws-list">
+          ${p1.map(([q, ans, exp], i) => `
+            <div class="ws-card ws-row-choice" data-explain="${exp}">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`sca1_${i}`, ["True", "False"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 2. Write solid, liquid, or gas.</h3>
+        <div class="ws-list">
+          ${p2.map(([item, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${i + 1}. ${item}</div>
+              ${choicePillsHtml(`sca2_${i}`, ["solid", "liquid", "gas"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 3. Number the pictures (1–4) to show how germs can make you sick.</h3>
+        <div class="ws-grid">
+          ${p3.map(([label, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${label}</div>
+              ${choicePillsHtml(`sca3_${i}`, ["1", "2", "3", "4"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 4. Circle the letter of the correct answer.</h3>
+        <div class="ws-list">
+          ${p4.map(([q, opts, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`sca4_${i}`, opts, ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 5. Complete the sentences. (Word bank: shape, color, bend, burn)</h3>
+        <div class="ws-list">
+          ${p5.map(([q, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`sca5_${i}`, ["shape", "color", "bend", "burn"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 6. Tick (✓) the pictures that show healthy habits. (Chạm để đánh dấu ✓)</h3>
+        <div class="tick-grid">
+          ${p6.map(([icon, lbl, ok], i) => tickCardHtml(`sca6_${i}`, icon, lbl, ok)).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 7. Choose the object described below. (🍩 donut, 🪑 table, ✏️ pencil, 🍋 lemonade)</h3>
+        <div class="ws-list">
+          ${p7.map(([q, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`sca7_${i}`, ["donut", "table", "pencil", "lemonade"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    bindChoicePills(container);
+    bindTickCards(container);
+  }
+
+  // ==================== ORIGINAL PAPER A: SOCIAL STUDIES (6 PHẦN GIỐNG HỆT ĐỀ GỐC) ====================
+  function renderSocialPaperA(container) {
+    const bank1 = ["the city", "tractor", "outdoors", "subway", "indoors", "the country"];
+    const p1 = [
+      ["1. 🏙️ Nhà cao tầng, đường phố đông đúc", "the city"],
+      ["2. 🌾 Đồng ruộng, cối xay gió, nông trại", "the country"],
+      ["3. 🏠➡️ Mũi tên chỉ VÀO phòng khách trong nhà", "indoors"],
+      ["4. 🚇 Tàu điện ngầm chạy dưới lòng đất", "subway"],
+      ["5. 🌳⬅️ Mũi tên chỉ RA sân vườn bên ngoài", "outdoors"],
+      ["6. 🚜 Xe máy kéo ngoài nông trại", "tractor"]
+    ];
+    const p2 = [
+      ["1. 🏘️ Khu phố gồm nhiều ngôi nhà liền kề", ["neighborhood", "rules"], "neighborhood"],
+      ["2. 📋 Bảng ghi RULES (No running, No food, No drinks)", ["rules", "neighbors"], "rules"],
+      ["3. 🚶‍♂️🚶‍♀️ Người dân sinh sống đi lại trên phố", ["inhabitants", "rules"], "inhabitants"],
+      ["4. 🏡👋🏡 Hai nhà cạnh nhau chào hỏi nhau", ["neighbors", "neighborhood"], "neighbors"]
+    ];
+    const bank3 = ["machines", "raw materials", "factory", "factory workers", "manufactured products"];
+    const p3 = [
+      ["1. ⚙️ Các loại máy móc công nghiệp", "machines"],
+      ["2. 🪵🐑🌿 Gỗ, cừu, bông, khoáng sản trong tự nhiên", "raw materials"],
+      ["3. 🏭 Tòa nhà máy có ống khói", "factory"],
+      ["4. 👷‍♂️👷‍♀️ Công nhân ngồi dây chuyền sản xuất", "factory workers"],
+      ["5. 🥛🧀🥫 Sữa hộp, phô mai, đồ hộp đóng gói", "manufactured products"]
+    ];
+    const p4 = [
+      ["1. People in the country drive cars, trucks and ___.", ["a. tractors", "b. subways", "c. taxis"], "a. tractors"],
+      ["2. People in the country work ___.", ["a. indoors", "b. outdoors", "c. underground"], "b. outdoors"],
+      ["3. People in ___ live far apart from each other.", ["a. the country", "b. the city", "c. factories"], "a. the country"],
+      ["4. People ___ live close together.", ["a. in the city", "b. in the country", "c. on a farm"], "a. in the city"],
+      ["5. People in the city work ___.", ["a. indoors", "b. outdoors", "c. on tractors"], "a. indoors"],
+      ["6. People in the city take ___ and the subway.", ["a. taxis", "b. tractors", "c. boats"], "a. taxis"],
+      ["7. Office workers use ___.", ["a. tractors", "b. computers", "c. farms"], "b. computers"],
+      ["8. On a farm, people raise ___.", ["a. vegetables", "b. computers", "c. animals"], "c. animals"],
+      ["9. The ___ train travels underground.", ["a. subway", "b. tractor", "c. taxi"], "a. subway"],
+      ["10. On a farm, people grow their own ___.", ["a. animals", "b. machines", "c. vegetables"], "c. vegetables"],
+      ["11. ___ are materials found in nature.", ["a. Raw materials", "b. Manufactured products", "c. Rules"], "a. Raw materials"],
+      ["12. ___ are made from raw materials such as wood, fruits and metal.", ["a. Manufactured products", "b. Raw materials", "c. Inhabitants"], "a. Manufactured products"],
+      ["13. ___ is transformed in factories into cotton thread.", ["a. Cotton", "b. Milk", "c. Metal"], "a. Cotton"]
+    ];
+    const p5 = [
+      ["🤝", "Help each other", true],
+      ["🎁", "Share things", true],
+      ["🤬", "Shout at each other", false],
+      ["🎉", "Celebrate parties together", true],
+      ["😠", "Bother each other", false],
+      ["🗑️🌳", "Look after public spaces", true]
+    ];
+    const p6 = [
+      ["☁️🌿 Bông cotton (tự nhiên)", "raw materials"],
+      ["🥫🐟 Cá đóng hộp (canned fish)", "manufactured products"],
+      ["🧣 Khăn quàng len (wool scarf)", "manufactured products"],
+      ["🥛 Hộp sữa MILK", "manufactured products"],
+      ["🍊 Quả cam tươi (orange)", "raw materials"],
+      ["🪵 Khúc gỗ (wood)", "raw materials"]
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">📄 <strong>Đề gốc Social Studies 2 (6 phần)</strong> — Khớp 100% tờ đề gốc <em>Review for Final Test 1-Social Studies 2 - STARTERS 2.pdf</em> để bé chạm làm bài và chấm điểm ngay!</div>
+
+      <div class="ws-section">
+        <h3>I – Choose the correct word for each picture.</h3>
+        <div class="ws-list">
+          ${p1.map(([q, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`ssa1_${i}`, bank1, ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>II – Circle the correct word for each picture.</h3>
+        <div class="ws-list">
+          ${p2.map(([q, opts, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`ssa2_${i}`, opts, ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>III – Match the words to the pictures.</h3>
+        <div class="ws-list">
+          ${p3.map(([q, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`ssa3_${i}`, bank3, ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>IV – Read and analyze. Circle the letter of the correct answer. (13 câu)</h3>
+        <div class="ws-list">
+          ${p4.map(([q, opts, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${q}</div>
+              ${choicePillsHtml(`ssa4_${i}`, opts, ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>V – Tick (✓) the pictures that show good neighbors. (Chạm để đánh dấu ✓)</h3>
+        <div class="tick-grid">
+          ${p5.map(([icon, lbl, ok], i) => tickCardHtml(`ssa5_${i}`, icon, lbl, ok)).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>VI – Classify each item: raw materials or manufactured products.</h3>
+        <div class="ws-list">
+          ${p6.map(([item, ans], i) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">${i + 1}. ${item}</div>
+              ${choicePillsHtml(`ssa6_${i}`, ["raw materials", "manufactured products"], ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    bindChoicePills(container);
+    bindTickCards(container);
+  }
+
+  // ==================== ORIGINAL PAPER A: LISTENING (4 PHẦN + FILE AUDIO MP3 GỐC) ====================
+  function renderListeningPaperA(container) {
+    const p1 = [
+      { id: "la1_0", num: 1, opts: [{ val: "drum", icon: "🥁", lbl: "drum" }, { val: "bus", icon: "🚌", lbl: "bus" }, { val: "tub", icon: "🛁", lbl: "tub" }], ans: "drum" },
+      { id: "la1_1", num: 2, opts: [{ val: "bones", icon: "🦴", lbl: "bones" }, { val: "kite", icon: "🪁", lbl: "kite" }, { val: "notes", icon: "🎵", lbl: "notes" }], ans: "kite" },
+      { id: "la1_2", num: 3, opts: [{ val: "nose", icon: "👃", lbl: "nose" }, { val: "cupcake", icon: "🧁", lbl: "cupcake" }, { val: "plate", icon: "🍽️", lbl: "plate" }], ans: "plate" },
+      { id: "la1_3", num: 4, opts: [{ val: "pool", icon: "🏊", lbl: "pool" }, { val: "whale", icon: "🐋", lbl: "whale" }, { val: "hole", icon: "🕳️⛏️", lbl: "hole" }], ans: "hole" },
+      { id: "la1_4", num: 5, opts: [{ val: "rose", icon: "🌹", lbl: "rose" }, { val: "slide", icon: "🛝", lbl: "slide" }, { val: "wake up", icon: "⏰", lbl: "wake up" }], ans: "slide" },
+      { id: "la1_5", num: 6, opts: [{ val: "rope", icon: "🪢", lbl: "rope" }, { val: "baseball", icon: "⚾", lbl: "baseball" }, { val: "pot", icon: "🍲", lbl: "pot" }], ans: "rope" }
+    ];
+
+    const p2Pics = [
+      { id: "la2_0", icon: "🎳", cap: "Bóng & chai bowling (knocks down pins)", ans: "8" },
+      { id: "la2_1", icon: "🐦🐣", cap: "Chim mẹ mớm mồi chim con (feeds babies)", ans: "1" },
+      { id: "la2_2", icon: "🏀", cap: "Vòng rổ bóng rổ (through a hoop)", ans: "2" },
+      { id: "la2_3", icon: "🌳🧒", cap: "Các bạn nhỏ trèo cây (climbed a tree)", ans: "7" },
+      { id: "la2_4", icon: "🏠👨‍👩‍👧", cap: "Gia đình ở trong nhà (stay home)", ans: "6" },
+      { id: "la2_5", icon: "☀️🥵", cap: "Trời nắng nóng (the heat)", ans: "3" },
+      { id: "la2_6", icon: "🐝🍯", cap: "Đàn ong & tổ ong (beehive)", ans: "4" },
+      { id: "la2_7", icon: "🐦🌿", cap: "Chú chim đậu nghỉ trên cành (roost/rest)", ans: "5" }
+    ];
+
+    const p3 = [
+      { id: "la3_0", q: "1. Who has some flowers for Rosa? Uncle", suffix: "", ans: "jake" },
+      { id: "la3_1", q: "2. How many flowers are there?", suffix: "", ans: "5|five" },
+      { id: "la3_2", q: "3. What flower does she like best? a", suffix: "", ans: "rose" },
+      { id: "la3_3", q: "4. What color is her favorite flower?", suffix: "", ans: "white" },
+      { id: "la3_4", q: "5. What will keep the flowers fresh? cold", suffix: "", ans: "water" }
+    ];
+
+    const colors = [
+      { name: "brown", hex: "#92400e" },
+      { name: "red", hex: "#ef4444" },
+      { name: "green", hex: "#22c55e" },
+      { name: "yellow", hex: "#eab308" },
+      { name: "blue", hex: "#3b82f6" },
+      { name: "orange", hex: "#f97316" }
+    ];
+
+    const p4 = [
+      { id: "la4_0", item: "1. 🐴 The horse (Con ngựa)", ans: "brown" },
+      { id: "la4_1", item: "2. 🐥🌳 The chick next to the tree (Gà con cạnh cây)", ans: "red" },
+      { id: "la4_2", item: "3. 🐍 The snake (Con rắn)", ans: "green" },
+      { id: "la4_3", item: "4. 🪲🪨 The bug on the rock (Con bọ trên tảng đá)", ans: "yellow" },
+      { id: "la4_4", item: "5. 🦢🌊 The swan in the lake (Thiên nga dưới hồ)", ans: "blue" }
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#f5f3ff;border-color:#c4b5fd;color:#5b21b6;">📄 <strong>Đề gốc Listening 2 (4 phần + Audio gốc MP3)</strong> — Khớp 100% file <em>Listening 2 - Review for Final Test 1 - 2026.pdf</em> và băng nghe chính thức!</div>
+
+      <div class="audio-player-card" style="margin-bottom:18px;">
+        <div class="audio-header">
+          <strong>🎵 Băng nghe chính thức: Listening 2 - Review for Final Test 1</strong>
+          <div class="speed-controls" id="laSpeedBtns" aria-label="Tốc độ phát audio đề gốc">
+            <span>Tốc độ:</span>
+            <button class="speed-btn" data-rate="0.85" type="button">0.85x (Chậm)</button>
+            <button class="speed-btn active" data-rate="1" type="button">1.0x (Chuẩn)</button>
+            <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
+          </div>
+        </div>
+        <audio id="listeningPaperAAudio" controls preload="metadata" style="width:100%;">
+          <source src="Listening%202%20-%20Audio%20-%20Review%20for%20Final%20Test%201%20-%202026.mp3" type="audio/mpeg" />
+          Trình duyệt của bạn không hỗ trợ phát audio.
+        </audio>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 1: Listen and tick (✓) the correct picture.</h3>
+        <div class="ws-grid">
+          ${p1.map((item) => {
+            const sel = practiceState.selections[item.id] || "";
+            return `
+              <div class="ws-card ws-row-choice">
+                <div class="listen-q-head"><strong>Câu ${item.num}</strong></div>
+                <div class="touch-choices listen-pic-choices" data-choice-key="${item.id}" data-expected="${item.ans}">
+                  ${item.opts.map((o) => `
+                    <button type="button" class="touch-pill ${sel === o.val ? "selected" : ""}" data-val="${o.val}" aria-label="${o.lbl}">
+                      <span>${o.icon}</span>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 2: Listen and write the correct number (1–8) for each picture.</h3>
+        <div class="ws-grid">
+          ${p2Pics.map((p) => `
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text"><span style="font-size:1.5rem;margin-right:6px;">${p.icon}</span> ${p.cap}</div>
+              ${choicePillsHtml(p.id, ["1", "2", "3", "4", "5", "6", "7", "8"], p.ans)}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 3: Listen and write a word or a number. (Chú ý đánh vần J-A-K-E)</h3>
+        <div class="ws-list">
+          ${p3.map((item) => `
+            <div class="ws-card">
+              <div class="ws-inline" style="flex-wrap:wrap;gap:8px;">
+                <span style="font-weight:700;">${item.q}</span>
+                <input class="ipad-text-input" type="text" data-expected-text="${item.ans}" placeholder="Nhập từ/số..." autocomplete="off" autocapitalize="off" />
+                ${item.suffix ? `<span>${item.suffix}</span>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="ws-section">
+        <h3>Part 4: Listen, color and draw. (Chọn màu đúng cho từng con vật)</h3>
+        <div class="ws-list">
+          ${p4.map((item) => {
+            const sel = practiceState.selections[item.id] || "";
+            return `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text">${item.item}</div>
+                <div class="touch-choices" data-choice-key="${item.id}" data-expected="${item.ans}">
+                  ${colors.map((c) => `
+                    <button type="button" class="touch-pill color-pill ${sel === c.name ? "selected" : ""}" data-val="${c.name}">
+                      <span class="color-dot" style="background:${c.hex};"></span>${c.name}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `;
+          }).join("")}
+          <div class="ws-card ws-row-choice">
+            <div class="ws-q-text">6. ✏️ Draw on the sky (Vẽ thêm gì trên bầu trời?)</div>
+            ${choicePillsHtml("la4_draw", ["☀️ the sun", "☁️ a cloud", "🌈 a rainbow", "⭐ a star"], "☀️ the sun")}
+            <div class="ws-feedback-line hidden"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const audioEl = container.querySelector("#listeningPaperAAudio");
+    container.querySelectorAll("#laSpeedBtns .speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (audioEl) audioEl.playbackRate = parseFloat(btn.dataset.rate);
+        container.querySelectorAll("#laSpeedBtns .speed-btn").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+      });
+    });
+
+    bindChoicePills(container);
   }
 
   // ==================== PAPER B: MATH (15 BÀI GIỐNG HỆT PDF) ====================
@@ -2255,7 +2960,15 @@
       p.classList.toggle("active", p.dataset.sheet === practiceState.activeSheet);
     });
 
-    if (practiceState.activeSheet === "mathB") {
+    if (practiceState.activeSheet === "mathA") {
+      renderMathPaperA(container);
+    } else if (practiceState.activeSheet === "scienceA") {
+      renderSciencePaperA(container);
+    } else if (practiceState.activeSheet === "socialA") {
+      renderSocialPaperA(container);
+    } else if (practiceState.activeSheet === "listeningA") {
+      renderListeningPaperA(container);
+    } else if (practiceState.activeSheet === "mathB") {
       renderMathPaperB(container);
     } else if (practiceState.activeSheet === "scienceB") {
       renderSciencePaperB(container);
