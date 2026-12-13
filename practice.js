@@ -316,191 +316,205 @@
     ];
 
     container.innerHTML = `
-      <div class="paper-b-note" style="background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;">📄 <strong>Đề gốc Math — Handout Final Test 1 (15 bài)</strong> — Khớp 100% số liệu tờ đề gốc <em>Handout for Final Test 1 - Math - Starters 2.pdf</em> để bé làm trực tiếp và chấm điểm ngay trên Web/iPad!</div>
-
-      <div class="ws-section">
-        <h3>1- Complete these. (Tách số để trừ)</h3>
-        <div class="ws-grid">
-          ${p1.map((x) => `
-            <div class="ws-card">
-              <div class="ws-eq-main">${x.l}) ${x.total} − ${x.sub} = ${numInput(`ma1_${x.l}1`, x.ans)}</div>
-              <div class="ws-eq-sub">${x.tens} + ${numInput(`ma1_${x.l}2`, x.ones)} − ${x.sub} = ${numInput(`ma1_${x.l}3`, x.ans)}</div>
-            </div>
-          `).join("")}
+      <div class="paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="mathPaperSheet">
+        <div class="paper-exam-header">
+          <div class="paper-header-top">
+            <div class="paper-exam-title">Maths 2 – Review for Final Test 1</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Toán 2 (15 bài giống hệt đề gốc)</div>
+          <div class="paper-exam-meta">
+            <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>2- Answer these. (Trừ có nhớ trong phạm vi 20)</h3>
-        <div class="ws-grid ws-grid-compact">
-          ${p2.map(([l, a, b, ans]) => `
-            <div class="ws-card ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma2_${l}`, ans)}</div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>3- Write the answers. (Trừ số tròn chục)</h3>
-        <div class="ws-grid">
-          ${p3.map(([l, a, b, ans]) => `
-            <div class="ws-card">
-              <div class="ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma3_${l}1`, ans)}</div>
-              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${a * 10} − ${b * 10} =</span>${numInput(`ma3_${l}2`, ans * 10)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>4- Complete these. (Trừ 2 chữ số cho 1 chữ số)</h3>
-        <div class="ws-grid ws-grid-compact">
-          ${p4.map(([l, a, b, ans]) => `
-            <div class="ws-card ws-inline"><span>${l}) ${a} − ${b} =</span>${numInput(`ma4_${l}`, ans)}</div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>5- Cover the rods to help you answer these. (👆 Chạm thanh xanh để che!)</h3>
-        <div class="ws-grid">
-          ${p5.map(([l, tens, ones, sub, ans]) => `
-            <div class="ws-card rods-card">
-              ${renderRodsBlock(tens, ones)}
-              <div class="ws-inline" style="margin-top:10px;">
-                <strong>${l}) ${tens * 10 + ones} − ${sub} =</strong>${numInput(`ma5_${l}`, ans)}
+        <div class="paper-part">
+          <h3 class="paper-part-title">1- Complete these.<span class="vi-sub">Bài 1: Tách số hàng chục + đơn vị để trừ.</span></h3>
+          <div class="ws-grid">
+            ${p1.map((x) => `
+              <div class="ws-card">
+                <div class="ws-eq-main">${x.l}-) ${x.total} − ${x.sub} = ${numInput(`ma1_${x.l}1`, x.ans)}</div>
+                <div class="ws-eq-sub">${x.tens} + ${numInput(`ma1_${x.l}2`, x.ones)} − ${x.sub} = ${numInput(`ma1_${x.l}3`, x.ans)}</div>
               </div>
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>6- Answer these. (Đặt tính rồi tính)</h3>
-        <div class="ws-grid ws-grid-compact">
-          ${p6.map(([l, a, b, ans]) => `
-            <div class="ws-card col-sub-card">
-              <div class="col-sub-lbl">${l})</div>
-              <div class="col-sub">
-                <div>&nbsp;&nbsp;${a}</div>
-                <div class="col-sub-line">− ${b}</div>
-                <div style="margin-top:6px;">${numInput(`ma6_${l}`, ans)}</div>
+        <div class="paper-part">
+          <h3 class="paper-part-title">2- Answer these.<span class="vi-sub">Bài 2: Tính nhẩm phép trừ có nhớ trong phạm vi 20.</span></h3>
+          <div class="ws-grid ws-grid-compact">
+            ${p2.map(([l, a, b, ans]) => `
+              <div class="ws-card ws-inline"><span>${l}-) ${a} − ${b} =</span>${numInput(`ma2_${l}`, ans)}</div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">3- Write the answers.<span class="vi-sub">Bài 3: Trừ các số tròn chục (thêm số 0 sau kết quả dòng trên).</span></h3>
+          <div class="ws-grid">
+            ${p3.map(([l, a, b, ans]) => `
+              <div class="ws-card">
+                <div class="ws-inline"><span>${l}-) ${a} − ${b} =</span>${numInput(`ma3_${l}1`, ans)}</div>
+                <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${a * 10} − ${b * 10} =</span>${numInput(`ma3_${l}2`, ans * 10)}</div>
               </div>
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>7- Count these groups. (Đếm số nhóm và tổng)</h3>
-        <div class="ws-grid">
-          ${p7.map(([l, g, per, ans, icon]) => `
-            <div class="ws-card">
-              ${renderDotGroups(g, per, icon)}
-              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
-                <strong>${l})</strong>${numInput(`ma7_${l}1`, g)}<span>groups of ${per} makes</span>${numInput(`ma7_${l}2`, ans)}
+        <div class="paper-part">
+          <h3 class="paper-part-title">4- Complete these.<span class="vi-sub">Bài 4: Trừ số có 2 chữ số cho số có 1 chữ số (giữ nguyên hàng chục).</span></h3>
+          <div class="ws-grid ws-grid-compact">
+            ${p4.map(([l, a, b, ans]) => `
+              <div class="ws-card ws-inline"><span>${l}-) ${a} − ${b} =</span>${numInput(`ma4_${l}`, ans)}</div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">5- Cover the rods to help answer these.<span class="vi-sub">Bài 5: Chạm vào các thanh chục màu xanh để che bớt khi trừ!</span></h3>
+          <div class="ws-grid">
+            ${p5.map(([l, tens, ones, sub, ans]) => `
+              <div class="ws-card rods-card">
+                ${renderRodsBlock(tens, ones)}
+                <div class="ws-inline" style="margin-top:10px;">
+                  <strong>${l}-) ${tens * 10 + ones} − ${sub} =</strong>${numInput(`ma5_${l}`, ans)}
+                </div>
               </div>
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>8- Count these objects in groups. (Đếm đồ vật theo nhóm)</h3>
-        <div class="ws-grid">
-          ${p8.map(([l, g, per, ans, icon]) => `
-            <div class="ws-card">
-              ${renderDotGroups(g, per, icon)}
-              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
-                <strong>${l})</strong>${numInput(`ma8_${l}1`, g)}<span>groups of</span>${numInput(`ma8_${l}2`, per)}<span>=</span>${numInput(`ma8_${l}3`, ans)}
+        <div class="paper-part">
+          <h3 class="paper-part-title">6- Answer these.<span class="vi-sub">Bài 6: Đặt tính cột dọc rồi tính (trừ hàng đơn vị trước, hàng chục sau).</span></h3>
+          <div class="ws-grid ws-grid-compact">
+            ${p6.map(([l, a, b, ans]) => `
+              <div class="ws-card col-sub-card">
+                <div class="col-sub-lbl">${l}-)</div>
+                <div class="col-sub">
+                  <div>&nbsp;&nbsp;${a}</div>
+                  <div class="col-sub-line">− ${b}</div>
+                  <div style="margin-top:6px;">${numInput(`ma6_${l}`, ans)}</div>
+                </div>
               </div>
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>9- Multiply these. (Phép cộng lặp → Phép nhân)</h3>
-        <div class="ws-grid">
-          ${p9.map(([l, addStr, multStr, ans, g, per, icon]) => `
-            <div class="ws-card">
-              ${renderDotGroups(g, per, icon)}
-              <div class="ws-inline" style="margin-top:10px;"><span>${l}) ${addStr} =</span>${numInput(`ma9_${l}1`, ans)}</div>
-              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma9_${l}2`, ans)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>10- Answer these. (Tính tổng và tích)</h3>
-        <div class="ws-grid">
-          ${p10.map(([l, addStr, multStr, ans]) => `
-            <div class="ws-card">
-              <div class="ws-inline"><span>${l}) ${addStr} =</span>${numInput(`ma10_${l}1`, ans)}</div>
-              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma10_${l}2`, ans)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>11- Write multiplications to match these pictures.</h3>
-        <div class="ws-grid">
-          ${p11.map(([l, g, per, ans, icon]) => `
-            <div class="ws-card">
-              ${renderDotGroups(g, per, icon)}
-              <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
-                <strong>${l})</strong>${numInput(`ma11_${l}1`, g)}<span>×</span>${numInput(`ma11_${l}2`, per)}<span>=</span>${numInput(`ma11_${l}3`, ans)}
+        <div class="paper-part">
+          <h3 class="paper-part-title">7- Count these groups. Complete each sentence.<span class="vi-sub">Bài 7: Đếm số nhóm và điền vào câu ("___ nhóm gồm ___ bằng ___").</span></h3>
+          <div class="ws-grid">
+            ${p7.map(([l, g, per, ans, icon]) => `
+              <div class="ws-card">
+                ${renderDotGroups(g, per, icon)}
+                <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                  <strong>${l}-)</strong>${numInput(`ma7_${l}1`, g)}<span>groups of ${per} makes</span>${numInput(`ma7_${l}2`, ans)}
+                </div>
               </div>
-            </div>
-          `).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>12- Answer these. (Nhân với 0 và 1)</h3>
-        <div class="ws-grid ws-grid-compact">
-          ${p12.map(([l, eq, ans]) => `
-            <div class="ws-card ws-inline"><span>${l}) ${eq}</span>${numInput(`ma12_${l}`, ans)}</div>
-          `).join("")}
+        <div class="paper-part">
+          <h3 class="paper-part-title">8- Count these objects in groups. Complete each sentence.<span class="vi-sub">Bài 8: Đếm số nhóm đồ vật và số vật trong mỗi nhóm.</span></h3>
+          <div class="ws-grid">
+            ${p8.map(([l, g, per, ans, icon]) => `
+              <div class="ws-card">
+                ${renderDotGroups(g, per, icon)}
+                <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                  <strong>${l}-)</strong>${numInput(`ma8_${l}1`, g)}<span>groups of</span>${numInput(`ma8_${l}2`, per)}<span>=</span>${numInput(`ma8_${l}3`, ans)}
+                </div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>13- Write the answers. (Gia đình số — Fact Families)</h3>
-        <div class="ws-grid">
-          ${p13.map(([l, sum, a, b]) => `
-            <div class="ws-card ff-card">
-              <div class="ff-nums"><span>${l}) Bộ số:</span><strong>${sum}</strong><strong>${a}</strong><strong>${b}</strong></div>
-              <div class="ws-inline"><span>${a} + ${b} =</span>${numInput(`ma13_${l}1`, sum)}</div>
-              <div class="ws-inline"><span>${b} + ${a} =</span>${numInput(`ma13_${l}2`, sum)}</div>
-              <div class="ws-inline"><span>${sum} − ${a} =</span>${numInput(`ma13_${l}3`, b)}</div>
-              <div class="ws-inline"><span>${sum} − ${b} =</span>${numInput(`ma13_${l}4`, a)}</div>
-            </div>
-          `).join("")}
+        <div class="paper-part">
+          <h3 class="paper-part-title">9- Multiply these. Count the groups to help.<span class="vi-sub">Bài 9: Tính phép cộng lặp và phép nhân tương ứng ("multiplied by" = nhân với).</span></h3>
+          <div class="ws-grid">
+            ${p9.map(([l, addStr, multStr, ans, g, per, icon]) => `
+              <div class="ws-card">
+                ${renderDotGroups(g, per, icon)}
+                <div class="ws-inline" style="margin-top:10px;"><span>${l}-) ${addStr} =</span>${numInput(`ma9_${l}1`, ans)}</div>
+                <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma9_${l}2`, ans)}</div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>14- Complete these. (Liên hệ bảng nhân 2 và nhân 4 — Gấp đôi!)</h3>
-        <div class="ws-grid">
-          ${p14.map(([l, mult, a2, a4]) => `
-            <div class="ws-card">
-              <div class="ws-inline"><span>${l}) 2 × ${mult} =</span>${numInput(`ma14_${l}1`, a2)}</div>
-              <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; 4 × ${mult} =</span>${numInput(`ma14_${l}2`, a4)}</div>
-            </div>
-          `).join("")}
+        <div class="paper-part">
+          <h3 class="paper-part-title">10- Answer these.<span class="vi-sub">Bài 10: Tính tổng và tích (hai dòng cùng kết quả).</span></h3>
+          <div class="ws-grid">
+            ${p10.map(([l, addStr, multStr, ans]) => `
+              <div class="ws-card">
+                <div class="ws-inline"><span>${l}-) ${addStr} =</span>${numInput(`ma10_${l}1`, ans)}</div>
+                <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; ${multStr} =</span>${numInput(`ma10_${l}2`, ans)}</div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>15- Write the next two numbers in each sequence.</h3>
-        <div class="ws-grid">
-          ${p15.map(([l, seq, a1, a2]) => `
-            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
-              <strong>${l}) ${seq} ,</strong>${numInput(`ma15_${l}1`, a1)}<span>,</span>${numInput(`ma15_${l}2`, a2)}
-            </div>
-          `).join("")}
+        <div class="paper-part">
+          <h3 class="paper-part-title">11- Write multiplications to match each of these.<span class="vi-sub">Bài 11: Viết phép nhân tương ứng với tranh (Số nhóm × Số vật mỗi nhóm).</span></h3>
+          <div class="ws-grid">
+            ${p11.map(([l, g, per, ans, icon]) => `
+              <div class="ws-card">
+                ${renderDotGroups(g, per, icon)}
+                <div class="ws-inline" style="margin-top:10px;flex-wrap:wrap;">
+                  <strong>${l}-)</strong>${numInput(`ma11_${l}1`, g)}<span>×</span>${numInput(`ma11_${l}2`, per)}<span>=</span>${numInput(`ma11_${l}3`, ans)}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">12- Answer these.<span class="vi-sub">Bài 12: Nhân với 0 luôn bằng 0; nhân với 1 luôn bằng chính số đó!</span></h3>
+          <div class="ws-grid ws-grid-compact">
+            ${p12.map(([l, eq, ans]) => `
+              <div class="ws-card ws-inline"><span>${l}-) ${eq}</span>${numInput(`ma12_${l}`, ans)}</div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">13- Write the answers.<span class="vi-sub">Bài 13: Gia đình số (dùng đúng 3 số màu để viết 2 phép cộng và 2 phép trừ).</span></h3>
+          <div class="ws-grid">
+            ${p13.map(([l, sum, a, b]) => `
+              <div class="ws-card ff-card">
+                <div class="ff-nums"><span>${l}-)</span><strong style="color:#dc2626;">${sum}</strong><strong style="color:#2563eb;">${a}</strong><strong style="color:#16a34a;">${b}</strong></div>
+                <div class="ws-inline"><span>${a} + ${b} =</span>${numInput(`ma13_${l}1`, sum)}</div>
+                <div class="ws-inline"><span>${b} + ${a} =</span>${numInput(`ma13_${l}2`, sum)}</div>
+                <div class="ws-inline"><span>${sum} − ${a} =</span>${numInput(`ma13_${l}3`, b)}</div>
+                <div class="ws-inline"><span>${sum} − ${b} =</span>${numInput(`ma13_${l}4`, a)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">14- Complete these.<span class="vi-sub">Bài 14: Liên hệ bảng nhân 2 và bảng nhân 4 (dòng dưới gấp đôi dòng trên).</span></h3>
+          <div class="ws-grid">
+            ${p14.map(([l, mult, a2, a4]) => `
+              <div class="ws-card">
+                <div class="ws-inline"><span>${l}-) 2 × ${mult} =</span>${numInput(`ma14_${l}1`, a2)}</div>
+                <div class="ws-inline" style="margin-top:8px;"><span>&nbsp;&nbsp; 4 × ${mult} =</span>${numInput(`ma14_${l}2`, a4)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="paper-part">
+          <h3 class="paper-part-title">15- Write the next two numbers in each sequence.<span class="vi-sub">Bài 15: Viết 2 số tiếp theo trong mỗi dãy số (quy luật +2 hoặc +4).</span></h3>
+          <div class="ws-grid">
+            ${p15.map(([l, seq, a1, a2]) => `
+              <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+                <strong>${l}-) ${seq} ,</strong>${numInput(`ma15_${l}1`, a1)}<span>,</span>${numInput(`ma15_${l}2`, a2)}
+              </div>
+            `).join("")}
+          </div>
         </div>
       </div>
     `;
@@ -508,6 +522,7 @@
     container.querySelectorAll(".rod-bar").forEach((rod) => {
       rod.addEventListener("click", () => rod.classList.toggle("covered"));
     });
+    bindPaperViToggle(container, "mathPaperSheet");
   }
 
   // ==================== ORIGINAL PAPER A: SCIENCE (BỐ CỤC GIỐNG ĐỀ GỐC + HÌNH VẼ SVG) ====================
@@ -1039,171 +1054,544 @@
     });
   }
 
-  // ==================== ORIGINAL PAPER A: SOCIAL STUDIES (6 PHẦN GIỐNG HỆT ĐỀ GỐC) ====================
+  function bindPaperViToggle(container, sheetId) {
+    const viBtn = container.querySelector("#togglePaperViBtn");
+    const sheetEl = container.querySelector(`#${sheetId}`);
+    if (viBtn && sheetEl) {
+      viBtn.addEventListener("click", () => {
+        practiceState.showVi = !practiceState.showVi;
+        sheetEl.classList.toggle("show-vi", practiceState.showVi);
+        viBtn.classList.toggle("is-on", practiceState.showVi);
+        viBtn.textContent = practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN";
+      });
+    }
+  }
+
+  // ==================== ORIGINAL PAPER A: SOCIAL STUDIES (BỐ CỤC GIỐNG ĐỀ GỐC + SVG + EN/VN) ====================
+  const SOC_SVG = {
+    // Part I (6 pictures)
+    city: `<svg viewBox="0 0 130 95" class="soc-svg" aria-label="The city">
+      <rect x="2" y="2" width="126" height="91" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <rect x="12" y="18" width="26" height="68" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <rect x="44" y="10" width="32" height="76" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <rect x="82" y="24" width="34" height="62" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <g fill="#fff" stroke="#1e293b" stroke-width="1.2">
+        <rect x="17" y="24" width="6" height="8"/><rect x="27" y="24" width="6" height="8"/>
+        <rect x="17" y="38" width="6" height="8"/><rect x="27" y="38" width="6" height="8"/>
+        <rect x="50" y="16" width="7" height="8"/><rect x="63" y="16" width="7" height="8"/>
+        <rect x="50" y="30" width="7" height="8"/><rect x="63" y="30" width="7" height="8"/>
+        <rect x="50" y="44" width="7" height="8"/><rect x="63" y="44" width="7" height="8"/>
+        <rect x="88" y="30" width="8" height="8"/><rect x="102" y="30" width="8" height="8"/>
+        <rect x="88" y="44" width="8" height="8"/><rect x="102" y="44" width="8" height="8"/>
+      </g>
+      <path d="M12 86 H118" stroke="#1e293b" stroke-width="2.5"/>
+    </svg>`,
+    country: `<svg viewBox="0 0 130 95" class="soc-svg" aria-label="The country">
+      <rect x="2" y="2" width="126" height="91" rx="4" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="96" cy="22" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+      <path d="M2 64 Q36 44 74 60 T128 56 V93 H2 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- Barn -->
+      <rect x="16" y="42" width="26" height="22" fill="#fca5a5" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="12,42 29,28 46,42" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+      <rect x="25" y="52" width="8" height="12" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+      <!-- Windmill -->
+      <path d="M98 62 L102 36 L108 62 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M92 26 L112 46 M112 26 L92 46" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Fence & fields -->
+      <path d="M48 72 L120 72 M56 68 v10 M74 68 v10 M92 68 v10 M110 68 v10" stroke="#78350f" stroke-width="2"/>
+    </svg>`,
+    indoors: `<svg viewBox="0 0 140 95" class="soc-svg" aria-label="Indoors arrow">
+      <path d="M4 46 H26 M19 39 L28 46 L19 53" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Left half: living room -->
+      <rect x="32" y="6" width="52" height="83" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="40" y="54" width="26" height="18" rx="3" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="46" y="20" width="16" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+      <text x="58" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">ROOM</text>
+      <!-- Right half: outdoor yard -->
+      <rect x="84" y="6" width="50" height="83" fill="#dcfce7" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="110" cy="34" r="14" fill="#4ade80" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="107" y="48" width="6" height="24" fill="#92400e"/>
+    </svg>`,
+    subway: `<svg viewBox="0 0 130 95" class="soc-svg" aria-label="Subway train">
+      <rect x="2" y="2" width="126" height="91" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+      <path d="M12 84 L58 46 M48 84 L96 46" stroke="#64748b" stroke-width="2.2"/>
+      <path d="M28 56 L78 24 H114 V48 L62 72 H28 Z" fill="#fff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="33" y="46" width="16" height="14" rx="2" fill="#38bdf8" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="58" y="38" width="12" height="12" rx="2" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="76" y="32" width="12" height="11" rx="2" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5"/>
+      <circle cx="38" cy="65" r="2.5" fill="#facc15"/>
+      <circle cx="48" cy="65" r="2.5" fill="#facc15"/>
+    </svg>`,
+    outdoors: `<svg viewBox="0 0 140 95" class="soc-svg" aria-label="Outdoors arrow">
+      <!-- Left half: living room -->
+      <rect x="6" y="6" width="50" height="83" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+      <rect x="14" y="54" width="26" height="18" rx="3" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="20" y="20" width="16" height="14" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+      <!-- Right half: outdoor yard -->
+      <rect x="56" y="6" width="52" height="83" fill="#dcfce7" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="82" cy="34" r="14" fill="#4ade80" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="79" y="48" width="6" height="24" fill="#92400e"/>
+      <text x="82" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">YARD</text>
+      <path d="M136 62 H114 M121 55 L112 62 L121 69" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    tractor: `<svg viewBox="0 0 130 95" class="soc-svg" aria-label="Farm tractor">
+      <rect x="2" y="2" width="126" height="91" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <rect x="34" y="22" width="28" height="28" rx="3" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+      <rect x="24" y="46" width="66" height="22" rx="4" fill="#22c55e" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="76" y="26" width="6" height="20" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="42" cy="68" r="18" fill="#334155" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="42" cy="68" r="8" fill="#facc15" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="86" cy="74" r="12" fill="#334155" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="86" cy="74" r="5" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/>
+    </svg>`,
+
+    // Part II (4 pictures)
+    neighborhood: `<svg viewBox="0 0 130 90" class="soc-svg" aria-label="Neighborhood">
+      <rect x="2" y="2" width="126" height="86" rx="4" fill="#f0f9ff" stroke="#1e293b" stroke-width="2"/>
+      <g stroke="#1e293b" stroke-width="1.8">
+        <rect x="12" y="42" width="24" height="24" fill="#fde68a"/><polygon points="9,42 24,28 39,42" fill="#f87171"/>
+        <rect x="44" y="34" width="26" height="32" fill="#bbf7d0"/><polygon points="41,34 57,20 73,34" fill="#60a5fa"/>
+        <rect x="78" y="44" width="24" height="22" fill="#fbcfe8"/><polygon points="75,44 90,30 105,44" fill="#fb923c"/>
+        <rect x="26" y="64" width="24" height="20" fill="#e0e7ff"/><polygon points="23,64 38,52 53,64" fill="#a78bfa"/>
+        <rect x="64" y="64" width="24" height="20" fill="#fef08a"/><polygon points="61,64 76,52 91,64" fill="#34d399"/>
+      </g>
+    </svg>`,
+    rules: `<svg viewBox="0 0 130 90" class="soc-svg" aria-label="Rules sign">
+      <rect x="2" y="2" width="126" height="86" rx="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="22" y="10" width="86" height="70" rx="4" fill="#fefce8" stroke="#1e293b" stroke-width="2"/>
+      <text x="65" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">RULES</text>
+      <text x="30" y="40" font-size="8.5" font-weight="700" fill="#334155">• No running</text>
+      <text x="30" y="51" font-size="8.5" font-weight="700" fill="#334155">• No food</text>
+      <text x="30" y="62" font-size="8.5" font-weight="700" fill="#334155">• No drinks</text>
+      <text x="30" y="73" font-size="8.5" font-weight="700" fill="#334155">• No pets</text>
+    </svg>`,
+    inhabitants: `<svg viewBox="0 0 130 90" class="soc-svg" aria-label="Inhabitants on street">
+      <rect x="2" y="2" width="126" height="86" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <rect x="10" y="10" width="110" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- 4 people walking -->
+      <g stroke="#1e293b" stroke-width="1.8">
+        <circle cx="28" cy="46" r="7" fill="#fde68a"/><rect x="22" y="54" width="12" height="18" rx="3" fill="#60a5fa"/>
+        <circle cx="54" cy="48" r="6" fill="#fde68a"/><rect x="49" y="55" width="10" height="16" rx="3" fill="#f472b6"/>
+        <circle cx="80" cy="44" r="7" fill="#fde68a"/><rect x="74" y="52" width="12" height="20" rx="3" fill="#34d399"/>
+        <circle cx="104" cy="48" r="6" fill="#fde68a"/><rect x="99" y="55" width="10" height="16" rx="3" fill="#fbbf24"/>
+      </g>
+      <line x1="8" y1="78" x2="122" y2="78" stroke="#64748b" stroke-width="2"/>
+    </svg>`,
+    neighbors: `<svg viewBox="0 0 130 90" class="soc-svg" aria-label="Neighbors waving">
+      <rect x="2" y="2" width="126" height="86" rx="4" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="8,36 30,14 52,36" fill="#1e293b"/>
+      <rect x="12" y="36" width="36" height="44" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="78,36 100,14 122,36" fill="#1e293b"/>
+      <rect x="82" y="36" width="36" height="44" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+      <!-- Two people waving in middle -->
+      <circle cx="56" cy="48" r="6" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="51" y="55" width="10" height="22" rx="3" fill="#f43f5e" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="74" cy="48" r="6" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="69" y="55" width="10" height="22" rx="3" fill="#2563eb" stroke="#1e293b" stroke-width="1.6"/>
+    </svg>`,
+
+    // Part III (5 pictures)
+    machines: `<svg viewBox="0 0 110 90" class="soc-svg" aria-label="Industrial machines">
+      <rect x="2" y="2" width="106" height="86" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <rect x="12" y="18" width="38" height="28" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="31" cy="32" r="8" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="60" y="14" width="36" height="32" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+      <rect x="68" y="22" width="20" height="10" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="16" y="56" width="78" height="18" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="28" cy="65" r="5" fill="#475569"/><circle cx="55" cy="65" r="5" fill="#475569"/><circle cx="82" cy="65" r="5" fill="#475569"/>
+    </svg>`,
+    rawMaterials: `<svg viewBox="0 0 110 90" class="soc-svg" aria-label="Raw materials">
+      <rect x="2" y="2" width="106" height="86" rx="4" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+      <!-- Wood log -->
+      <rect x="12" y="14" width="32" height="14" rx="5" fill="#b45309" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- Sheep / wool -->
+      <circle cx="76" cy="24" r="11" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="86" cy="22" r="5" fill="#1e293b"/>
+      <!-- Cotton -->
+      <circle cx="28" cy="60" r="10" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="38" cy="56" r="8" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- Apple / fruit -->
+      <circle cx="78" cy="62" r="12" fill="#ef4444" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M78 50 q4-8 10-4" fill="none" stroke="#15803d" stroke-width="2.4"/>
+    </svg>`,
+    factory: `<svg viewBox="0 0 110 90" class="soc-svg" aria-label="Factory">
+      <rect x="2" y="2" width="106" height="86" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <path d="M14 78 V44 L36 54 V44 L58 54 V44 L80 54 V78 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="82" y="24" width="12" height="54" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+      <path d="M84 20 c-6-8 6-14 14-8 c6-4 12 4 4 10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+      <rect x="22" y="60" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="42" y="60" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="62" y="60" width="10" height="10" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+    </svg>`,
+    factoryWorkers: `<svg viewBox="0 0 110 90" class="soc-svg" aria-label="Factory workers">
+      <rect x="2" y="2" width="106" height="86" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <rect x="10" y="62" width="90" height="14" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+      <!-- 2 workers with hardhats -->
+      <circle cx="34" cy="34" r="9" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M24 31 c2-10 18-10 20 0 z" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="24" y="44" width="20" height="18" rx="4" fill="#3b82f6" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="76" cy="34" r="9" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M66 31 c2-10 18-10 20 0 z" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="66" y="44" width="20" height="18" rx="4" fill="#3b82f6" stroke="#1e293b" stroke-width="1.8"/>
+    </svg>`,
+    manufactured: `<svg viewBox="0 0 110 90" class="soc-svg" aria-label="Manufactured products">
+      <rect x="2" y="2" width="106" height="86" rx="4" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
+      <!-- Milk carton -->
+      <rect x="14" y="24" width="24" height="44" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="14,24 26,12 38,24" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+      <text x="26" y="48" text-anchor="middle" font-size="7" font-weight="900" fill="#0f172a">MILK</text>
+      <!-- Cheese wedge -->
+      <polygon points="48,68 94,68 78,42" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="72" cy="58" r="3" fill="#ca8a04"/><circle cx="82" cy="62" r="2.5" fill="#ca8a04"/>
+      <!-- Can -->
+      <rect x="54" y="14" width="32" height="20" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+    </svg>`,
+
+    // Part V (6 good/bad neighbors)
+    helpEachOther: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Help each other">
+      <circle cx="46" cy="28" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="36" y="40" width="20" height="28" rx="4" fill="#60a5fa" stroke="#1e293b" stroke-width="2"/>
+      <line x1="30" y1="78" x2="54" y2="42" stroke="#78350f" stroke-width="3"/>
+      <circle cx="96" cy="28" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="86" y="40" width="20" height="28" rx="4" fill="#34d399" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="72" cy="64" r="14" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+    </svg>`,
+    shareThings: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Share things">
+      <circle cx="38" cy="30" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="28" y="42" width="20" height="32" rx="4" fill="#a78bfa" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="102" cy="30" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="92" y="42" width="20" height="32" rx="4" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+      <rect x="56" y="48" width="28" height="20" rx="4" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+      <line x1="70" y1="48" x2="70" y2="68" stroke="#fde047" stroke-width="3"/>
+    </svg>`,
+    shoutAtEachOther: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Shout at each other">
+      <circle cx="42" cy="38" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="48" cy="42" r="5" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/>
+      <path d="M58 34 L76 26 M58 40 L78 40 M58 46 L76 54" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="102" cy="40" r="13" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M96 46 q6-4 12 0" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <rect x="30" y="54" width="24" height="30" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+      <rect x="90" y="55" width="24" height="29" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+    </svg>`,
+    celebrateParties: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Celebrate parties together">
+      <rect x="18" y="8" width="104" height="16" rx="4" fill="#fef08a" stroke="#1e293b" stroke-width="1.6"/>
+      <text x="70" y="19" text-anchor="middle" font-size="8.5" font-weight="900" fill="#be185d">HAPPY BIRTHDAY</text>
+      <circle cx="38" cy="44" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="102" cy="44" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="50" y="54" width="40" height="24" rx="4" fill="#fbcfe8" stroke="#1e293b" stroke-width="2"/>
+      <line x1="60" y1="44" x2="60" y2="54" stroke="#ef4444" stroke-width="2.5"/>
+      <line x1="70" y1="42" x2="70" y2="54" stroke="#3b82f6" stroke-width="2.5"/>
+      <line x1="80" y1="44" x2="80" y2="54" stroke="#22c55e" stroke-width="2.5"/>
+    </svg>`,
+    botherEachOther: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Bother each other">
+      <circle cx="42" cy="34" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="32" y="46" width="20" height="28" rx="4" fill="#fca5a5" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="96" cy="34" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="86" y="46" width="20" height="28" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+      <path d="M56 36 L82 48 M82 36 L56 48" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+    lookAfterPublic: `<svg viewBox="0 0 140 95" class="sci-svg-habit" aria-label="Look after public spaces">
+      <polygon points="28,44 64,44 58,86 34,86" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="94" cy="30" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="84" y="42" width="20" height="26" rx="4" fill="#34d399" stroke="#1e293b" stroke-width="2"/>
+      <line x1="84" y1="48" x2="52" y2="42" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="48" cy="40" r="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+    </svg>`,
+
+    // Part VI (6 items)
+    cotton: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Cotton"><circle cx="32" cy="28" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="52" cy="26" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="42" cy="38" r="11" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="42" y1="48" x2="42" y2="70" stroke="#15803d" stroke-width="3"/></svg>`,
+    cannedFish: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Canned fish"><ellipse cx="42" cy="24" rx="28" ry="10" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/><path d="M14 24 v28 c0 6 12 10 28 10 s28-4 28-10 v-28" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/><ellipse cx="40" cy="42" rx="11" ry="6" fill="#38bdf8" stroke="#1e293b" stroke-width="1.6"/><polygon points="51,42 58,37 58,47" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/></svg>`,
+    scarf: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Wool scarf"><path d="M22 22 c0-8 40-8 40 0 c0 8-40 8-40 0 z" fill="#f9a8d4" stroke="#1e293b" stroke-width="2"/><rect x="24" y="26" width="14" height="36" rx="4" fill="#f472b6" stroke="#1e293b" stroke-width="2"/><rect x="46" y="26" width="14" height="32" rx="4" fill="#f472b6" stroke="#1e293b" stroke-width="2"/></svg>`,
+    milkCarton: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Milk carton"><rect x="24" y="22" width="36" height="46" fill="#fff" stroke="#1e293b" stroke-width="2"/><polygon points="24,22 42,8 60,22" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/><text x="42" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">MILK</text></svg>`,
+    orange: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Orange"><circle cx="42" cy="42" r="24" fill="#fb923c" stroke="#1e293b" stroke-width="2"/><path d="M42 18 q8-10 16-4 q-6 8-16 4 z" fill="#22c55e" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+    woodLogs: `<svg viewBox="0 0 85 75" class="soc-svg-sm" aria-label="Wood logs"><rect x="14" y="34" width="54" height="16" rx="6" fill="#b45309" stroke="#1e293b" stroke-width="2"/><rect x="20" y="20" width="46" height="16" rx="6" fill="#d97706" stroke="#1e293b" stroke-width="2"/><circle cx="20" cy="42" r="6" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/></svg>`
+  };
+
   function renderSocialPaperA(container) {
     const bank1 = ["the city", "tractor", "outdoors", "subway", "indoors", "the country"];
     const p1 = [
-      ["1. 🏙️ Nhà cao tầng, đường phố đông đúc", "the city"],
-      ["2. 🌾 Đồng ruộng, cối xay gió, nông trại", "the country"],
-      ["3. 🏠➡️ Mũi tên chỉ VÀO phòng khách trong nhà", "indoors"],
-      ["4. 🚇 Tàu điện ngầm chạy dưới lòng đất", "subway"],
-      ["5. 🌳⬅️ Mũi tên chỉ RA sân vườn bên ngoài", "outdoors"],
-      ["6. 🚜 Xe máy kéo ngoài nông trại", "tractor"]
+      { num: 1, svg: SOC_SVG.city, ans: "the city", vi: "thành phố" },
+      { num: 2, svg: SOC_SVG.country, ans: "the country", vi: "nông thôn" },
+      { num: 3, svg: SOC_SVG.indoors, ans: "indoors", vi: "trong nhà" },
+      { num: 4, svg: SOC_SVG.subway, ans: "subway", vi: "tàu điện ngầm" },
+      { num: 5, svg: SOC_SVG.outdoors, ans: "outdoors", vi: "ngoài trời" },
+      { num: 6, svg: SOC_SVG.tractor, ans: "tractor", vi: "máy kéo" }
     ];
     const p2 = [
-      ["1. 🏘️ Khu phố gồm nhiều ngôi nhà liền kề", ["neighborhood", "rules"], "neighborhood"],
-      ["2. 📋 Bảng ghi RULES (No running, No food, No drinks)", ["rules", "neighbors"], "rules"],
-      ["3. 🚶‍♂️🚶‍♀️ Người dân sinh sống đi lại trên phố", ["inhabitants", "rules"], "inhabitants"],
-      ["4. 🏡👋🏡 Hai nhà cạnh nhau chào hỏi nhau", ["neighbors", "neighborhood"], "neighbors"]
+      { num: 1, svg: SOC_SVG.neighborhood, opts: ["neighborhood", "inhabitants"], ans: "neighborhood", vi: "khu phố" },
+      { num: 2, svg: SOC_SVG.rules, opts: ["neighbors", "rules"], ans: "rules", vi: "nội quy" },
+      { num: 3, svg: SOC_SVG.inhabitants, opts: ["neighborhood", "inhabitants"], ans: "inhabitants", vi: "cư dân" },
+      { num: 4, svg: SOC_SVG.neighbors, opts: ["neighbors", "rules"], ans: "neighbors", vi: "hàng xóm" }
     ];
-    const bank3 = ["machines", "raw materials", "factory", "factory workers", "manufactured products"];
+    const bank3 = ["raw materials", "factory", "machines", "manufactured products", "factory workers"];
     const p3 = [
-      ["1. ⚙️ Các loại máy móc công nghiệp", "machines"],
-      ["2. 🪵🐑🌿 Gỗ, cừu, bông, khoáng sản trong tự nhiên", "raw materials"],
-      ["3. 🏭 Tòa nhà máy có ống khói", "factory"],
-      ["4. 👷‍♂️👷‍♀️ Công nhân ngồi dây chuyền sản xuất", "factory workers"],
-      ["5. 🥛🧀🥫 Sữa hộp, phô mai, đồ hộp đóng gói", "manufactured products"]
+      { svg: SOC_SVG.machines, ans: "machines", vi: "máy móc" },
+      { svg: SOC_SVG.rawMaterials, ans: "raw materials", vi: "nguyên liệu thô" },
+      { svg: SOC_SVG.factory, ans: "factory", vi: "nhà máy" },
+      { svg: SOC_SVG.factoryWorkers, ans: "factory workers", vi: "công nhân nhà máy" },
+      { svg: SOC_SVG.manufactured, ans: "manufactured products", vi: "sản phẩm chế biến" }
     ];
     const p4 = [
-      ["1. People in the country drive cars, trucks and ___.", ["a. tractors", "b. subways", "c. taxis"], "a. tractors"],
-      ["2. People in the country work ___.", ["a. indoors", "b. outdoors", "c. underground"], "b. outdoors"],
-      ["3. People in ___ live far apart from each other.", ["a. the country", "b. the city", "c. factories"], "a. the country"],
-      ["4. People ___ live close together.", ["a. in the city", "b. in the country", "c. on a farm"], "a. in the city"],
-      ["5. People in the city work ___.", ["a. indoors", "b. outdoors", "c. on tractors"], "a. indoors"],
-      ["6. People in the city take ___ and the subway.", ["a. taxis", "b. tractors", "c. boats"], "a. taxis"],
-      ["7. Office workers use ___.", ["a. tractors", "b. computers", "c. farms"], "b. computers"],
-      ["8. On a farm, people raise ___.", ["a. vegetables", "b. computers", "c. animals"], "c. animals"],
-      ["9. The ___ train travels underground.", ["a. subway", "b. tractor", "c. taxi"], "a. subway"],
-      ["10. On a farm, people grow their own ___.", ["a. animals", "b. machines", "c. vegetables"], "c. vegetables"],
-      ["11. ___ are materials found in nature.", ["a. Raw materials", "b. Manufactured products", "c. Rules"], "a. Raw materials"],
-      ["12. ___ are made from raw materials such as wood, fruits and metal.", ["a. Manufactured products", "b. Raw materials", "c. Inhabitants"], "a. Manufactured products"],
-      ["13. ___ is transformed in factories into cotton thread.", ["a. Cotton", "b. Milk", "c. Metal"], "a. Cotton"]
+      ["1. People in the country drive cars, trucks and _______________.", ["a. tractors", "b. taxis", "c. subway"], "a. tractors", "1. Người ở nông thôn lái ô tô, xe tải và ___."],
+      ["2. People in the country work _______________.", ["a. in offices", "b. outdoors", "c. indoors"], "b. outdoors", "2. Người ở nông thôn làm việc ___."],
+      ["3. People in _______________ live far apart from each other.", ["a. the country", "b. the city", "c. apartment buildings"], "a. the country", "3. Người ở ___ sống cách xa nhau."],
+      ["4. People _______________ live close together.", ["a. in the city", "b. in the country", "c. on farms"], "a. in the city", "4. Người ___ sống gần sát nhau."],
+      ["5. People in the city work _______________.", ["a. indoors", "b. on farms", "c. outdoors"], "a. indoors", "5. Người ở thành phố làm việc ___."],
+      ["6. People in the city take _______________ and the subway.", ["a. taxis", "b. trucks", "c. tractors"], "a. taxis", "6. Người ở thành phố đi ___ và tàu điện ngầm."],
+      ["7. Office workers use _______________.", ["a. taxis", "b. computers", "c. tractors"], "b. computers", "7. Nhân viên văn phòng sử dụng ___."],
+      ["8. On a farm, people raise _______________.", ["a. subway", "b. vegetables", "c. animals"], "c. animals", "8. Ở nông trại, mọi người nuôi ___ (raise = nuôi)."],
+      ["9. The _______________ train travels underground.", ["a. subway", "b. car", "c. tractors"], "a. subway", "9. Tàu ___ chạy dưới lòng đất."],
+      ["10. On a farm, people grow their own _______________.", ["a. animals", "b. computers", "c. vegetables"], "c. vegetables", "10. Ở nông trại, mọi người tự trồng ___ (grow = trồng)."],
+      ["11. _______________ are materials found in nature.", ["a. Raw materials", "b. Machines", "c. Factory"], "a. Raw materials", "11. ___ là nguyên liệu tìm thấy trong tự nhiên."],
+      ["12. _______________ are made from raw materials such as wood, fruits and metal.", ["a. Manufactured products", "b. Cotton", "c. Machines"], "a. Manufactured products", "12. ___ được làm ra từ nguyên liệu thô như gỗ, trái cây và kim loại."],
+      ["13. _______________ is transformed in factories into cotton thread.", ["a. Cotton", "b. Factory workers", "c. Factory"], "a. Cotton", "13. ___ được biến đổi trong nhà máy thành sợi bông."]
     ];
     const p5 = [
-      ["🤝", "Help each other", true],
-      ["🎁", "Share things", true],
-      ["🤬", "Shout at each other", false],
-      ["🎉", "Celebrate parties together", true],
-      ["😠", "Bother each other", false],
-      ["🗑️🌳", "Look after public spaces", true]
+      { svg: SOC_SVG.helpEachOther, lbl: "help each other", vi: "giúp đỡ lẫn nhau", ok: true },
+      { svg: SOC_SVG.shareThings, lbl: "share things", vi: "chia sẻ đồ đạc", ok: true },
+      { svg: SOC_SVG.shoutAtEachOther, lbl: "shout at each other", vi: "quát mắng nhau", ok: false },
+      { svg: SOC_SVG.celebrateParties, lbl: "celebrate parties together", vi: "cùng tổ chức tiệc", ok: true },
+      { svg: SOC_SVG.botherEachOther, lbl: "bother each other", vi: "làm phiền nhau", ok: false },
+      { svg: SOC_SVG.lookAfterPublic, lbl: "look after public spaces", vi: "giữ gìn nơi công cộng", ok: true }
     ];
     const p6 = [
-      ["☁️🌿 Bông cotton (tự nhiên)", "raw materials"],
-      ["🥫🐟 Cá đóng hộp (canned fish)", "manufactured products"],
-      ["🧣 Khăn quàng len (wool scarf)", "manufactured products"],
-      ["🥛 Hộp sữa MILK", "manufactured products"],
-      ["🍊 Quả cam tươi (orange)", "raw materials"],
-      ["🪵 Khúc gỗ (wood)", "raw materials"]
+      { svg: SOC_SVG.cotton, lbl: "Cotton", vi: "Bông tự nhiên", ans: "raw materials" },
+      { svg: SOC_SVG.milkCarton, lbl: "Milk carton", vi: "Hộp sữa", ans: "manufactured products" },
+      { svg: SOC_SVG.cannedFish, lbl: "Canned fish", vi: "Cá đóng hộp", ans: "manufactured products" },
+      { svg: SOC_SVG.orange, lbl: "Orange", vi: "Quả cam", ans: "raw materials" },
+      { svg: SOC_SVG.scarf, lbl: "Wool scarf", vi: "Khăn len", ans: "manufactured products" },
+      { svg: SOC_SVG.woodLogs, lbl: "Wood", vi: "Khúc gỗ", ans: "raw materials" }
     ];
 
     container.innerHTML = `
-      <div class="paper-b-note" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">📄 <strong>Đề gốc Social Studies 2 (6 phần)</strong> — Khớp 100% tờ đề gốc <em>Review for Final Test 1-Social Studies 2 - STARTERS 2.pdf</em> để bé chạm làm bài và chấm điểm ngay!</div>
-
-      <div class="ws-section">
-        <h3>I – Choose the correct word for each picture.</h3>
-        <div class="ws-list">
-          ${p1.map(([q, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`ssa1_${i}`, bank1, ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+      <div class="paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="socPaperSheet">
+        <div class="paper-exam-header">
+          <div style="font-size:0.86rem;font-weight:700;color:#475569;margin-bottom:4px;">The Asian International School • Social Studies – Starters 2</div>
+          <div class="paper-header-top">
+            <div class="paper-exam-title">SOCIAL STUDIES 2 – REVIEW FOR FINAL TERM 1</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Khoa học Xã hội 2</div>
+          <div class="paper-exam-meta">
+            <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>II – Circle the correct word for each picture.</h3>
-        <div class="ws-list">
-          ${p2.map(([q, opts, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`ssa2_${i}`, opts, ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART I: WORD BANK + 3x2 GRID OF PICTURES -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">I – Describe what each picture shows. Choose your answer from the box.<span class="vi-sub">Phần I – Chọn từ trong khung mô tả đúng mỗi bức tranh.</span></h3>
+          <div class="paper-wordbank paper-wordbank-wide">
+            <span>the city<em class="vi-sub">thành phố</em></span>
+            <span>tractor<em class="vi-sub">máy kéo</em></span>
+            <span>outdoors<em class="vi-sub">ngoài trời</em></span>
+            <span>subway<em class="vi-sub">tàu điện ngầm</em></span>
+            <span>indoors<em class="vi-sub">trong nhà</em></span>
+            <span>the country<em class="vi-sub">nông thôn</em></span>
+          </div>
+          <div class="paper-p6-grid">
+            ${p1.map((item, i) => `
+              <div class="paper-p2-col ws-row-choice">
+                <div style="align-self:flex-start;font-weight:900;">${item.num}.</div>
+                ${item.svg}
+                <span class="vi-sub">${item.vi}</span>
+                ${choicePillsHtml(`ssa1_${i}`, bank1, item.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>III – Match the words to the pictures.</h3>
-        <div class="ws-list">
-          ${p3.map(([q, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`ssa3_${i}`, bank3, ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART II: 4-COLUMN HORIZONTAL ROW + VERTICAL CIRCLE OPTIONS -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">II – Circle the word that the picture shows.<span class="vi-sub">Phần II – Khoanh từ đúng với bức tranh.</span></h3>
+          <div class="paper-p3-grid">
+            ${p2.map((item, i) => {
+              const key = `ssa2_${i}`;
+              const sel = practiceState.selections[key] || "";
+              return `
+                <div class="paper-p2-col ws-row-choice">
+                  <div style="align-self:flex-start;font-weight:900;">${item.num}.</div>
+                  ${item.svg}
+                  <span class="vi-sub">${item.vi}</span>
+                  <div class="touch-choices" style="flex-direction:column;width:100%;" data-choice-key="${key}" data-expected="${item.ans}">
+                    ${item.opts.map((o) => `
+                      <button type="button" class="touch-pill paper-ab-opt ${sel === o ? "selected" : ""}" data-val="${o}">${o}</button>
+                    `).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>IV – Read and analyze. Circle the letter of the correct answer. (13 câu)</h3>
-        <div class="ws-list">
-          ${p4.map(([q, opts, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`ssa4_${i}`, opts, ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART III: 5 WORD BOXES + 5-COLUMN PICTURE ROW -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">III – Match the words to the pictures.<span class="vi-sub">Phần III – Nối từ đúng với 5 bức tranh bên dưới.</span></h3>
+          <div class="paper-wordbank paper-wordbank-wide">
+            <span>raw materials<em class="vi-sub">nguyên liệu thô</em></span>
+            <span>factory<em class="vi-sub">nhà máy</em></span>
+            <span>machines<em class="vi-sub">máy móc</em></span>
+            <span>manufactured products<em class="vi-sub">sản phẩm chế biến</em></span>
+            <span>factory workers<em class="vi-sub">công nhân</em></span>
+          </div>
+          <div class="paper-p2-grid">
+            ${p3.map((item, i) => `
+              <div class="paper-p2-col ws-row-choice">
+                ${item.svg}
+                <span class="vi-sub">${item.vi}</span>
+                ${choicePillsHtml(`ssa3_${i}`, bank3, item.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>V – Tick (✓) the pictures that show good neighbors. (Chạm để đánh dấu ✓)</h3>
-        <div class="tick-grid">
-          ${p5.map(([icon, lbl, ok], i) => tickCardHtml(`ssa5_${i}`, icon, lbl, ok)).join("")}
+        <!-- PART IV: 13 MCQs -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">IV – Read and analyze. Circle the letter of the correct answer.<span class="vi-sub">Phần IV – Đọc và khoanh chữ cái trước đáp án đúng (13 câu).</span></h3>
+          <div class="paper-p4-list">
+            ${p4.map(([q, opts, ans, vi], i) => {
+              const key = `ssa4_${i}`;
+              const sel = practiceState.selections[key] || "";
+              return `
+                <div class="paper-p4-item ws-row-choice">
+                  <div class="paper-p4-q">${q}<span class="vi-sub">${vi}</span></div>
+                  <div class="touch-choices paper-ab-row" data-choice-key="${key}" data-expected="${ans}">
+                    ${opts.map((o) => `
+                      <button type="button" class="touch-pill paper-ab-opt ${sel === o ? "selected" : ""}" data-val="${o}">${o}</button>
+                    `).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>VI – Classify each item: raw materials or manufactured products.</h3>
-        <div class="ws-list">
-          ${p6.map(([item, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${i + 1}. ${item}</div>
-              ${choicePillsHtml(`ssa6_${i}`, ["raw materials", "manufactured products"], ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART V: 3x2 GOOD NEIGHBORS TICK CARDS -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">V – Tick (✓) the pictures that show good neighbors.<span class="vi-sub">Phần V – Đánh dấu (✓) vào các bức tranh thể hiện hàng xóm tốt.</span></h3>
+          <div class="paper-p6-grid">
+            ${p5.map((item, i) => {
+              const key = `ssa5_${i}`;
+              const ticked = Boolean(practiceState.ticks[key]);
+              return `
+                <button type="button" class="tick-card paper-p6-card ${ticked ? "is-ticked" : ""}" data-tick-key="${key}" data-should-tick="${item.ok ? "1" : "0"}" aria-label="${item.lbl}">
+                  <span class="tick-box paper-p6-box">${ticked ? "✓" : ""}</span>
+                  <div class="paper-p6-frame">
+                    ${item.svg}
+                    <div style="text-align:center;font-size:0.82rem;font-weight:800;margin-top:4px;color:#0f172a;">${item.lbl}</div>
+                    <span class="vi-sub" style="text-align:center;">${item.vi}</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- PART VI: 2-COLUMN CLASSIFY RAW MATERIALS VS MANUFACTURED PRODUCTS -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">VI – Match the pictures to the correct box: raw materials or manufactured products.<span class="vi-sub">Phần VI – Phân loại nguyên liệu thô (raw materials) hay sản phẩm chế biến (manufactured products).</span></h3>
+          <div class="paper-p5-grid">
+            ${p6.map((item, i) => `
+              <div class="paper-p2-col ws-row-choice" style="flex-direction:row;justify-content:space-between;padding:10px 12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  ${item.svg}
+                  <div><strong>${item.lbl}</strong><span class="vi-sub">${item.vi}</span></div>
+                </div>
+                ${choicePillsHtml(`ssa6_${i}`, ["raw materials", "manufactured products"], item.ans)}
+                <div class="ws-feedback-line hidden paper-fb-full"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
       </div>
     `;
 
     bindChoicePills(container);
     bindTickCards(container);
+    bindPaperViToggle(container, "socPaperSheet");
   }
 
-  // ==================== ORIGINAL PAPER A: LISTENING (4 PHẦN + FILE AUDIO MP3 GỐC) ====================
+  // ==================== ORIGINAL PAPER A: LISTENING (BỐ CỤC GIỐNG ĐỀ GỐC + SVG + TÔ MÀU TRỰC TIẾP + EN/VN) ====================
+  const LIS_SVG = {
+    // Part 1: 18 crisp SVG pictures
+    drum: `<svg viewBox="0 0 110 75" class="lis-svg"><ellipse cx="55" cy="24" rx="30" ry="9" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/><path d="M25 24 v28 c0 5 13 9 30 9 s30-4 30-9 v-28" fill="#fca5a5" stroke="#1e293b" stroke-width="2"/><path d="M25 28 L40 56 L55 32 L70 56 L85 28" fill="none" stroke="#1e293b" stroke-width="1.6"/><line x1="28" y1="10" x2="66" y2="24" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/><line x1="82" y1="10" x2="44" y2="24" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    bus: `<svg viewBox="0 0 110 75" class="lis-svg"><rect x="14" y="16" width="76" height="38" rx="6" fill="#fde047" stroke="#1e293b" stroke-width="2"/><rect x="20" y="22" width="14" height="12" rx="2" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/><rect x="38" y="22" width="14" height="12" rx="2" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/><rect x="56" y="22" width="14" height="12" rx="2" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/><rect x="74" y="22" width="12" height="14" rx="2" fill="#bae6fd" stroke="#1e293b" stroke-width="1.5"/><circle cx="32" cy="56" r="9" fill="#334155" stroke="#1e293b" stroke-width="2"/><circle cx="74" cy="56" r="9" fill="#334155" stroke="#1e293b" stroke-width="2"/></svg>`,
+    tub: `<svg viewBox="0 0 110 75" class="lis-svg"><path d="M18 26 h74 l-6 30 c-2 6-10 8-31 8 s-29-2-31-8 z" fill="#fff" stroke="#1e293b" stroke-width="2.2"/><ellipse cx="55" cy="26" rx="37" ry="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/><line x1="32" y1="62" x2="28" y2="69" stroke="#1e293b" stroke-width="3"/><line x1="78" y1="62" x2="82" y2="69" stroke="#1e293b" stroke-width="3"/></svg>`,
+    bones: `<svg viewBox="0 0 110 75" class="lis-svg"><g fill="#fff" stroke="#1e293b" stroke-width="2"><path d="M22 22 c-5-5-12 2-6 7 c-6 5 1 12 6 7 h24 c5 5 12-2 6-7 c6-5-1-12-6-7 z"/><path d="M56 42 c-5-5-12 2-6 7 c-6 5 1 12 6 7 h24 c5 5 12-2 6-7 c6-5-1-12-6-7 z"/></g></svg>`,
+    kite: `<svg viewBox="0 0 110 75" class="lis-svg"><polygon points="48,8 70,28 48,54 26,28" fill="#fef08a" stroke="#1e293b" stroke-width="2"/><line x1="48" y1="8" x2="48" y2="54" stroke="#1e293b" stroke-width="1.6"/><line x1="26" y1="28" x2="70" y2="28" stroke="#1e293b" stroke-width="1.6"/><path d="M48 54 Q66 64 88 50" fill="none" stroke="#1e293b" stroke-width="1.8"/><polygon points="68,54 74,58 68,62" fill="#f43f5e"/><polygon points="80,50 86,54 80,58" fill="#3b82f6"/></svg>`,
+    notes: `<svg viewBox="0 0 110 75" class="lis-svg"><g stroke="#64748b" stroke-width="1.3"><line x1="12" y1="20" x2="98" y2="20"/><line x1="12" y1="30" x2="98" y2="30"/><line x1="12" y1="40" x2="98" y2="40"/><line x1="12" y1="50" x2="98" y2="50"/></g><circle cx="34" cy="48" r="6" fill="#0f172a"/><line x1="40" y1="48" x2="40" y2="18" stroke="#0f172a" stroke-width="2.5"/><circle cx="72" cy="42" r="6" fill="#0f172a"/><line x1="78" y1="42" x2="78" y2="14" stroke="#0f172a" stroke-width="2.5"/><line x1="40" y1="18" x2="78" y2="14" stroke="#0f172a" stroke-width="4"/></svg>`,
+    nose: `<svg viewBox="0 0 110 75" class="lis-svg"><path d="M56 10 Q56 26 42 40 Q56 44 54 54 Q52 62 66 66" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><circle cx="62" cy="24" r="3" fill="#1e293b"/><path d="M18 38 H36 M30 33 L37 38 L30 43" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    cupcake: `<svg viewBox="0 0 110 75" class="lis-svg"><polygon points="34,42 76,42 68,68 42,68" fill="#fde68a" stroke="#1e293b" stroke-width="2"/><path d="M30 42 c0-14 14-18 25-26 c11 8 25 12 25 26 z" fill="#fbcfe8" stroke="#1e293b" stroke-width="2"/><circle cx="55" cy="14" r="4.5" fill="#ef4444" stroke="#1e293b" stroke-width="1.4"/></svg>`,
+    plate: `<svg viewBox="0 0 110 75" class="lis-svg"><ellipse cx="55" cy="38" rx="42" ry="22" fill="#fff" stroke="#1e293b" stroke-width="2.2"/><ellipse cx="55" cy="38" rx="28" ry="13" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/></svg>`,
+    pool: `<svg viewBox="0 0 110 75" class="lis-svg"><path d="M18 42 c0-16 20-26 44-24 c24 2 34 14 30 28 c-4 14-24 20-48 18 c-18-2-26-10-26-22 z" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/><polygon points="62,24 84,12 92,16 70,28" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+    whale: `<svg viewBox="0 0 110 75" class="lis-svg"><path d="M22 46 c0-16 14-24 30-24 c16 0 24 8 30 16 c6-8 14-12 18-6 c-2 8-8 12-12 14 c4 6 0 12-6 10 c-8 6-20 8-34 8 c-16 0-26-6-26-18 z" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/><circle cx="38" cy="40" r="2.5" fill="#1e293b"/><path d="M46 22 v-10 M46 12 q-6-4-10 2 M46 12 q6-4 10 2" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/></svg>`,
+    hole: `<svg viewBox="0 0 110 75" class="lis-svg"><ellipse cx="56" cy="56" rx="30" ry="10" fill="#78350f" stroke="#1e293b" stroke-width="2"/><path d="M26 52 Q56 36 86 52" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/><line x1="32" y1="12" x2="54" y2="48" stroke="#92400e" stroke-width="3.2"/><polygon points="50,44 60,42 58,56 48,54" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+    rose: `<svg viewBox="0 0 110 75" class="lis-svg"><circle cx="55" cy="30" r="18" fill="#fda4af" stroke="#be123c" stroke-width="2"/><path d="M47 26 c4-6 14-6 16 2 c2 6-6 10-12 8 c-4-2-6-6-4-10 z" fill="#fb7185" stroke="#be123c" stroke-width="1.6"/><line x1="55" y1="48" x2="55" y2="70" stroke="#15803d" stroke-width="3"/><ellipse cx="44" cy="58" rx="9" ry="4" transform="rotate(-25 44 58)" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/></svg>`,
+    slide: `<svg viewBox="0 0 110 75" class="lis-svg"><line x1="76" y1="14" x2="76" y2="66" stroke="#1e293b" stroke-width="3"/><line x1="88" y1="18" x2="88" y2="66" stroke="#1e293b" stroke-width="3"/><line x1="76" y1="28" x2="88" y2="28" stroke="#1e293b" stroke-width="2"/><line x1="76" y1="42" x2="88" y2="42" stroke="#1e293b" stroke-width="2"/><line x1="76" y1="56" x2="88" y2="56" stroke="#1e293b" stroke-width="2"/><path d="M76 16 L24 62 L32 66 L80 22 Z" fill="#facc15" stroke="#1e293b" stroke-width="2"/></svg>`,
+    wakeUp: `<svg viewBox="0 0 110 75" class="lis-svg"><rect x="18" y="38" width="74" height="28" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/><circle cx="55" cy="26" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/><path d="M44 36 L30 16 M66 36 L80 16" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><circle cx="51" cy="25" r="1.8" fill="#1e293b"/><circle cx="59" cy="25" r="1.8" fill="#1e293b"/></svg>`,
+    rope: `<svg viewBox="0 0 110 75" class="lis-svg"><path d="M22 60 Q40 44 55 38 T88 16" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round"/><path d="M22 60 Q40 44 55 38 T88 16" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/></svg>`,
+    baseball: `<svg viewBox="0 0 110 75" class="lis-svg"><line x1="22" y1="58" x2="78" y2="16" stroke="#b45309" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="52" r="12" fill="#fff" stroke="#1e293b" stroke-width="2"/><path d="M68 46 q8 6 0 12 M84 46 q-8 6 0 12" fill="none" stroke="#ef4444" stroke-width="1.6"/></svg>`,
+    pot: `<svg viewBox="0 0 110 75" class="lis-svg"><rect x="28" y="26" width="54" height="36" rx="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/><ellipse cx="55" cy="26" rx="27" ry="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/><circle cx="55" cy="18" r="4" fill="#1e293b"/><path d="M28 34 h-8 v8 h8 M82 34 h8 v8 h-8" fill="none" stroke="#1e293b" stroke-width="2.4"/></svg>`,
+
+    // Part 2: 8 scenes
+    bowling: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><g fill="#fff" stroke="#1e293b" stroke-width="1.8"><ellipse cx="38" cy="40" rx="7" ry="18"/><ellipse cx="56" cy="34" rx="7" ry="18"/><ellipse cx="76" cy="32" rx="7" ry="18"/><ellipse cx="96" cy="34" rx="7" ry="18"/><ellipse cx="114" cy="40" rx="7" ry="18"/></g><circle cx="76" cy="64" r="18" fill="#1e293b"/><circle cx="71" cy="58" r="2.2" fill="#fff"/><circle cx="78" cy="56" r="2.2" fill="#fff"/><circle cx="75" cy="63" r="2.2" fill="#fff"/></svg>`,
+    feedBird: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/><ellipse cx="82" cy="70" rx="44" ry="16" fill="#d97706" stroke="#1e293b" stroke-width="2"/><circle cx="48" cy="32" r="14" fill="#60a5fa" stroke="#1e293b" stroke-width="2"/><polygon points="62,32 76,36 62,40" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/><circle cx="82" cy="56" r="9" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/><circle cx="102" cy="58" r="9" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+    hoop: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><rect x="30" y="10" width="90" height="52" rx="6" fill="#fff" stroke="#1e293b" stroke-width="2.2"/><rect x="58" y="34" width="34" height="22" fill="none" stroke="#ef4444" stroke-width="2"/><ellipse cx="75" cy="56" rx="18" ry="5" fill="none" stroke="#ea580c" stroke-width="3"/><path d="M58 58 L64 86 H86 L92 58 M64 58 L84 84 M86 58 L66 84" fill="none" stroke="#64748b" stroke-width="1.6"/></svg>`,
+    climbTree: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/><circle cx="75" cy="32" r="28" fill="#86efac" stroke="#15803d" stroke-width="2"/><rect x="68" y="48" width="14" height="42" fill="#92400e" stroke="#1e293b" stroke-width="1.8"/><circle cx="52" cy="34" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/><circle cx="96" cy="52" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/></svg>`,
+    stayHome: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><polygon points="24,42 75,10 126,42" fill="#fca5a5" stroke="#1e293b" stroke-width="2.2"/><rect x="34" y="42" width="82" height="44" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/><circle cx="54" cy="58" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/><circle cx="75" cy="62" r="7" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/><circle cx="96" cy="58" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+    heat: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/><circle cx="114" cy="24" r="14" fill="#facc15" stroke="#ea580c" stroke-width="2"/><circle cx="62" cy="48" r="18" fill="#fde68a" stroke="#1e293b" stroke-width="2"/><circle cx="56" cy="44" r="2.2" fill="#1e293b"/><circle cx="68" cy="44" r="2.2" fill="#1e293b"/><path d="M55 56 q7-5 14 0" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="38" cy="46" r="3" fill="#38bdf8"/><circle cx="86" cy="52" r="3" fill="#38bdf8"/><circle cx="42" cy="62" r="3" fill="#38bdf8"/></svg>`,
+    beehive: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#fefce8" stroke="#1e293b" stroke-width="2"/><ellipse cx="64" cy="34" rx="22" ry="10" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/><ellipse cx="64" cy="48" rx="26" ry="11" fill="#facc15" stroke="#1e293b" stroke-width="1.8"/><ellipse cx="64" cy="62" rx="22" ry="10" fill="#eab308" stroke="#1e293b" stroke-width="1.8"/><circle cx="64" cy="54" r="6" fill="#451a03"/><ellipse cx="106" cy="34" rx="9" ry="6" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/><ellipse cx="112" cy="60" rx="9" ry="6" fill="#facc15" stroke="#1e293b" stroke-width="1.6"/></svg>`,
+    roostBird: `<svg viewBox="0 0 150 95" class="lis-svg-p2"><rect x="2" y="2" width="146" height="91" rx="4" fill="#f0f9ff" stroke="#1e293b" stroke-width="2"/><line x1="18" y1="74" x2="132" y2="74" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><ellipse cx="75" cy="48" rx="20" ry="22" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/><circle cx="75" cy="26" r="13" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/><circle cx="70" cy="24" r="2.2" fill="#1e293b"/><polygon points="75,28 84,31 75,34" fill="#f97316" stroke="#1e293b" stroke-width="1.4"/></svg>`,
+
+    // Part 3: Joe & Rosa talking
+    kidsTalking: `<svg viewBox="0 0 160 110" class="lis-svg-kids" aria-label="Boy and girl talking">
+      <rect x="2" y="2" width="156" height="106" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <!-- Boy -->
+      <circle cx="52" cy="32" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="40" y="48" width="24" height="30" rx="5" fill="#60a5fa" stroke="#1e293b" stroke-width="2"/>
+      <line x1="46" y1="78" x2="46" y2="98" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="58" y1="78" x2="58" y2="98" stroke="#1e293b" stroke-width="3.5"/>
+      <!-- Girl (Rosa) -->
+      <circle cx="110" cy="32" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="110,48 92,82 128,82" fill="#f9a8d4" stroke="#1e293b" stroke-width="2"/>
+      <line x1="104" y1="82" x2="104" y2="98" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="116" y1="82" x2="116" y2="98" stroke="#1e293b" stroke-width="3.5"/>
+    </svg>`
+  };
+
   function renderListeningPaperA(container) {
     const p1 = [
-      { id: "la1_0", num: 1, opts: [{ val: "drum", icon: "🥁", lbl: "drum" }, { val: "bus", icon: "🚌", lbl: "bus" }, { val: "tub", icon: "🛁", lbl: "tub" }], ans: "drum" },
-      { id: "la1_1", num: 2, opts: [{ val: "bones", icon: "🦴", lbl: "bones" }, { val: "kite", icon: "🪁", lbl: "kite" }, { val: "notes", icon: "🎵", lbl: "notes" }], ans: "kite" },
-      { id: "la1_2", num: 3, opts: [{ val: "nose", icon: "👃", lbl: "nose" }, { val: "cupcake", icon: "🧁", lbl: "cupcake" }, { val: "plate", icon: "🍽️", lbl: "plate" }], ans: "plate" },
-      { id: "la1_3", num: 4, opts: [{ val: "pool", icon: "🏊", lbl: "pool" }, { val: "whale", icon: "🐋", lbl: "whale" }, { val: "hole", icon: "🕳️⛏️", lbl: "hole" }], ans: "hole" },
-      { id: "la1_4", num: 5, opts: [{ val: "rose", icon: "🌹", lbl: "rose" }, { val: "slide", icon: "🛝", lbl: "slide" }, { val: "wake up", icon: "⏰", lbl: "wake up" }], ans: "slide" },
-      { id: "la1_5", num: 6, opts: [{ val: "rope", icon: "🪢", lbl: "rope" }, { val: "baseball", icon: "⚾", lbl: "baseball" }, { val: "pot", icon: "🍲", lbl: "pot" }], ans: "rope" }
+      { id: "la1_0", num: 1, opts: [{ val: "drum", svg: LIS_SVG.drum, vi: "cái trống" }, { val: "bus", svg: LIS_SVG.bus, vi: "xe buýt" }, { val: "tub", svg: LIS_SVG.tub, vi: "bồn tắm" }], ans: "drum" },
+      { id: "la1_1", num: 2, opts: [{ val: "bones", svg: LIS_SVG.bones, vi: "xương" }, { val: "kite", svg: LIS_SVG.kite, vi: "cái diều" }, { val: "notes", svg: LIS_SVG.notes, vi: "nốt nhạc" }], ans: "kite" },
+      { id: "la1_2", num: 3, opts: [{ val: "nose", svg: LIS_SVG.nose, vi: "cái mũi" }, { val: "cupcake", svg: LIS_SVG.cupcake, vi: "bánh cupcake" }, { val: "plate", svg: LIS_SVG.plate, vi: "cái đĩa" }], ans: "plate" },
+      { id: "la1_3", num: 4, opts: [{ val: "pool", svg: LIS_SVG.pool, vi: "hồ bơi" }, { val: "whale", svg: LIS_SVG.whale, vi: "cá voi" }, { val: "hole", svg: LIS_SVG.hole, vi: "cái hố" }], ans: "hole" },
+      { id: "la1_4", num: 5, opts: [{ val: "rose", svg: LIS_SVG.rose, vi: "hoa hồng" }, { val: "slide", svg: LIS_SVG.slide, vi: "cầu trượt" }, { val: "wake up", svg: LIS_SVG.wakeUp, vi: "thức dậy" }], ans: "slide" },
+      { id: "la1_5", num: 6, opts: [{ val: "rope", svg: LIS_SVG.rope, vi: "dây thừng" }, { val: "baseball", svg: LIS_SVG.baseball, vi: "bóng chày" }, { val: "pot", svg: LIS_SVG.pot, vi: "cái nồi" }], ans: "rope" }
     ];
 
     const p2Pics = [
-      { id: "la2_0", icon: "🎳", cap: "Bóng & chai bowling (knocks down pins)", ans: "8" },
-      { id: "la2_1", icon: "🐦🐣", cap: "Chim mẹ mớm mồi chim con (feeds babies)", ans: "1" },
-      { id: "la2_2", icon: "🏀", cap: "Vòng rổ bóng rổ (through a hoop)", ans: "2" },
-      { id: "la2_3", icon: "🌳🧒", cap: "Các bạn nhỏ trèo cây (climbed a tree)", ans: "7" },
-      { id: "la2_4", icon: "🏠👨‍👩‍👧", cap: "Gia đình ở trong nhà (stay home)", ans: "6" },
-      { id: "la2_5", icon: "☀️🥵", cap: "Trời nắng nóng (the heat)", ans: "3" },
-      { id: "la2_6", icon: "🐝🍯", cap: "Đàn ong & tổ ong (beehive)", ans: "4" },
-      { id: "la2_7", icon: "🐦🌿", cap: "Chú chim đậu nghỉ trên cành (roost/rest)", ans: "5" }
+      { id: "la2_0", svg: LIS_SVG.bowling, vi: "Bóng bowling làm đổ chai", ans: "8" },
+      { id: "la2_1", svg: LIS_SVG.feedBird, vi: "Chim mẹ mớm mồi chim con", ans: "1" },
+      { id: "la2_2", svg: LIS_SVG.hoop, vi: "Vòng rổ bóng rổ", ans: "2" },
+      { id: "la2_3", svg: LIS_SVG.climbTree, vi: "Các bạn nhỏ trèo cây", ans: "7" },
+      { id: "la2_4", svg: LIS_SVG.stayHome, vi: "Gia đình ở trong nhà", ans: "6" },
+      { id: "la2_5", svg: LIS_SVG.heat, vi: "Trời nắng nóng đổ mồ hôi", ans: "3" },
+      { id: "la2_6", svg: LIS_SVG.beehive, vi: "Đàn ong và tổ ong", ans: "4" },
+      { id: "la2_7", svg: LIS_SVG.roostBird, vi: "Chú chim đậu nghỉ trên cành", ans: "5" }
     ];
 
     const p3 = [
-      { id: "la3_0", q: "1. Who has some flowers for Rosa? Uncle", suffix: "", ans: "jake" },
-      { id: "la3_1", q: "2. How many flowers are there?", suffix: "", ans: "5|five" },
-      { id: "la3_2", q: "3. What flower does she like best? a", suffix: "", ans: "rose" },
-      { id: "la3_3", q: "4. What color is her favorite flower?", suffix: "", ans: "white" },
-      { id: "la3_4", q: "5. What will keep the flowers fresh? cold", suffix: "", ans: "water" }
+      { id: "la3_0", q: "1. Who has some flowers for Rosa?", prefix: "Uncle", ans: "jake", vi: "1. Ai có hoa tặng Rosa? (Nghe đánh vần J-A-K-E)" },
+      { id: "la3_1", q: "2. How many flowers are there?", prefix: "", ans: "5|five", vi: "2. Có bao nhiêu bông hoa?" },
+      { id: "la3_2", q: "3. What flower does she like best?", prefix: "a", ans: "rose", vi: "3. Cô ấy thích loài hoa nào nhất?" },
+      { id: "la3_3", q: "4. What color is her favorite flower?", prefix: "", ans: "white", vi: "4. Loài hoa cô ấy thích có màu gì?" },
+      { id: "la3_4", q: "5. What will keep the flowers fresh?", prefix: "cold", ans: "water", vi: "5. Thứ gì sẽ giữ cho hoa luôn tươi?" }
     ];
 
     const colors = [
@@ -1216,105 +1604,184 @@
     ];
 
     const p4 = [
-      { id: "la4_0", item: "1. 🐴 The horse (Con ngựa)", ans: "brown" },
-      { id: "la4_1", item: "2. 🐥🌳 The chick next to the tree (Gà con cạnh cây)", ans: "red" },
-      { id: "la4_2", item: "3. 🐍 The snake (Con rắn)", ans: "green" },
-      { id: "la4_3", item: "4. 🪲🪨 The bug on the rock (Con bọ trên tảng đá)", ans: "yellow" },
-      { id: "la4_4", item: "5. 🦢🌊 The swan in the lake (Thiên nga dưới hồ)", ans: "blue" }
+      { id: "la4_0", target: "horse", item: "1. The horse", vi: "Con ngựa", ans: "brown" },
+      { id: "la4_1", target: "chick", item: "2. The chick next to the tree", vi: "Con gà con cạnh cái cây", ans: "red" },
+      { id: "la4_2", target: "snake", item: "3. The snake", vi: "Con rắn trên tảng đá", ans: "green" },
+      { id: "la4_3", target: "bug", item: "4. The bug on the rock", vi: "Con bọ trên tảng đá", ans: "yellow" },
+      { id: "la4_4", target: "swan", item: "5. The swan in the lake", vi: "Con thiên nga dưới hồ", ans: "blue" }
     ];
 
     container.innerHTML = `
-      <div class="paper-b-note" style="background:#f5f3ff;border-color:#c4b5fd;color:#5b21b6;">📄 <strong>Đề gốc Listening 2 (4 phần + Audio gốc MP3)</strong> — Khớp 100% file <em>Listening 2 - Review for Final Test 1 - 2026.pdf</em> và băng nghe chính thức!</div>
-
-      <div class="audio-player-card" style="margin-bottom:18px;">
-        <div class="audio-header">
-          <strong>🎵 Băng nghe chính thức: Listening 2 - Review for Final Test 1</strong>
-          <div class="speed-controls" id="laSpeedBtns" aria-label="Tốc độ phát audio đề gốc">
-            <span>Tốc độ:</span>
-            <button class="speed-btn" data-rate="0.85" type="button">0.85x (Chậm)</button>
-            <button class="speed-btn active" data-rate="1" type="button">1.0x (Chuẩn)</button>
-            <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
+      <div class="paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="lisPaperSheet">
+        <div class="paper-exam-header">
+          <div class="paper-header-top">
+            <div class="paper-exam-title">Review for Final Test 1 – Listening – Starters 2</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Nghe (Listening 2)</div>
+          <div class="paper-exam-meta">
+            <span><strong>Student's name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
           </div>
         </div>
-        <audio id="listeningPaperAAudio" controls preload="metadata" style="width:100%;">
-          <source src="Listening%202%20-%20Audio%20-%20Review%20for%20Final%20Test%201%20-%202026.mp3" type="audio/mpeg" />
-          Trình duyệt của bạn không hỗ trợ phát audio.
-        </audio>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 1: Listen and tick (✓) the correct picture.</h3>
-        <div class="ws-grid">
-          ${p1.map((item) => {
-            const sel = practiceState.selections[item.id] || "";
-            return `
-              <div class="ws-card ws-row-choice">
-                <div class="listen-q-head"><strong>Câu ${item.num}</strong></div>
-                <div class="touch-choices listen-pic-choices" data-choice-key="${item.id}" data-expected="${item.ans}">
-                  ${item.opts.map((o) => `
-                    <button type="button" class="touch-pill ${sel === o.val ? "selected" : ""}" data-val="${o.val}" aria-label="${o.lbl}">
-                      <span>${o.icon}</span>
-                    </button>
-                  `).join("")}
+        <div class="audio-player-card" style="margin-bottom:22px;">
+          <div class="audio-header">
+            <strong>🎵 Băng nghe chính thức: Listening 2 - Review for Final Test 1</strong>
+            <div class="speed-controls" id="laSpeedBtns" aria-label="Tốc độ phát audio đề gốc">
+              <span>Tốc độ:</span>
+              <button class="speed-btn" data-rate="0.85" type="button">0.85x (Chậm)</button>
+              <button class="speed-btn active" data-rate="1" type="button">1.0x (Chuẩn)</button>
+              <button class="speed-btn" data-rate="1.15" type="button">1.15x</button>
+            </div>
+          </div>
+          <audio id="listeningPaperAAudio" controls preload="metadata" style="width:100%;">
+            <source src="Listening%202%20-%20Audio%20-%20Review%20for%20Final%20Test%201%20-%202026.mp3" type="audio/mpeg" />
+            Trình duyệt của bạn không hỗ trợ phát audio.
+          </audio>
+        </div>
+
+        <!-- PART 1: 6 ROWS x 3 FRAMED SVG PICTURES WITH SQUARE TICK BOX UNDERNEATH -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 1: Listen and write a tick “✓” on the correct picture.<span class="vi-sub">Phần 1: Nghe và đánh dấu (✓) vào bức tranh đúng.</span></h3>
+          <div class="lis-p1-rows">
+            ${p1.map((item) => {
+              const sel = practiceState.selections[item.id] || "";
+              return `
+                <div class="lis-p1-row ws-row-choice">
+                  <div class="lis-p1-num">${item.num}.</div>
+                  <div class="touch-choices lis-p1-grid" data-choice-key="${item.id}" data-expected="${item.ans}">
+                    ${item.opts.map((o) => `
+                      <button type="button" class="touch-pill lis-pic-btn ${sel === o.val ? "selected" : ""}" data-val="${o.val}" aria-label="${o.val}">
+                        <div class="lis-pic-frame">${o.svg}</div>
+                        <span class="vi-sub" style="text-align:center;">${o.val} (${o.vi})</span>
+                        <div class="lis-tick-sq">${sel === o.val ? "✓" : ""}</div>
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden paper-fb-full"></div>
                 </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- PART 2: 2x4 GRID OF 8 FRAMED SVG SCENES WITH SQUARE NUMBER BOX -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 2: Look, listen and write the correct number for each picture.<span class="vi-sub">Phần 2: Nhìn tranh, nghe và chọn số thứ tự đúng (1–8) cho mỗi tranh.</span></h3>
+          <div class="paper-p5-grid">
+            ${p2Pics.map((p) => `
+              <div class="paper-p2-col ws-row-choice">
+                ${p.svg}
+                <div class="lis-num-sq" data-p2-badge="${p.id}">${practiceState.selections[p.id] || ""}</div>
+                <span class="vi-sub" style="text-align:center;">${p.vi}</span>
+                ${choicePillsHtml(p.id, ["1", "2", "3", "4", "5", "6", "7", "8"], p.ans)}
                 <div class="ws-feedback-line hidden"></div>
               </div>
-            `;
-          }).join("")}
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 2: Listen and write the correct number (1–8) for each picture.</h3>
-        <div class="ws-grid">
-          ${p2Pics.map((p) => `
+        <!-- PART 3: JOE & ROSA ILLUSTRATION + 5 DOTTED-LINE QUESTIONS -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 3: Read the questions. Listen and write a word or a number on the line.<span class="vi-sub">Phần 3: Đọc câu hỏi, nghe và viết một từ hoặc một số vào chỗ trống.</span></h3>
+          <div style="text-align:center;margin-bottom:14px;">${LIS_SVG.kidsTalking}</div>
+          <div class="paper-p7-list">
+            ${p3.map((item) => `
+              <div class="paper-p7-row">
+                <div class="paper-p7-q">${item.q}<span class="vi-sub">${item.vi}</span></div>
+                <div class="ws-inline" style="gap:8px;">
+                  ${item.prefix ? `<strong>${item.prefix}</strong>` : ""}
+                  <input class="ipad-text-input" type="text" data-expected-text="${item.ans}" placeholder="Nhập từ/số..." autocomplete="off" autocapitalize="off" />
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 4: INTERACTIVE COLORING SCENE SVG + COLOR PICKERS -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 4: Listen, color and draw.<span class="vi-sub">Phần 4: Nghe, chọn màu tô trực tiếp lên tranh và vẽ thêm ông mặt trời trên bầu trời.</span></h3>
+          <div class="lis-p4-scene-wrap">
+            <svg viewBox="0 0 460 280" class="lis-p4-scene" id="lisP4Scene" aria-label="Interactive coloring scene">
+              <!-- Sky & grass -->
+              <rect x="2" y="2" width="456" height="276" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+              <!-- Sun (hidden until 'the sun' is chosen) -->
+              <g id="sceneSun" style="opacity:0;transition:opacity 0.25s;">
+                <circle cx="380" cy="46" r="24" fill="#fde047" stroke="#ea580c" stroke-width="2.5"/>
+                <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round">
+                  <line x1="380" y1="12" x2="380" y2="4"/><line x1="380" y1="80" x2="380" y2="88"/>
+                  <line x1="346" y1="46" x2="338" y2="46"/><line x1="414" y1="46" x2="422" y2="46"/>
+                  <line x1="356" y1="22" x2="350" y2="16"/><line x1="404" y1="70" x2="410" y2="76"/>
+                  <line x1="404" y1="22" x2="410" y2="16"/><line x1="356" y1="70" x2="350" y2="76"/>
+                </g>
+              </g>
+              <!-- Tree on left -->
+              <rect x="76" y="40" width="22" height="110" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+              <path d="M22 60 c0-34 30-54 74-54 c46 0 74 20 74 50 c0 22-24 34-68 34 c-48 0-80-10-80-30 z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <!-- Pond / Lake -->
+              <ellipse cx="268" cy="148" rx="116" ry="38" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+              <path d="M200 144 h60 M230 156 h70" stroke="#94a3b8" stroke-width="1.5"/>
+              <!-- Chick next to the tree -->
+              <g id="scene_chick" fill="#ffffff" stroke="#1e293b" stroke-width="2">
+                <circle cx="136" cy="142" r="14"/>
+                <circle cx="136" cy="124" r="11"/>
+                <circle cx="132" cy="122" r="2" fill="#1e293b"/>
+                <polygon points="124,126 116,129 124,132" fill="#f97316"/>
+              </g>
+              <!-- Swan in the lake -->
+              <g id="scene_swan" fill="#ffffff" stroke="#1e293b" stroke-width="2">
+                <ellipse cx="326" cy="150" rx="22" ry="12"/>
+                <path d="M308 148 c-4-16 0-30 10-30 c6 0 8 5 4 9" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="318" cy="120" r="6"/>
+              </g>
+              <!-- Rock at bottom left -->
+              <path d="M18 268 Q60 198 140 222 Q185 236 196 268 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2"/>
+              <!-- Snake on rock -->
+              <path id="scene_snake" d="M26 226 Q56 186 86 206 Q104 218 118 202" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+              <path id="scene_snake_inner" d="M26 226 Q56 186 86 206 Q104 218 118 202" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+              <!-- Bug on rock -->
+              <g id="scene_bug" fill="#ffffff" stroke="#1e293b" stroke-width="2">
+                <ellipse cx="104" cy="242" rx="14" ry="12"/>
+                <circle cx="116" cy="236" r="5" fill="#1e293b"/>
+                <line x1="92" y1="246" x2="112" y2="238" stroke="#1e293b" stroke-width="1.6"/>
+              </g>
+              <!-- Horse on bottom right -->
+              <g id="scene_horse" fill="#ffffff" stroke="#1e293b" stroke-width="2">
+                <ellipse cx="352" cy="218" rx="36" ry="19"/>
+                <path d="M320 212 L294 236 L304 246 L326 224 Z"/>
+                <line x1="326" y1="234" x2="320" y2="268" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                <line x1="342" y1="236" x2="342" y2="268" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                <line x1="370" y1="234" x2="370" y2="268" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                <line x1="382" y1="232" x2="388" y2="268" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+                <path d="M388 214 Q404 226 402 252" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="ws-list" style="margin-top:14px;">
+            ${p4.map((item) => {
+              const sel = practiceState.selections[item.id] || "";
+              return `
+                <div class="ws-card ws-row-choice">
+                  <div class="ws-q-text">${item.item}<span class="vi-sub">${item.vi}</span></div>
+                  <div class="touch-choices" data-choice-key="${item.id}" data-expected="${item.ans}" data-color-target="${item.target}">
+                    ${colors.map((c) => `
+                      <button type="button" class="touch-pill color-pill ${sel === c.name ? "selected" : ""}" data-val="${c.name}" data-hex="${c.hex}">
+                        <span class="color-dot" style="background:${c.hex};"></span>${c.name}
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `;
+            }).join("")}
             <div class="ws-card ws-row-choice">
-              <div class="ws-q-text"><span style="font-size:1.5rem;margin-right:6px;">${p.icon}</span> ${p.cap}</div>
-              ${choicePillsHtml(p.id, ["1", "2", "3", "4", "5", "6", "7", "8"], p.ans)}
+              <div class="ws-q-text">6. Draw on the sky<span class="vi-sub">Vẽ thêm gì trên bầu trời?</span></div>
+              ${choicePillsHtml("la4_draw", ["☀️ the sun", "☁️ a cloud", "🌈 a rainbow", "⭐ a star"], "☀️ the sun")}
               <div class="ws-feedback-line hidden"></div>
             </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>Part 3: Listen and write a word or a number. (Chú ý đánh vần J-A-K-E)</h3>
-        <div class="ws-list">
-          ${p3.map((item) => `
-            <div class="ws-card">
-              <div class="ws-inline" style="flex-wrap:wrap;gap:8px;">
-                <span style="font-weight:700;">${item.q}</span>
-                <input class="ipad-text-input" type="text" data-expected-text="${item.ans}" placeholder="Nhập từ/số..." autocomplete="off" autocapitalize="off" />
-                ${item.suffix ? `<span>${item.suffix}</span>` : ""}
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>Part 4: Listen, color and draw. (Chọn màu đúng cho từng con vật)</h3>
-        <div class="ws-list">
-          ${p4.map((item) => {
-            const sel = practiceState.selections[item.id] || "";
-            return `
-              <div class="ws-card ws-row-choice">
-                <div class="ws-q-text">${item.item}</div>
-                <div class="touch-choices" data-choice-key="${item.id}" data-expected="${item.ans}">
-                  ${colors.map((c) => `
-                    <button type="button" class="touch-pill color-pill ${sel === c.name ? "selected" : ""}" data-val="${c.name}">
-                      <span class="color-dot" style="background:${c.hex};"></span>${c.name}
-                    </button>
-                  `).join("")}
-                </div>
-                <div class="ws-feedback-line hidden"></div>
-              </div>
-            `;
-          }).join("")}
-          <div class="ws-card ws-row-choice">
-            <div class="ws-q-text">6. ✏️ Draw on the sky (Vẽ thêm gì trên bầu trời?)</div>
-            ${choicePillsHtml("la4_draw", ["☀️ the sun", "☁️ a cloud", "🌈 a rainbow", "⭐ a star"], "☀️ the sun")}
-            <div class="ws-feedback-line hidden"></div>
           </div>
         </div>
       </div>
@@ -1331,6 +1798,57 @@
     });
 
     bindChoicePills(container);
+    bindPaperViToggle(container, "lisPaperSheet");
+
+    // Sync Part 1 tick square checkmark
+    container.querySelectorAll(".lis-pic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.closest(".touch-choices");
+        group.querySelectorAll(".lis-tick-sq").forEach((sq) => (sq.textContent = ""));
+        const sq = btn.querySelector(".lis-tick-sq");
+        if (sq) sq.textContent = "✓";
+      });
+    });
+
+    // Sync Part 2 square number box
+    container.querySelectorAll("[data-p2-badge]").forEach((badge) => {
+      const key = badge.dataset.p2Badge;
+      const group = container.querySelector(`.touch-choices[data-choice-key="${key}"]`);
+      if (group) {
+        group.querySelectorAll(".touch-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            badge.textContent = pill.dataset.val;
+          });
+        });
+      }
+    });
+
+    // Live-color the SVG scene in Part 4 when child picks a color or draws the sun!
+    container.querySelectorAll("[data-color-target]").forEach((group) => {
+      const target = group.dataset.colorTarget;
+      group.querySelectorAll(".color-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const hex = pill.dataset.hex;
+          if (target === "snake") {
+            const sn = container.querySelector("#scene_snake_inner");
+            if (sn) sn.setAttribute("stroke", hex);
+          } else {
+            const el = container.querySelector(`#scene_${target}`);
+            if (el) el.setAttribute("fill", hex);
+          }
+        });
+      });
+    });
+
+    const drawGroup = container.querySelector('.touch-choices[data-choice-key="la4_draw"]');
+    if (drawGroup) {
+      drawGroup.querySelectorAll(".touch-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const sun = container.querySelector("#sceneSun");
+          if (sun) sun.style.opacity = pill.dataset.val.includes("sun") ? "1" : "0";
+        });
+      });
+    }
   }
 
   // ==================== PAPER B: MATH (15 BÀI GIỐNG HỆT PDF) ====================
@@ -3512,7 +4030,15 @@
       card.querySelector(".tick-box").textContent = "";
     });
     container.querySelectorAll(".ws-feedback-line").forEach((fb) => fb.classList.add("hidden"));
-    container.querySelectorAll("[data-p3-badge]").forEach((b) => (b.textContent = ""));
+    container.querySelectorAll("[data-p3-badge], [data-p2-badge], .lis-tick-sq").forEach((b) => (b.textContent = ""));
+    const sunEl = container.querySelector("#sceneSun");
+    if (sunEl) sunEl.style.opacity = "0";
+    ["chick", "swan", "bug", "horse"].forEach((t) => {
+      const el = container.querySelector(`#scene_${t}`);
+      if (el) el.setAttribute("fill", "#ffffff");
+    });
+    const snakeInner = container.querySelector("#scene_snake_inner");
+    if (snakeInner) snakeInner.setAttribute("stroke", "#ffffff");
     document.getElementById("practiceResultBanner").classList.add("hidden");
   }
 
