@@ -2298,6 +2298,489 @@ body {
   50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
 }
 
+/* ================= ORIGINAL PAPER EXAM SHEET (SCIENCE 2 LAYOUT) ================= */
+.paper-sheet {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+  max-width: 960px;
+  margin: 0 auto;
+  color: #0f172a;
+}
+
+.paper-exam-header {
+  text-align: center;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed #cbd5e1;
+}
+
+.paper-exam-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.paper-exam-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 1rem;
+}
+
+.paper-meta-input {
+  border: none;
+  border-bottom: 2px solid #334155;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  width: 210px;
+  background: transparent;
+  outline: none;
+}
+
+.paper-meta-sm {
+  width: 120px;
+}
+
+.paper-part {
+  margin-bottom: 28px;
+}
+
+.paper-part-title {
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+/* Part 1: True / False exam rows */
+.paper-tf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paper-tf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.paper-tf-q {
+  font-size: 0.98rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 250px;
+}
+
+.paper-circle-choices {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paper-circle-opt {
+  background: transparent !important;
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.paper-circle-opt:hover {
+  border-color: #94a3b8 !important;
+}
+
+.paper-circle-opt.selected {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+.paper-circle-opt.grade-correct {
+  border-color: #16a34a !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+
+.paper-circle-opt.grade-wrong {
+  border-color: #dc2626 !important;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+.paper-slash {
+  font-weight: 800;
+  color: #64748b;
+}
+
+.paper-fb-full {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Part 2: 5-column horizontal drawings */
+.paper-p2-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.paper-p2-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: #fafafa;
+  border: 1px solid #e2e8f0;
+}
+
+.paper-p2-art {
+  width: 100%;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sci-svg {
+  width: 100%;
+  max-width: 108px;
+  height: 90px;
+}
+
+.paper-underline-bar {
+  width: 82%;
+  height: 3px;
+  background: #0f172a;
+  border-radius: 2px;
+}
+
+.paper-p2-col .touch-choices {
+  justify-content: center;
+  gap: 4px;
+}
+
+.paper-p2-col .touch-pill {
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
+/* Part 3: 4 sentences + 4-column picture boxes */
+.paper-p3-steps {
+  margin: 0 0 14px 20px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.paper-p3-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.paper-p3-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.paper-p3-art-wrap {
+  position: relative;
+  width: 100%;
+  padding-left: 16px;
+  padding-top: 6px;
+}
+
+.paper-num-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid #0f172a;
+  background: #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #1d4ed8;
+  z-index: 2;
+}
+
+.sci-svg-box {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.paper-p3-card .touch-choices {
+  justify-content: center;
+  gap: 4px;
+}
+
+.paper-p3-card .touch-pill {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* Part 4: Circle the letter a / b */
+.paper-p4-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paper-p4-item {
+  padding: 6px 8px;
+}
+
+.paper-p4-q {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+
+.paper-ab-row {
+  display: flex;
+  gap: 28px;
+  padding-left: 24px;
+  flex-wrap: wrap;
+}
+
+.paper-ab-opt {
+  background: transparent !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  padding: 5px 16px !important;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.paper-ab-opt.selected {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+.paper-ab-opt.grade-correct {
+  border-color: #16a34a !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+
+.paper-ab-opt.grade-wrong {
+  border-color: #dc2626 !important;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+/* Part 5: Centered Word Bank + 2 side-by-side boxes */
+.paper-wordbank {
+  max-width: 440px;
+  margin: 0 auto 16px auto;
+  border: 2.5px solid #0f172a;
+  border-radius: 12px;
+  padding: 8px 18px;
+  display: flex;
+  justify-content: space-around;
+  font-weight: 800;
+  font-size: 1rem;
+  background: #ffffff;
+}
+
+.paper-p5-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.paper-p5-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paper-p5-art {
+  flex-shrink: 0;
+  width: 86px;
+}
+
+.sci-svg-sm {
+  width: 86px;
+  height: 96px;
+}
+
+.paper-p5-box {
+  flex: 1;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+  padding: 12px;
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.paper-p5-q .touch-choices {
+  margin-top: 6px;
+  gap: 4px;
+}
+
+.paper-p5-q .touch-pill {
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+
+/* Part 6: 3x2 Framed drawings with top-left square tick box */
+.paper-p6-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.paper-p6-card {
+  position: relative;
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 8px;
+  padding: 10px !important;
+  background: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+}
+
+.paper-p6-card.is-ticked {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+}
+
+.paper-p6-box {
+  width: 32px !important;
+  height: 32px !important;
+  flex-shrink: 0;
+  border: 2.5px solid #0f172a !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  font-size: 1.25rem !important;
+  font-weight: 900;
+  color: #16a34a !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-p6-frame {
+  flex: 1;
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.sci-svg-habit {
+  width: 100%;
+  height: 98px;
+  display: block;
+}
+
+/* Part 7: 4-object strip + 4 lines */
+.paper-p7-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.paper-p7-obj {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.sci-svg-p7 {
+  width: 78px;
+  height: 70px;
+}
+
+.paper-p7-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paper-p7-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+
+.paper-p7-q {
+  font-weight: 700;
+  font-size: 0.98rem;
+  min-width: 240px;
+}
+
+.paper-p7-ans .touch-pill {
+  padding: 5px 11px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .paper-sheet {
+    padding: 16px 14px;
+  }
+  .paper-p2-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paper-p3-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paper-p5-grid {
+    grid-template-columns: 1fr;
+  }
+  .paper-p6-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paper-p7-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Print Styles */
 @media print {
   .tabs-wrap,

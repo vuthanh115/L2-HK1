@@ -509,7 +509,271 @@
     });
   }
 
-  // ==================== ORIGINAL PAPER A: SCIENCE (7 PHẦN GIỐNG HỆT ĐỀ GỐC) ====================
+  // ==================== ORIGINAL PAPER A: SCIENCE (BỐ CỤC GIỐNG ĐỀ GỐC + HÌNH VẼ SVG) ====================
+  const SCI_SVG = {
+    // Part 2: 5 Matter illustrations
+    table: `<svg viewBox="0 0 110 95" class="sci-svg" aria-label="Round table">
+      <ellipse cx="55" cy="26" rx="38" ry="13" fill="#fff" stroke="#1e293b" stroke-width="2.4"/>
+      <path d="M17 26 v7 c0 7 17 13 38 13 s38-6 38-13 v-7" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+      <path d="M28 42 L22 79 L27 79 L34 44" fill="#fff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M82 42 L88 79 L83 79 L76 44" fill="#fff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M52 46 L52 84 L58 84 L58 46" fill="#fff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`,
+    faucet: `<svg viewBox="0 0 110 95" class="sci-svg" aria-label="Running water from faucet">
+      <rect x="44" y="10" width="20" height="5" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <rect x="51" y="15" width="6" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <path d="M68 23 H46 c-9 0-14 5-14 14 v6 h11 v-5 c0-3 2-5 5-5 h20 z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M34 43 c-2 10 2 22-3 34 M38 43 c1 11-2 23 1 35 M42 43 c2 10-1 22 3 34" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22 80 q6-5 12 0 t12 0 t12 0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M86 58 H58 M65 51 L56 58 L65 65" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    kettle: `<svg viewBox="0 0 110 95" class="sci-svg" aria-label="Boiling kettle with steam">
+      <path d="M22 46 c0-12 10-20 22-20 s22 8 22 20 v22 c0 5-10 9-22 9 s-22-4-22-9 z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.3"/>
+      <ellipse cx="44" cy="40" rx="13" ry="4.5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="44" cy="34" r="3" fill="#1e293b"/>
+      <path d="M22 44 c-9-16 8-28 22-28 s31 12 22 28" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M64 56 L79 44 L76 39 L63 48" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M81 38 c-4-6 3-13 9-10 c3-7 13-5 13 2 c5 2 4 11-3 12 c-4 4-13 3-16-1 z" fill="#f8fafc" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/>
+      <path d="M85 78 V52 M78 59 L85 50 L92 59" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    glass: `<svg viewBox="0 0 110 95" class="sci-svg" aria-label="Glass of juice with straw">
+      <circle cx="48" cy="24" r="11" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M48 13 v22 M37 24 h22 M40 16 l16 16 M56 16 l-16 16" stroke="#ca8a04" stroke-width="1.2"/>
+      <path d="M44 26 h34 l-4 54 c-1 4-6 6-13 6 s-12-2-13-6 z" fill="#fff" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M46 44 h30 l-3 35 c-1 3-5 4-12 4 s-11-1-12-4 z" fill="#fef9c3" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M60 79 L74 14 L92 19" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 56 H38 M31 49 L40 56 L31 63" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    teddy: `<svg viewBox="0 0 110 95" class="sci-svg" aria-label="Teddy bear">
+      <circle cx="38" cy="22" r="8" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="72" cy="22" r="8" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="55" cy="33" r="17" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <ellipse cx="55" cy="38" rx="7" ry="5.5" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="49" cy="29" r="2" fill="#1e293b"/>
+      <circle cx="61" cy="29" r="2" fill="#1e293b"/>
+      <circle cx="55" cy="36" r="2.2" fill="#1e293b"/>
+      <path d="M52 40 q3 3 6 0" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="55" cy="64" rx="18" ry="19" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <ellipse cx="55" cy="65" rx="10" ry="11" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+      <ellipse cx="32" cy="56" rx="9" ry="6" transform="rotate(-20 32 56)" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+      <ellipse cx="78" cy="56" rx="9" ry="6" transform="rotate(20 78 56)" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+      <ellipse cx="38" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <ellipse cx="72" cy="79" rx="9" ry="7" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+      <path d="M48 50 L55 53 L62 50 L55 56 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="1.3"/>
+    </svg>`,
+
+    // Part 3: 4 Getting Sick illustrations
+    touchFace: `<svg viewBox="0 0 130 110" class="sci-svg-box" aria-label="Child touching mouth, nose, and eyes">
+      <rect x="2" y="2" width="126" height="106" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <!-- Mini icons of touching eyes/nose/mouth -->
+      <circle cx="65" cy="40" r="20" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M45 36 c2-16 38-16 40 0" fill="#334155"/>
+      <circle cx="58" cy="38" r="2" fill="#1e293b"/>
+      <circle cx="72" cy="38" r="2" fill="#1e293b"/>
+      <path d="M59 49 q6-4 12 0" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M45 64 c0-7 40-7 40 0 v34 h-40 z" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+      <!-- Two hands touching face/mouth/eye -->
+      <path d="M35 80 Q40 54 55 44" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M35 80 Q40 54 55 44" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M95 80 Q90 54 74 47" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M95 80 Q90 54 74 47" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="54" cy="43" r="3" fill="#ef4444"/>
+      <circle cx="75" cy="47" r="3" fill="#ef4444"/>
+      <text x="65" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">Eyes • Nose • Mouth</text>
+    </svg>`,
+    handGerms: `<svg viewBox="0 0 130 110" class="sci-svg-box" aria-label="Germs on hand under magnifying glass">
+      <rect x="2" y="2" width="126" height="106" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <!-- Open hand -->
+      <path d="M42 98 V66 L30 50 c-2-3 2-7 5-4 l9 11 V32 c0-4 6-4 6 0 v22 V24 c0-4 6-4 6 0 v30 V26 c0-4 6-4 6 0 v28 V36 c0-4 6-4 6 0 v36 c0 12-6 18-10 26 z" fill="#fde68a" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Magnifying glass -->
+      <circle cx="66" cy="56" r="22" fill="rgba(224,242,254,0.82)" stroke="#0f172a" stroke-width="3"/>
+      <line x1="82" y1="72" x2="102" y2="92" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+      <!-- Germs inside lens -->
+      <circle cx="60" cy="50" r="5" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+      <circle cx="73" cy="57" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="62" cy="64" r="4" fill="#a855f7" stroke="#581c87" stroke-width="1.5"/>
+      <circle cx="52" cy="58" r="2.5" fill="#16a34a"/>
+      <circle cx="71" cy="46" r="2.5" fill="#dc2626"/>
+    </svg>`,
+    sneeze: `<svg viewBox="0 0 130 110" class="sci-svg-box" aria-label="Sick person sneezing">
+      <rect x="2" y="2" width="126" height="106" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <!-- Kid head -->
+      <circle cx="74" cy="44" r="21" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M53 40 c3-19 39-22 44 1 c-6-5-14-8-22-7 c-8 1-16 4-22 6 z" fill="#1e293b"/>
+      <!-- Closed sneezing eyes -->
+      <path d="M62 42 l6 3 l-6 3 M78 42 l-6 3 l6 3" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+      <!-- Body -->
+      <path d="M56 66 c0-5 36-5 36 0 v34 h-36 z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+      <!-- Tissue & sneeze spray -->
+      <path d="M52 54 L66 50 L62 66 L46 62 Z" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M44 55 L20 46 M43 59 L17 59 M44 63 L22 72" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <circle cx="24" cy="52" r="2.8" fill="#ef4444"/>
+      <circle cx="30" cy="66" r="2.5" fill="#22c55e"/>
+      <circle cx="16" cy="61" r="2.2" fill="#ef4444"/>
+    </svg>`,
+    surfaces: `<svg viewBox="0 0 130 110" class="sci-svg-box" aria-label="Germs landing on surfaces">
+      <rect x="2" y="2" width="126" height="106" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <!-- Phone -->
+      <rect x="20" y="14" width="24" height="36" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <rect x="24" y="19" width="16" height="24" fill="#475569"/>
+      <circle cx="38" cy="24" r="3.5" fill="#ef4444"/>
+      <!-- Light switch -->
+      <rect x="82" y="14" width="28" height="36" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="92" y="24" width="8" height="15" rx="1" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+      <circle cx="98" cy="35" r="3.5" fill="#22c55e"/>
+      <!-- Doorknob -->
+      <rect x="20" y="64" width="32" height="28" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="32" cy="78" r="6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="34" y="75" width="14" height="6" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="44" cy="76" r="3.2" fill="#ef4444"/>
+      <!-- Tap / handle -->
+      <rect x="78" y="64" width="32" height="28" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <path d="M84 82 v-8 h18 v5" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="96" cy="73" r="3.2" fill="#a855f7"/>
+    </svg>`,
+
+    // Part 5: 2 Matter Change illustrations
+    strawCup: `<svg viewBox="0 0 95 105" class="sci-svg-sm" aria-label="Cup with bent plastic straw">
+      <path d="M46 30 L50 11 L74 6" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M46 30 L50 11 L74 6" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="31" rx="26" ry="7" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.2"/>
+      <path d="M22 33 L29 92 c1 4 8 6 17 6 s16-2 17-6 L70 33" fill="#fff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M25 56 Q46 62 67 56" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+    </svg>`,
+    fireWood: `<svg viewBox="0 0 105 105" class="sci-svg-sm" aria-label="Burning wood logs">
+      <path d="M52 14 c-12 16-24 28-18 46 c4 10 12 14 20 14 c12 0 22-8 22-22 c0-12-8-22-12-28 c-2 8-6 10-8 10 c4-8 2-16-4-20 z" fill="#fed7aa" stroke="#ea580c" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M52 34 c-6 9-10 16-7 26 c2 6 6 8 10 8 c6 0 10-5 10-12 c0-7-5-13-13-22 z" fill="#fef08a" stroke="#f59e0b" stroke-width="1.8"/>
+      <rect x="14" y="72" width="44" height="11" rx="4" transform="rotate(14 36 77)" fill="#d6b48c" stroke="#1e293b" stroke-width="2"/>
+      <rect x="46" y="72" width="44" height="11" rx="4" transform="rotate(-14 68 77)" fill="#c29b6e" stroke="#1e293b" stroke-width="2"/>
+      <rect x="28" y="80" width="48" height="10" rx="4" fill="#b48a5a" stroke="#1e293b" stroke-width="2"/>
+    </svg>`,
+
+    // Part 6: 6 Healthy Habits illustrations
+    washHands: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Washing hands">
+      <rect x="12" y="48" width="116" height="46" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>
+      <path d="M98 48 V22 c0-8-14-8-14 0 v8" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M84 32 c-2 10 2 18 0 28 M80 34 c-1 8 1 16 0 24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="62" cy="64" rx="22" ry="10" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <ellipse cx="74" cy="70" rx="20" ry="9" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="64" cy="54" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <circle cx="75" cy="52" r="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <circle cx="56" cy="59" r="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    </svg>`,
+    fastFood: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Eating too much fast food">
+      <circle cx="70" cy="30" r="16" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M54 28 c2-14 30-14 32 0" fill="#475569"/>
+      <circle cx="64" cy="29" r="2" fill="#1e293b"/>
+      <circle cx="76" cy="29" r="2" fill="#1e293b"/>
+      <path d="M65 36 q5 5 10 0" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- Giant burger & fries pile -->
+      <ellipse cx="70" cy="88" rx="48" ry="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <path d="M46 66 c0-12 48-12 48 0 z" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/>
+      <rect x="44" y="66" width="52" height="7" rx="3" fill="#7c2d12" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="46" y="73" width="48" height="8" rx="3" fill="#fbbf24" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- Fries & soda -->
+      <rect x="20" y="60" width="18" height="22" rx="2" fill="#ef4444" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M23 60 v-10 M27 60 v-12 M31 60 v-11 M35 60 v-9" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="102" y="54" width="16" height="28" rx="2" fill="#38bdf8" stroke="#1e293b" stroke-width="1.8"/>
+      <line x1="110" y1="54" x2="115" y2="42" stroke="#1e293b" stroke-width="2"/>
+    </svg>`,
+    sleepBed: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Getting enough sleep">
+      <rect x="14" y="34" width="10" height="58" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <rect x="116" y="48" width="10" height="44" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+      <rect x="24" y="64" width="92" height="18" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+      <ellipse cx="42" cy="58" rx="14" ry="8" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="44" cy="52" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M39 52 q3 2 5 0 M47 52 q3 2 5 0" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+      <path d="M52 54 Q85 44 116 62 V82 H52 Z" fill="#93c5fd" stroke="#1e293b" stroke-width="2"/>
+      <text x="86" y="30" font-size="14" font-weight="900" fill="#475569">Z z z</text>
+    </svg>`,
+    mudPuddle: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Playing in dirty puddle">
+      <ellipse cx="70" cy="88" rx="46" ry="10" fill="#a16207" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="70" cy="30" r="14" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="65" cy="28" r="1.8" fill="#1e293b"/>
+      <circle cx="75" cy="28" r="1.8" fill="#1e293b"/>
+      <circle cx="72" cy="35" r="2.2" fill="#78350f"/>
+      <rect x="57" y="44" width="26" height="24" rx="5" fill="#fca5a5" stroke="#1e293b" stroke-width="2"/>
+      <line x1="64" y1="68" x2="60" y2="86" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="76" y1="68" x2="80" y2="86" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="57" y1="50" x2="40" y2="42" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="83" y1="50" x2="100" y2="42" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Mud splashes -->
+      <circle cx="34" cy="70" r="3" fill="#78350f"/>
+      <circle cx="106" cy="72" r="3.5" fill="#78350f"/>
+      <circle cx="44" cy="56" r="2.5" fill="#78350f"/>
+      <circle cx="96" cy="58" r="2.5" fill="#78350f"/>
+    </svg>`,
+    exercise: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Doing exercise">
+      <!-- Kid 1 lifting weights -->
+      <circle cx="44" cy="28" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="35" y="39" width="18" height="26" rx="4" fill="#34d399" stroke="#1e293b" stroke-width="2"/>
+      <path d="M35 45 L24 38 L24 26 M53 45 L64 38 L64 26" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="22" width="12" height="5" rx="2" fill="#475569"/>
+      <rect x="58" y="22" width="12" height="5" rx="2" fill="#475569"/>
+      <line x1="40" y1="65" x2="36" y2="92" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="48" y1="65" x2="52" y2="92" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Kid 2 stretching -->
+      <circle cx="96" cy="30" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="87" y="41" width="18" height="24" rx="4" fill="#60a5fa" stroke="#1e293b" stroke-width="2"/>
+      <path d="M87 47 L76 22 M105 47 L118 62" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="92" y1="65" x2="86" y2="92" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="100" y1="65" x2="106" y2="92" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`,
+    doctor: `<svg viewBox="0 0 140 105" class="sci-svg-habit" aria-label="Doctor check-up">
+      <!-- Doctor -->
+      <circle cx="46" cy="28" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <path d="M32 42 c0-4 28-4 28 0 v46 h-28 z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <path d="M40 42 v14 c0 6 12 6 12 0 v-14" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+      <path d="M52 54 Q66 56 76 58" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+      <circle cx="78" cy="58" r="3.5" fill="#0284c7"/>
+      <!-- Child patient -->
+      <circle cx="94" cy="36" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="84" y="47" width="20" height="22" rx="4" fill="#f9a8d4" stroke="#1e293b" stroke-width="2"/>
+      <line x1="88" y1="69" x2="88" y2="88" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="100" y1="69" x2="100" y2="88" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="80" y1="70" x2="108" y2="70" stroke="#64748b" stroke-width="3"/>
+    </svg>`,
+
+    // Part 7: 4 Object illustrations
+    donut: `<svg viewBox="0 0 90 85" class="sci-svg-p7" aria-label="Donut">
+      <circle cx="45" cy="42" r="30" fill="#fde68a" stroke="#1e293b" stroke-width="2.3"/>
+      <path d="M18 36 c4-16 50-16 54 0 c-4 5-8-2-13 3 c-5 5-9-3-14 2 c-5 5-9-3-14 2 c-5 4-9-2-13-7 z" fill="#fbcfe8" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="45" cy="42" r="10" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="30" y="24" width="6" height="2.5" rx="1" transform="rotate(20 30 24)" fill="#ef4444"/>
+      <rect x="52" y="22" width="6" height="2.5" rx="1" transform="rotate(-25 52 22)" fill="#3b82f6"/>
+      <rect x="60" y="34" width="6" height="2.5" rx="1" transform="rotate(40 60 34)" fill="#22c55e"/>
+      <rect x="24" y="48" width="6" height="2.5" rx="1" transform="rotate(-15 24 48)" fill="#f59e0b"/>
+      <rect x="54" y="56" width="6" height="2.5" rx="1" transform="rotate(15 54 56)" fill="#a855f7"/>
+    </svg>`,
+    rectTable: `<svg viewBox="0 0 110 85" class="sci-svg-p7" aria-label="Wooden table">
+      <polygon points="12,30 68,18 98,28 42,42" fill="#fde68a" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="12,30 42,42 42,48 12,36" fill="#fcd34d" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="42,42 98,28 98,34 42,48" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/>
+      <line x1="18" y1="38" x2="18" y2="70" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="42" y1="48" x2="42" y2="78" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="92" y1="36" x2="92" y2="66" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="66" y1="42" x2="66" y2="62" stroke="#1e293b" stroke-width="2.6"/>
+    </svg>`,
+    pencil: `<svg viewBox="0 0 90 85" class="sci-svg-p7" aria-label="Pencil">
+      <g transform="rotate(42 45 42)">
+        <rect x="14" y="36" width="52" height="12" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+        <rect x="8" y="36" width="8" height="12" rx="2" fill="#f472b6" stroke="#1e293b" stroke-width="2"/>
+        <rect x="15" y="36" width="5" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+        <polygon points="66,36 82,42 66,48" fill="#fde68a" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="76,40 82,42 76,44" fill="#1e293b"/>
+      </g>
+    </svg>`,
+    lemonadeJar: `<svg viewBox="0 0 95 85" class="sci-svg-p7" aria-label="Lemonade jar">
+      <line x1="32" y1="12" x2="54" y2="70" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="64" cy="24" r="10" fill="#fef08a" stroke="#1e293b" stroke-width="1.8"/>
+      <rect x="28" y="28" width="38" height="48" rx="8" fill="#fef9c3" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="32" y="21" width="30" height="7" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+      <path d="M66 38 c12 0 12 24 0 24" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+      <circle cx="42" cy="54" r="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.4"/>
+      <rect x="49" y="42" width="9" height="9" rx="2" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>
+    </svg>`
+  };
+
   function renderSciencePaperA(container) {
     const p1 = [
       ["1. It is good to wash a cut with soap and water.", "True", "Rửa vết cắt bằng xà phòng và nước là việc tốt."],
@@ -522,40 +786,34 @@
       ["8. Your skin cannot heal itself.", "False", "⚠️ Câu bẫy từ 'cannot' — da có thể tự lành lại."]
     ];
     const p2 = [
-      ["🪑 table (cái bàn)", "solid"],
-      ["🚰 water (nước chảy từ vòi)", "liquid"],
-      ["♨️ steam (hơi nước từ ấm)", "gas"],
-      ["🍋🥤 lemonade / juice (nước trong ly)", "liquid"],
-      ["🧸 teddy bear (gấu bông)", "solid"]
+      { svg: SCI_SVG.table, ans: "solid" },
+      { svg: SCI_SVG.faucet, ans: "liquid" },
+      { svg: SCI_SVG.kettle, ans: "gas" },
+      { svg: SCI_SVG.glass, ans: "liquid" },
+      { svg: SCI_SVG.teddy, ans: "solid" }
     ];
     const p3 = [
-      ["😮✋ Touch your mouth, nose, or eyes with your hands", "4"],
-      ["🔍🦠 You get germs on your hands", "3"],
-      ["🤧 A sick person sneezes", "1"],
-      ["📱🦠 Germs land on something you touch", "2"]
+      { svg: SCI_SVG.touchFace, ans: "4" },
+      { svg: SCI_SVG.handGerms, ans: "3" },
+      { svg: SCI_SVG.sneeze, ans: "1" },
+      { svg: SCI_SVG.surfaces, ans: "2" }
     ];
     const p4 = [
-      ["1. Wear a ___ when you ride your bike. It will protect your head if you fall.", ["a. helmet", "b. life jacket"], "a. helmet"],
-      ["2. ___ means to stay on top of a liquid.", ["a. Sink", "b. Float"], "b. Float"],
-      ["3. A ___ is something that you do again and again.", ["a. habit", "b. healthy"], "a. habit"],
-      ["4. Oxygen is a ___ in the air.", ["a. gas", "b. solid"], "a. gas"],
-      ["5. ___ is anything that takes up space and has mass.", ["a. Weight", "b. Matter"], "b. Matter"],
-      ["6. ___ means to change from a liquid to a solid.", ["a. Melt", "b. Freeze"], "b. Freeze"],
-      ["7. Using a ___ on a cut helps it stay clean.", ["a. bandage", "b. sunscreen"], "a. bandage"]
-    ];
-    const p5 = [
-      ["🥤 1) You can ___ a plastic straw.", "bend"],
-      ["🥤 2) It changes ___.", "shape"],
-      ["🪵🔥 3) Wood can ___.", "burn"],
-      ["🪵🔥 4) It changes ___.", "color"]
+      ["1. Wear a _______________ when you ride your bike. It will protect your head if you fall.", ["a. helmet", "b. life jacket"], "a. helmet"],
+      ["2. _______________ means to stay on top of a liquid.", ["a. Sink", "b. Float"], "b. Float"],
+      ["3. A _______________ is something that you do again and again.", ["a. habit", "b. healthy"], "a. habit"],
+      ["4. Oxygen is a _______________ in the air.", ["a. gas", "b. solid"], "a. gas"],
+      ["5. _______________ is anything that takes up space and has mass.", ["a. Weight", "b. Matter"], "b. Matter"],
+      ["6. _______________ means to change from a liquid to a solid.", ["a. Melt", "b. Freeze"], "b. Freeze"],
+      ["7. Using a _______________ on a cut helps it stay clean.", ["a. bandage", "b. sunscreen"], "a. bandage"]
     ];
     const p6 = [
-      ["🧼✋", "Wash hands with clean water", true],
-      ["🍔🍟", "Eat too much fast food", false],
-      ["😴🌙", "Get enough sleep", true],
-      ["🥾💦", "Play in dirty puddles", false],
-      ["🏃‍♂️", "Do exercise", true],
-      ["🩺👨‍⚕️", "Go to the doctor", true]
+      { svg: SCI_SVG.washHands, lbl: "Wash hands", ok: true },
+      { svg: SCI_SVG.fastFood, lbl: "Too much fast food", ok: false },
+      { svg: SCI_SVG.sleepBed, lbl: "Sleep well", ok: true },
+      { svg: SCI_SVG.mudPuddle, lbl: "Play in mud", ok: false },
+      { svg: SCI_SVG.exercise, lbl: "Exercise", ok: true },
+      { svg: SCI_SVG.doctor, lbl: "Doctor check-up", ok: true }
     ];
     const p7 = [
       ["1. It is light, long, and thin.", "pencil"],
@@ -565,96 +823,193 @@
     ];
 
     container.innerHTML = `
-      <div class="paper-b-note" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;">📄 <strong>Đề gốc Science 2 (7 phần)</strong> — Khớp 100% tờ đề gốc <em>Review for Final Test 1 - Science 2 - 2026.pdf</em> để bé làm trực tiếp và tự chấm điểm!</div>
-
-      <div class="ws-section">
-        <h3>Part 1. Circle True or False.</h3>
-        <div class="ws-list">
-          ${p1.map(([q, ans, exp], i) => `
-            <div class="ws-card ws-row-choice" data-explain="${exp}">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`sca1_${i}`, ["True", "False"], ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+      <div class="paper-sheet sci-paper-sheet">
+        <div class="paper-exam-header">
+          <div class="paper-exam-title">Review for Final Test 1 – Science 2</div>
+          <div class="paper-exam-meta">
+            <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 2. Write solid, liquid, or gas.</h3>
-        <div class="ws-list">
-          ${p2.map(([item, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${i + 1}. ${item}</div>
-              ${choicePillsHtml(`sca2_${i}`, ["solid", "liquid", "gas"], ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART 1: EXACT 2-COLUMN TRUE / FALSE -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 1. Circle True or False.</h3>
+          <div class="paper-tf-list">
+            ${p1.map(([q, ans, exp], i) => {
+              const key = `sca1_${i}`;
+              const sel = practiceState.selections[key] || "";
+              return `
+                <div class="paper-tf-row ws-row-choice" data-explain="${exp}">
+                  <div class="paper-tf-q">${q}</div>
+                  <div class="paper-tf-right">
+                    <div class="touch-choices paper-circle-choices" data-choice-key="${key}" data-expected="${ans}">
+                      <button type="button" class="touch-pill paper-circle-opt ${sel === "True" ? "selected" : ""}" data-val="True">True</button>
+                      <span class="paper-slash">/</span>
+                      <button type="button" class="touch-pill paper-circle-opt ${sel === "False" ? "selected" : ""}" data-val="False">False</button>
+                    </div>
+                  </div>
+                  <div class="ws-feedback-line hidden paper-fb-full"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 3. Number the pictures (1–4) to show how germs can make you sick.</h3>
-        <div class="ws-grid">
-          ${p3.map(([label, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${label}</div>
-              ${choicePillsHtml(`sca3_${i}`, ["1", "2", "3", "4"], ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART 2: 5-COLUMN ROW OF DRAWINGS + UNDERLINE CHOICES -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 2. Write solid, liquid, or gas.</h3>
+          <div class="paper-p2-grid">
+            ${p2.map((item, i) => `
+              <div class="paper-p2-col ws-row-choice">
+                <div class="paper-p2-art">${item.svg}</div>
+                <div class="paper-underline-bar"></div>
+                ${choicePillsHtml(`sca2_${i}`, ["solid", "liquid", "gas"], item.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 4. Circle the letter of the correct answer.</h3>
-        <div class="ws-list">
-          ${p4.map(([q, opts, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`sca4_${i}`, opts, ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART 3: 4 NUMBERED SENTENCES + 4-COLUMN PICTURE BOXES WITH TOP-LEFT NUMBER BOX -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 3. Read and number the pictures (1–4) to show how you can get sick.</h3>
+          <ol class="paper-p3-steps">
+            <li>A sick person sneezes.</li>
+            <li>Germs land on something you touch.</li>
+            <li>You get germs on your hands.</li>
+            <li>You touch your mouth, nose, or eyes with your hands.</li>
+          </ol>
+          <div class="paper-p3-grid">
+            ${p3.map((item, i) => `
+              <div class="paper-p3-card ws-row-choice">
+                <div class="paper-p3-art-wrap">
+                  <div class="paper-num-badge" data-p3-badge="sca3_${i}">${practiceState.selections[`sca3_${i}`] || ""}</div>
+                  ${item.svg}
+                </div>
+                ${choicePillsHtml(`sca3_${i}`, ["1", "2", "3", "4"], item.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 5. Complete the sentences. (Word bank: shape, color, bend, burn)</h3>
-        <div class="ws-list">
-          ${p5.map(([q, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`sca5_${i}`, ["shape", "color", "bend", "burn"], ans)}
-              <div class="ws-feedback-line hidden"></div>
-            </div>
-          `).join("")}
+        <!-- PART 4: CIRCLE THE LETTER (a / b SIDE BY SIDE LIKE PDF) -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 4. Circle the letter of the correct answer.</h3>
+          <div class="paper-p4-list">
+            ${p4.map(([q, opts, ans], i) => {
+              const key = `sca4_${i}`;
+              const sel = practiceState.selections[key] || "";
+              return `
+                <div class="paper-p4-item ws-row-choice">
+                  <div class="paper-p4-q">${q}</div>
+                  <div class="touch-choices paper-ab-row" data-choice-key="${key}" data-expected="${ans}">
+                    ${opts.map((o) => `
+                      <button type="button" class="touch-pill paper-ab-opt ${sel === o ? "selected" : ""}" data-val="${o}">${o}</button>
+                    `).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
-      </div>
 
-      <div class="ws-section">
-        <h3>Part 6. Tick (✓) the pictures that show healthy habits. (Chạm để đánh dấu ✓)</h3>
-        <div class="tick-grid">
-          ${p6.map(([icon, lbl, ok], i) => tickCardHtml(`sca6_${i}`, icon, lbl, ok)).join("")}
-        </div>
-      </div>
-
-      <div class="ws-section">
-        <h3>Part 7. Choose the object described below. (🍩 donut, 🪑 table, ✏️ pencil, 🍋 lemonade)</h3>
-        <div class="ws-list">
-          ${p7.map(([q, ans], i) => `
-            <div class="ws-card ws-row-choice">
-              <div class="ws-q-text">${q}</div>
-              ${choicePillsHtml(`sca7_${i}`, ["donut", "table", "pencil", "lemonade"], ans)}
-              <div class="ws-feedback-line hidden"></div>
+        <!-- PART 5: CENTERED WORD BANK + 2 SIDE-BY-SIDE ILLUSTRATION & SENTENCE BOXES -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 5. Look at the pictures and complete the sentences.</h3>
+          <div class="paper-wordbank">
+            <span>shape</span><span>color</span><span>bend</span><span>burn</span>
+          </div>
+          <div class="paper-p5-grid">
+            <div class="paper-p5-pair">
+              <div class="paper-p5-art">${SCI_SVG.strawCup}</div>
+              <div class="paper-p5-box">
+                <div class="ws-row-choice paper-p5-q">
+                  <div>You can <strong>1)</strong> __________ a plastic straw.</div>
+                  ${choicePillsHtml("sca5_0", ["shape", "color", "bend", "burn"], "bend")}
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+                <div class="ws-row-choice paper-p5-q" style="margin-top:10px;">
+                  <div>It changes <strong>2)</strong> __________.</div>
+                  ${choicePillsHtml("sca5_1", ["shape", "color", "bend", "burn"], "shape")}
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              </div>
             </div>
-          `).join("")}
+
+            <div class="paper-p5-pair">
+              <div class="paper-p5-art">${SCI_SVG.fireWood}</div>
+              <div class="paper-p5-box">
+                <div class="ws-row-choice paper-p5-q">
+                  <div>Wood can <strong>3)</strong> __________.</div>
+                  ${choicePillsHtml("sca5_2", ["shape", "color", "bend", "burn"], "burn")}
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+                <div class="ws-row-choice paper-p5-q" style="margin-top:10px;">
+                  <div>It changes <strong>4)</strong> __________.</div>
+                  ${choicePillsHtml("sca5_3", ["shape", "color", "bend", "burn"], "color")}
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 6: 3x2 GRID OF FRAMED DRAWINGS WITH TOP-LEFT SQUARE TICK BOX -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 6. Tick (✓) the boxes of pictures that show healthy habits.</h3>
+          <div class="paper-p6-grid">
+            ${p6.map((item, i) => {
+              const key = `sca6_${i}`;
+              const ticked = Boolean(practiceState.ticks[key]);
+              return `
+                <button type="button" class="tick-card paper-p6-card ${ticked ? "is-ticked" : ""}" data-tick-key="${key}" data-should-tick="${item.ok ? "1" : "0"}" aria-label="${item.lbl}">
+                  <span class="tick-box paper-p6-box">${ticked ? "✓" : ""}</span>
+                  <div class="paper-p6-frame">${item.svg}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- PART 7: 4-COLUMN OBJECT STRIP + 4 DESCRIPTION LINES -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 7. Write the object described below.</h3>
+          <div class="paper-p7-strip">
+            <div class="paper-p7-obj"><strong>donut</strong>${SCI_SVG.donut}</div>
+            <div class="paper-p7-obj">${SCI_SVG.rectTable}<strong>table</strong></div>
+            <div class="paper-p7-obj"><strong>pencil</strong>${SCI_SVG.pencil}</div>
+            <div class="paper-p7-obj">${SCI_SVG.lemonadeJar}<strong>lemonade</strong></div>
+          </div>
+          <div class="paper-p7-list">
+            ${p7.map(([q, ans], i) => `
+              <div class="paper-p7-row ws-row-choice">
+                <div class="paper-p7-q">${q}</div>
+                <div class="paper-p7-ans">
+                  ${choicePillsHtml(`sca7_${i}`, ["donut", "table", "pencil", "lemonade"], ans)}
+                </div>
+                <div class="ws-feedback-line hidden paper-fb-full"></div>
+              </div>
+            `).join("")}
+          </div>
         </div>
       </div>
     `;
 
     bindChoicePills(container);
     bindTickCards(container);
+
+    // Sync Part 3 top-left number badge when user taps 1/2/3/4
+    container.querySelectorAll('.paper-p3-card .touch-pill').forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const group = pill.closest(".touch-choices");
+        const key = group ? group.dataset.choiceKey : "";
+        const badge = container.querySelector(`[data-p3-badge="${key}"]`);
+        if (badge) badge.textContent = pill.dataset.val;
+      });
+    });
   }
 
   // ==================== ORIGINAL PAPER A: SOCIAL STUDIES (6 PHẦN GIỐNG HỆT ĐỀ GỐC) ====================
@@ -3130,6 +3485,7 @@
       card.querySelector(".tick-box").textContent = "";
     });
     container.querySelectorAll(".ws-feedback-line").forEach((fb) => fb.classList.add("hidden"));
+    container.querySelectorAll("[data-p3-badge]").forEach((b) => (b.textContent = ""));
     document.getElementById("practiceResultBanner").classList.add("hidden");
   }
 
