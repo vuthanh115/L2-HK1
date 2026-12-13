@@ -9,6 +9,7 @@
     selections: {}, // { questionKey: selectedValue }
     ticks: {}, // { tickKey: boolean }
     listenRate: 0.85,
+    showVi: false,
     graded: false
   };
 
@@ -776,56 +777,62 @@
 
   function renderSciencePaperA(container) {
     const p1 = [
-      ["1. It is good to wash a cut with soap and water.", "True", "Rửa vết cắt bằng xà phòng và nước là việc tốt."],
-      ["2. Exercise is bad for your heart.", "False", "⚠️ Câu bẫy từ 'bad' — tập thể dục TỐT cho tim!"],
-      ["3. Eating well means eating different types of food.", "True", "Ăn uống tốt là ăn đa dạng nhiều loại thực phẩm."],
-      ["4. Germs can get inside your body and make you sick.", "True", "Vi trùng vào cơ thể có thể làm bé bị ốm."],
-      ["5. Iron can turn into rust.", "True", "Sắt có thể bị biến thành gỉ sắt (rust)."],
-      ["6. Air is a gas.", "True", "Không khí ở thể khí (gas)."],
-      ["7. Freeze means to heat a liquid until it becomes a gas.", "False", "⚠️ Câu bẫy! Freeze là làm lạnh từ lỏng sang rắn."],
-      ["8. Your skin cannot heal itself.", "False", "⚠️ Câu bẫy từ 'cannot' — da có thể tự lành lại."]
+      ["1. It is good to wash a cut with soap and water.", "True", "Rửa vết cắt bằng xà phòng và nước là việc tốt.", "1. Rửa vết cắt bằng xà phòng và nước là điều tốt."],
+      ["2. Exercise is bad for your heart.", "False", "⚠️ Câu bẫy từ 'bad' — tập thể dục TỐT cho tim!", "2. Tập thể dục có hại cho trái tim của bạn."],
+      ["3. Eating well means eating different types of food.", "True", "Ăn uống tốt là ăn đa dạng nhiều loại thực phẩm.", "3. Ăn uống lành mạnh nghĩa là ăn nhiều loại thực phẩm khác nhau."],
+      ["4. Germs can get inside your body and make you sick.", "True", "Vi trùng vào cơ thể có thể làm bé bị ốm.", "4. Vi trùng có thể vào trong cơ thể và làm bạn bị ốm."],
+      ["5. Iron can turn into rust.", "True", "Sắt có thể bị biến thành gỉ sắt (rust).", "5. Sắt có thể biến thành gỉ sắt."],
+      ["6. Air is a gas.", "True", "Không khí ở thể khí (gas).", "6. Không khí là một chất khí."],
+      ["7. Freeze means to heat a liquid until it becomes a gas.", "False", "⚠️ Câu bẫy! Freeze là làm lạnh từ lỏng sang rắn.", "7. Đông đặc nghĩa là đun nóng chất lỏng cho đến khi thành chất khí."],
+      ["8. Your skin cannot heal itself.", "False", "⚠️ Câu bẫy từ 'cannot' — da có thể tự lành lại.", "8. Làn da của bạn không thể tự lành lại."]
     ];
     const p2 = [
-      { svg: SCI_SVG.table, ans: "solid" },
-      { svg: SCI_SVG.faucet, ans: "liquid" },
-      { svg: SCI_SVG.kettle, ans: "gas" },
-      { svg: SCI_SVG.glass, ans: "liquid" },
-      { svg: SCI_SVG.teddy, ans: "solid" }
+      { svg: SCI_SVG.table, ans: "solid", vi: "cái bàn" },
+      { svg: SCI_SVG.faucet, ans: "liquid", vi: "nước chảy" },
+      { svg: SCI_SVG.kettle, ans: "gas", vi: "hơi nước" },
+      { svg: SCI_SVG.glass, ans: "liquid", vi: "nước chanh" },
+      { svg: SCI_SVG.teddy, ans: "solid", vi: "gấu bông" }
     ];
     const p3 = [
-      { svg: SCI_SVG.touchFace, ans: "4" },
-      { svg: SCI_SVG.handGerms, ans: "3" },
-      { svg: SCI_SVG.sneeze, ans: "1" },
-      { svg: SCI_SVG.surfaces, ans: "2" }
+      { svg: SCI_SVG.touchFace, ans: "4", vi: "Chạm tay lên mắt/mũi/miệng" },
+      { svg: SCI_SVG.handGerms, ans: "3", vi: "Vi trùng bám vào tay" },
+      { svg: SCI_SVG.sneeze, ans: "1", vi: "Người bị ốm hắt hơi" },
+      { svg: SCI_SVG.surfaces, ans: "2", vi: "Vi trùng bám lên đồ vật" }
     ];
     const p4 = [
-      ["1. Wear a _______________ when you ride your bike. It will protect your head if you fall.", ["a. helmet", "b. life jacket"], "a. helmet"],
-      ["2. _______________ means to stay on top of a liquid.", ["a. Sink", "b. Float"], "b. Float"],
-      ["3. A _______________ is something that you do again and again.", ["a. habit", "b. healthy"], "a. habit"],
-      ["4. Oxygen is a _______________ in the air.", ["a. gas", "b. solid"], "a. gas"],
-      ["5. _______________ is anything that takes up space and has mass.", ["a. Weight", "b. Matter"], "b. Matter"],
-      ["6. _______________ means to change from a liquid to a solid.", ["a. Melt", "b. Freeze"], "b. Freeze"],
-      ["7. Using a _______________ on a cut helps it stay clean.", ["a. bandage", "b. sunscreen"], "a. bandage"]
+      ["1. Wear a _______________ when you ride your bike. It will protect your head if you fall.", ["a. helmet", "b. life jacket"], "a. helmet", "1. Đội ___ khi đi xe đạp để bảo vệ đầu nếu bị ngã. (a. mũ bảo hiểm | b. áo phao)"],
+      ["2. _______________ means to stay on top of a liquid.", ["a. Sink", "b. Float"], "b. Float", "2. ___ nghĩa là ở trên mặt chất lỏng. (a. Chìm | b. Nổi)"],
+      ["3. A _______________ is something that you do again and again.", ["a. habit", "b. healthy"], "a. habit", "3. ___ là việc bạn làm lặp đi lặp lại. (a. thói quen | b. khỏe mạnh)"],
+      ["4. Oxygen is a _______________ in the air.", ["a. gas", "b. solid"], "a. gas", "4. Ô-xy là một ___ trong không khí. (a. chất khí | b. chất rắn)"],
+      ["5. _______________ is anything that takes up space and has mass.", ["a. Weight", "b. Matter"], "b. Matter", "5. ___ là bất cứ thứ gì chiếm không gian và có khối lượng. (a. Cân nặng | b. Vật chất)"],
+      ["6. _______________ means to change from a liquid to a solid.", ["a. Melt", "b. Freeze"], "b. Freeze", "6. ___ nghĩa là chuyển từ chất lỏng sang chất rắn. (a. Tan chảy | b. Đông đặc)"],
+      ["7. Using a _______________ on a cut helps it stay clean.", ["a. bandage", "b. sunscreen"], "a. bandage", "7. Dán ___ lên vết cắt giúp vết cắt sạch sẽ. (a. băng cá nhân | b. kem chống nắng)"]
     ];
     const p6 = [
-      { svg: SCI_SVG.washHands, lbl: "Wash hands", ok: true },
-      { svg: SCI_SVG.fastFood, lbl: "Too much fast food", ok: false },
-      { svg: SCI_SVG.sleepBed, lbl: "Sleep well", ok: true },
-      { svg: SCI_SVG.mudPuddle, lbl: "Play in mud", ok: false },
-      { svg: SCI_SVG.exercise, lbl: "Exercise", ok: true },
-      { svg: SCI_SVG.doctor, lbl: "Doctor check-up", ok: true }
+      { svg: SCI_SVG.washHands, lbl: "Wash hands", vi: "Rửa tay sạch sẽ", ok: true },
+      { svg: SCI_SVG.fastFood, lbl: "Too much fast food", vi: "Ăn quá nhiều đồ ăn nhanh", ok: false },
+      { svg: SCI_SVG.sleepBed, lbl: "Sleep well", vi: "Ngủ đủ giấc", ok: true },
+      { svg: SCI_SVG.mudPuddle, lbl: "Play in mud", vi: "Nghịch vũng nước bẩn", ok: false },
+      { svg: SCI_SVG.exercise, lbl: "Exercise", vi: "Tập thể dục", ok: true },
+      { svg: SCI_SVG.doctor, lbl: "Doctor check-up", vi: "Khám bác sĩ", ok: true }
     ];
     const p7 = [
-      ["1. It is light, long, and thin.", "pencil"],
-      ["2. It is big, heavy, and hard.", "table"],
-      ["3. It is round and soft.", "donut"],
-      ["4. It is liquid and cold.", "lemonade"]
+      ["1. It is light, long, and thin.", "pencil", "1. Nó nhẹ, dài và mỏng."],
+      ["2. It is big, heavy, and hard.", "table", "2. Nó to, nặng và cứng."],
+      ["3. It is round and soft.", "donut", "3. Nó tròn và mềm."],
+      ["4. It is liquid and cold.", "lemonade", "4. Nó ở thể lỏng và lạnh."]
     ];
 
     container.innerHTML = `
-      <div class="paper-sheet sci-paper-sheet">
+      <div class="paper-sheet sci-paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="sciPaperSheet">
         <div class="paper-exam-header">
-          <div class="paper-exam-title">Review for Final Test 1 – Science 2</div>
+          <div class="paper-header-top">
+            <div class="paper-exam-title">Review for Final Test 1 – Science 2</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Khoa học 2</div>
           <div class="paper-exam-meta">
             <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
             <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
@@ -834,14 +841,14 @@
 
         <!-- PART 1: EXACT 2-COLUMN TRUE / FALSE -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 1. Circle True or False.</h3>
+          <h3 class="paper-part-title">Part 1. Circle True or False.<span class="vi-sub">Phần 1. Khoanh Đúng (True) hoặc Sai (False).</span></h3>
           <div class="paper-tf-list">
-            ${p1.map(([q, ans, exp], i) => {
+            ${p1.map(([q, ans, exp, vi], i) => {
               const key = `sca1_${i}`;
               const sel = practiceState.selections[key] || "";
               return `
                 <div class="paper-tf-row ws-row-choice" data-explain="${exp}">
-                  <div class="paper-tf-q">${q}</div>
+                  <div class="paper-tf-q">${q}<span class="vi-sub">${vi}</span></div>
                   <div class="paper-tf-right">
                     <div class="touch-choices paper-circle-choices" data-choice-key="${key}" data-expected="${ans}">
                       <button type="button" class="touch-pill paper-circle-opt ${sel === "True" ? "selected" : ""}" data-val="True">True</button>
@@ -858,11 +865,12 @@
 
         <!-- PART 2: 5-COLUMN ROW OF DRAWINGS + UNDERLINE CHOICES -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 2. Write solid, liquid, or gas.</h3>
+          <h3 class="paper-part-title">Part 2. Write solid, liquid, or gas.<span class="vi-sub">Phần 2. Chọn chất rắn (solid), chất lỏng (liquid) hay chất khí (gas).</span></h3>
           <div class="paper-p2-grid">
             ${p2.map((item, i) => `
               <div class="paper-p2-col ws-row-choice">
                 <div class="paper-p2-art">${item.svg}</div>
+                <span class="vi-sub" style="text-align:center;">${item.vi}</span>
                 <div class="paper-underline-bar"></div>
                 ${choicePillsHtml(`sca2_${i}`, ["solid", "liquid", "gas"], item.ans)}
                 <div class="ws-feedback-line hidden"></div>
@@ -873,12 +881,12 @@
 
         <!-- PART 3: 4 NUMBERED SENTENCES + 4-COLUMN PICTURE BOXES WITH TOP-LEFT NUMBER BOX -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 3. Read and number the pictures (1–4) to show how you can get sick.</h3>
+          <h3 class="paper-part-title">Part 3. Read and number the pictures (1–4) to show how you can get sick.<span class="vi-sub">Phần 3. Đọc và đánh số (1–4) vào tranh theo thứ tự quá trình bị ốm.</span></h3>
           <ol class="paper-p3-steps">
-            <li>A sick person sneezes.</li>
-            <li>Germs land on something you touch.</li>
-            <li>You get germs on your hands.</li>
-            <li>You touch your mouth, nose, or eyes with your hands.</li>
+            <li>A sick person sneezes.<span class="vi-sub">Người bị ốm hắt hơi.</span></li>
+            <li>Germs land on something you touch.<span class="vi-sub">Vi trùng bám lên đồ vật bạn chạm vào.</span></li>
+            <li>You get germs on your hands.<span class="vi-sub">Vi trùng dính vào tay bạn.</span></li>
+            <li>You touch your mouth, nose, or eyes with your hands.<span class="vi-sub">Bạn dùng tay chạm lên miệng, mũi hoặc mắt.</span></li>
           </ol>
           <div class="paper-p3-grid">
             ${p3.map((item, i) => `
@@ -887,6 +895,7 @@
                   <div class="paper-num-badge" data-p3-badge="sca3_${i}">${practiceState.selections[`sca3_${i}`] || ""}</div>
                   ${item.svg}
                 </div>
+                <span class="vi-sub" style="text-align:center;">${item.vi}</span>
                 ${choicePillsHtml(`sca3_${i}`, ["1", "2", "3", "4"], item.ans)}
                 <div class="ws-feedback-line hidden"></div>
               </div>
@@ -896,14 +905,14 @@
 
         <!-- PART 4: CIRCLE THE LETTER (a / b SIDE BY SIDE LIKE PDF) -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 4. Circle the letter of the correct answer.</h3>
+          <h3 class="paper-part-title">Part 4. Circle the letter of the correct answer.<span class="vi-sub">Phần 4. Khoanh chữ cái trước đáp án đúng.</span></h3>
           <div class="paper-p4-list">
-            ${p4.map(([q, opts, ans], i) => {
+            ${p4.map(([q, opts, ans, vi], i) => {
               const key = `sca4_${i}`;
               const sel = practiceState.selections[key] || "";
               return `
                 <div class="paper-p4-item ws-row-choice">
-                  <div class="paper-p4-q">${q}</div>
+                  <div class="paper-p4-q">${q}<span class="vi-sub">${vi}</span></div>
                   <div class="touch-choices paper-ab-row" data-choice-key="${key}" data-expected="${ans}">
                     ${opts.map((o) => `
                       <button type="button" class="touch-pill paper-ab-opt ${sel === o ? "selected" : ""}" data-val="${o}">${o}</button>
@@ -918,21 +927,24 @@
 
         <!-- PART 5: CENTERED WORD BANK + 2 SIDE-BY-SIDE ILLUSTRATION & SENTENCE BOXES -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 5. Look at the pictures and complete the sentences.</h3>
+          <h3 class="paper-part-title">Part 5. Look at the pictures and complete the sentences.<span class="vi-sub">Phần 5. Nhìn tranh và điền từ thích hợp vào câu.</span></h3>
           <div class="paper-wordbank">
-            <span>shape</span><span>color</span><span>bend</span><span>burn</span>
+            <span>shape<em class="vi-sub">hình dạng</em></span>
+            <span>color<em class="vi-sub">màu sắc</em></span>
+            <span>bend<em class="vi-sub">bẻ cong</em></span>
+            <span>burn<em class="vi-sub">cháy</em></span>
           </div>
           <div class="paper-p5-grid">
             <div class="paper-p5-pair">
               <div class="paper-p5-art">${SCI_SVG.strawCup}</div>
               <div class="paper-p5-box">
                 <div class="ws-row-choice paper-p5-q">
-                  <div>You can <strong>1)</strong> __________ a plastic straw.</div>
+                  <div>You can <strong>1)</strong> __________ a plastic straw.<span class="vi-sub">Bạn có thể (1) ___ một chiếc ống hút nhựa.</span></div>
                   ${choicePillsHtml("sca5_0", ["shape", "color", "bend", "burn"], "bend")}
                   <div class="ws-feedback-line hidden"></div>
                 </div>
                 <div class="ws-row-choice paper-p5-q" style="margin-top:10px;">
-                  <div>It changes <strong>2)</strong> __________.</div>
+                  <div>It changes <strong>2)</strong> __________.<span class="vi-sub">Nó thay đổi (2) ___.</span></div>
                   ${choicePillsHtml("sca5_1", ["shape", "color", "bend", "burn"], "shape")}
                   <div class="ws-feedback-line hidden"></div>
                 </div>
@@ -943,12 +955,12 @@
               <div class="paper-p5-art">${SCI_SVG.fireWood}</div>
               <div class="paper-p5-box">
                 <div class="ws-row-choice paper-p5-q">
-                  <div>Wood can <strong>3)</strong> __________.</div>
+                  <div>Wood can <strong>3)</strong> __________.<span class="vi-sub">Gỗ có thể (3) ___.</span></div>
                   ${choicePillsHtml("sca5_2", ["shape", "color", "bend", "burn"], "burn")}
                   <div class="ws-feedback-line hidden"></div>
                 </div>
                 <div class="ws-row-choice paper-p5-q" style="margin-top:10px;">
-                  <div>It changes <strong>4)</strong> __________.</div>
+                  <div>It changes <strong>4)</strong> __________.<span class="vi-sub">Nó thay đổi (4) ___.</span></div>
                   ${choicePillsHtml("sca5_3", ["shape", "color", "bend", "burn"], "color")}
                   <div class="ws-feedback-line hidden"></div>
                 </div>
@@ -959,7 +971,7 @@
 
         <!-- PART 6: 3x2 GRID OF FRAMED DRAWINGS WITH TOP-LEFT SQUARE TICK BOX -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 6. Tick (✓) the boxes of pictures that show healthy habits.</h3>
+          <h3 class="paper-part-title">Part 6. Tick (✓) the boxes of pictures that show healthy habits.<span class="vi-sub">Phần 6. Đánh dấu (✓) vào ô các bức tranh thể hiện thói quen tốt cho sức khỏe.</span></h3>
           <div class="paper-p6-grid">
             ${p6.map((item, i) => {
               const key = `sca6_${i}`;
@@ -967,7 +979,10 @@
               return `
                 <button type="button" class="tick-card paper-p6-card ${ticked ? "is-ticked" : ""}" data-tick-key="${key}" data-should-tick="${item.ok ? "1" : "0"}" aria-label="${item.lbl}">
                   <span class="tick-box paper-p6-box">${ticked ? "✓" : ""}</span>
-                  <div class="paper-p6-frame">${item.svg}</div>
+                  <div class="paper-p6-frame">
+                    ${item.svg}
+                    <span class="vi-sub" style="text-align:center;margin-top:4px;">${item.vi}</span>
+                  </div>
                 </button>
               `;
             }).join("")}
@@ -976,17 +991,17 @@
 
         <!-- PART 7: 4-COLUMN OBJECT STRIP + 4 DESCRIPTION LINES -->
         <div class="paper-part">
-          <h3 class="paper-part-title">Part 7. Write the object described below.</h3>
+          <h3 class="paper-part-title">Part 7. Write the object described below.<span class="vi-sub">Phần 7. Chọn đồ vật đúng với mô tả bên dưới.</span></h3>
           <div class="paper-p7-strip">
-            <div class="paper-p7-obj"><strong>donut</strong>${SCI_SVG.donut}</div>
-            <div class="paper-p7-obj">${SCI_SVG.rectTable}<strong>table</strong></div>
-            <div class="paper-p7-obj"><strong>pencil</strong>${SCI_SVG.pencil}</div>
-            <div class="paper-p7-obj">${SCI_SVG.lemonadeJar}<strong>lemonade</strong></div>
+            <div class="paper-p7-obj"><div><strong>donut</strong><span class="vi-sub">bánh donut</span></div>${SCI_SVG.donut}</div>
+            <div class="paper-p7-obj">${SCI_SVG.rectTable}<div><strong>table</strong><span class="vi-sub">cái bàn</span></div></div>
+            <div class="paper-p7-obj"><div><strong>pencil</strong><span class="vi-sub">bút chì</span></div>${SCI_SVG.pencil}</div>
+            <div class="paper-p7-obj">${SCI_SVG.lemonadeJar}<div><strong>lemonade</strong><span class="vi-sub">nước chanh</span></div></div>
           </div>
           <div class="paper-p7-list">
-            ${p7.map(([q, ans], i) => `
+            ${p7.map(([q, ans, vi], i) => `
               <div class="paper-p7-row ws-row-choice">
-                <div class="paper-p7-q">${q}</div>
+                <div class="paper-p7-q">${q}<span class="vi-sub">${vi}</span></div>
                 <div class="paper-p7-ans">
                   ${choicePillsHtml(`sca7_${i}`, ["donut", "table", "pencil", "lemonade"], ans)}
                 </div>
@@ -1000,6 +1015,18 @@
 
     bindChoicePills(container);
     bindTickCards(container);
+
+    // Bind EN/VN translation toggle button (instant CSS toggle, preserves all answers)
+    const viBtn = container.querySelector("#togglePaperViBtn");
+    const sheetEl = container.querySelector("#sciPaperSheet");
+    if (viBtn && sheetEl) {
+      viBtn.addEventListener("click", () => {
+        practiceState.showVi = !practiceState.showVi;
+        sheetEl.classList.toggle("show-vi", practiceState.showVi);
+        viBtn.classList.toggle("is-on", practiceState.showVi);
+        viBtn.textContent = practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN";
+      });
+    }
 
     // Sync Part 3 top-left number badge when user taps 1/2/3/4
     container.querySelectorAll('.paper-p3-card .touch-pill').forEach((pill) => {
