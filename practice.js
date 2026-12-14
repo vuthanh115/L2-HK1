@@ -1851,6 +1851,341 @@
     }
   }
 
+  // ==================== PAPER A: ĐỀ GỐC GRAMMAR (8 PHẦN I–VIII — ĐÚNG CẤU TRÚC PDF + DỊCH EN/VN) ====================
+  function renderGrammarPaperA(container) {
+    const p1 = [
+      { pre: "1. My parents", post: "the car every week. (wash)", ans: "wash", vi: "1. Bố mẹ tôi rửa xe mỗi tuần." },
+      { pre: "2. My brother and I", post: "the news on TV. (watch)", ans: "watch", vi: "2. Anh trai tôi và tôi xem tin tức trên TV." },
+      { pre: "3. Mom and I", post: "cookies. (not make)", ans: "don't make|do not make", vi: "3. Mẹ và tôi không làm bánh quy." },
+      { pre: "4. Miguel and Pablo", post: "lunch together. (not eat)", ans: "don't eat|do not eat", vi: "4. Miguel và Pablo không ăn trưa cùng nhau." },
+      { pre: "5. They", post: "dance lessons on Tuesdays. (not take)", ans: "don't take|do not take", vi: "5. Họ không học nhảy vào các ngày thứ Ba." },
+      { pre: "6. We", post: "football on Saturdays. (play)", ans: "play", vi: "6. Chúng tôi chơi bóng đá vào các ngày thứ Bảy." }
+    ];
+
+    const p2 = [
+      { id: "ga2_0", q: "1. <u><em>Maria, Gina, and I</em></u> like candy.", opts: ["She", "We"], ans: "We", vi: "1. Maria, Gina và tôi thích kẹo. (Chủ ngữ có 'and I' → We)" },
+      { id: "ga2_1", q: "2. The pizza is for <u><em>me and my sister</em></u>.", opts: ["us", "you"], ans: "us", vi: "2. Chiếc bánh pizza dành cho tôi và em gái tôi. (Sau 'for' → us)" },
+      { id: "ga2_2", q: "3. <u><em>Carlos</em></u> doesn't like vegetables.", opts: ["He", "They"], ans: "He", vi: "3. Carlos không thích rau củ. (Carlos là con trai → He)" },
+      { id: "ga2_3", q: "4. Carlos' grandparents visit <u><em>Carlos</em></u>.", opts: ["him", "them"], ans: "him", vi: "4. Ông bà của Carlos đến thăm Carlos. (Sau động từ → him)" },
+      { id: "ga2_4", q: "5. The cat likes <u><em>the food</em></u>.", opts: ["it", "her"], ans: "it", vi: "5. Con mèo thích thức ăn. (Đồ vật → it)" },
+      { id: "ga2_5", q: "6. I don't see <u><em>the children</em></u>.", opts: ["us", "them"], ans: "them", vi: "6. Tôi không thấy bọn trẻ. (Số nhiều sau động từ → them)" },
+      { id: "ga2_6", q: "7. <u><em>Lorena</em></u> visits her grandparents on weekends.", opts: ["She", "I"], ans: "She", vi: "7. Lorena thăm ông bà vào cuối tuần. (Con gái → She)" },
+      { id: "ga2_7", q: "8. <u><em>Jim and Maria</em></u> draw pictures.", opts: ["They", "We"], ans: "They", vi: "8. Jim và Maria vẽ tranh. (2 người → They)" }
+    ];
+
+    const p3 = [
+      { pre: "1. (V) Sandra", post: "TV. (watch)", ans: "will watch", vi: "1. (Khẳng định) Sandra sẽ xem TV." },
+      { pre: "2. (X) I", post: "you at the party. (see)", ans: "won't see|will not see", vi: "2. (Phủ định) Tôi sẽ không gặp bạn ở bữa tiệc." },
+      { pre: "3. (V) The cat", post: "the house. (leave)", ans: "will leave", vi: "3. (Khẳng định) Con mèo sẽ rời khỏi nhà." },
+      { pre: "4. (X) My family", post: "at the festival. (be)", ans: "won't be|will not be", vi: "4. (Phủ định) Gia đình tôi sẽ không có mặt ở lễ hội." }
+    ];
+
+    const p4 = [
+      { q: "1. They will study tonight.", ans: "they won't study tonight|they won't study tonight.|they will not study tonight|they will not study tonight.", vi: "1. Đổi 'will' thành 'won't' (hoặc 'will not'): Họ sẽ không học bài tối nay." },
+      { q: "2. I will pass the test.", ans: "i won't pass the test|i won't pass the test.|i will not pass the test|i will not pass the test.", vi: "2. Đổi 'will' thành 'won't' (hoặc 'will not'): Tôi sẽ không đỗ bài kiểm tra." },
+      { q: "3. You will see me later today.", ans: "you won't see me later today|you won't see me later today.|you will not see me later today|you will not see me later today.", vi: "3. Đổi 'will' thành 'won't' (hoặc 'will not'): Bạn sẽ không gặp tôi cuối ngày hôm nay." }
+    ];
+
+    const p5 = [
+      { pre: "1. The old woman has six", post: ". (cat)", ans: "cats", vi: "1. Bà lão có 6 con mèo. (thêm -s)" },
+      { pre: "2. There are two", post: "in my town. (beach)", ans: "beaches", vi: "2. Có 2 bãi biển ở thị trấn tôi. (tận cùng -ch thêm -es)" },
+      { pre: "3. Our three", post: "are good friends. (family)", ans: "families", vi: "3. 3 gia đình chúng tôi là bạn tốt. (đổi y → ies)" },
+      { pre: "4. She loves red", post: ". (balloon)", ans: "balloons", vi: "4. Cô ấy thích những quả bóng bay màu đỏ. (thêm -s)" },
+      { pre: "5. I have", post: "for everyone! (apple)", ans: "apples", vi: "5. Tôi có táo cho mọi người! (thêm -s)" },
+      { pre: "6. Where are the two", post: "? (box)", ans: "boxes", vi: "6. 2 cái hộp ở đâu? (tận cùng -x thêm -es)" },
+      { pre: "7. We like to climb", post: ". (tree)", ans: "trees", vi: "7. Chúng tôi thích trèo cây. (thêm -s)" },
+      { pre: "8. There are beautiful rose", post: "in the garden. (bush)", ans: "bushes", vi: "8. Có những bụi hoa hồng đẹp trong vườn. (tận cùng -sh thêm -es)" }
+    ];
+
+    const p6 = [
+      { id: "ga6_0", q: "1. We ate ___ birthday cake.", opts: ["a. an", "b. a", "c. many"], ans: "b. a", vi: "1. Chúng tôi đã ăn một chiếc bánh sinh nhật. ('birthday' bắt đầu phụ âm → a)" },
+      { id: "ga6_1", q: "2. Many ___ are at the park.", opts: ["a. dogs", "b. dog", "c. doges"], ans: "a. dogs", vi: "2. Nhiều chú chó đang ở công viên. (Sau 'Many' dùng số nhiều)" },
+      { id: "ga6_2", q: "3. Do you want ___ apple?", opts: ["a. a", "b. some", "c. an"], ans: "c. an", vi: "3. Bạn có muốn một quả táo không? ('apple' bắt đầu nguyên âm a → an)" },
+      { id: "ga6_3", q: "4. I am going to a ___.", opts: ["a. party", "b. parties", "c. partys"], ans: "a. party", vi: "4. Tôi sắp đi dự một bữa tiệc. (Sau 'a' dùng danh từ số ít)" },
+      { id: "ga6_4", q: "5. Is there ___ park near here?", opts: ["a. a", "b. two", "c. an"], ans: "a. a", vi: "5. Có công viên nào gần đây không? ('Is there' số ít + 'park' phụ âm → a)" },
+      { id: "ga6_5", q: "6. He has ___ egg.", opts: ["a. some", "b. a", "c. an"], ans: "c. an", vi: "6. Cậu ấy có một quả trứng. ('egg' bắt đầu nguyên âm e → an)" },
+      { id: "ga6_6", q: "7. The ___ are beautiful.", opts: ["a. beaches", "b. beach", "c. beachs"], ans: "a. beaches", vi: "7. Những bãi biển thật đẹp. ('are' số nhiều → beaches)" },
+      { id: "ga6_7", q: "8. Two ___ live here.", opts: ["a. familyies", "b. families", "c. familys"], ans: "b. families", vi: "8. Hai gia đình sống ở đây. (family → families)" }
+    ];
+
+    const p7 = [
+      { id: "ga7_0", q: "1. Joel and Katia ___ talking.", ans: "are", vi: "1. Joel và Katia đang nói chuyện. (2 người → are)" },
+      { id: "ga7_1", q: "2. I ___ listening to my teacher.", ans: "am", vi: "2. Tôi đang nghe cô giáo giảng bài. (I → am)" },
+      { id: "ga7_2", q: "3. They ___ standing.", ans: "are", vi: "3. Họ đang đứng. (They → are)" },
+      { id: "ga7_3", q: "4. Lan ___ getting the books.", ans: "is", vi: "4. Lan đang lấy những quyển sách. (1 người → is)" }
+    ];
+
+    const p8 = [
+      { pre: "1. We", post: "English. (study)", ans: "are studying|'re studying", vi: "1. Chúng tôi đang học tiếng Anh. (We → are studying)" },
+      { pre: "2. I", post: "a picture. (not take)", ans: "am not taking|'m not taking", vi: "2. Tôi đang không chụp ảnh. (take bỏ e → taking)" },
+      { pre: "3. My mother", post: "apples. (chop)", ans: "is chopping|'s chopping", vi: "3. Mẹ tôi đang thái táo. (chop gấp đôi p → chopping)" },
+      { pre: "4. The students", post: ". (not listen)", ans: "are not listening|aren't listening", vi: "4. Các bạn học sinh đang không lắng nghe." }
+    ];
+
+    container.innerHTML = `
+      <div class="paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="gramPaperSheet">
+        <div class="paper-exam-header">
+          <div class="paper-header-top">
+            <div class="paper-exam-title">GRAMMAR 2 – REVIEW FOR FINAL TERM TEST 1</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Ngữ pháp 2 (Đúng 100% cấu trúc 8 phần I–VIII đề gốc)</div>
+          <div class="paper-exam-meta">
+            <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
+          </div>
+        </div>
+
+        <!-- PART I -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">I. Write the correct form of the verb in Simple Present.<span class="vi-sub">Phần I. Chia động từ đúng ở thì Hiện tại đơn (Chủ ngữ số nhiều giữ nguyên V; phủ định dùng don't + V).</span></h3>
+          <div class="ws-hint"><strong>Examples:</strong> 1. You <u><em>live</em></u> in an apartment. (live) &nbsp;|&nbsp; 2. We <u><em>don't study</em></u> on Friday nights. (not study)</div>
+          <div class="ws-list">
+            ${p1.map((x) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="flex-wrap:wrap;">
+                  <span>${x.pre}</span>
+                  <input class="ipad-text-input" type="text" data-expected-text="${x.ans}" placeholder="Nhập động từ..." autocomplete="off" autocapitalize="off" />
+                  <span>${x.post}</span>
+                </div>
+                <span class="vi-sub">${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART II -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">II. Circle the correct words to replace the underlined words.<span class="vi-sub">Phần II. Chọn đại từ đúng thay cho cụm từ gạch chân.</span></h3>
+          <div class="ws-hint"><strong>Examples:</strong> <u><em>The horses</em></u> are beautiful. (<strong>They</strong> / It) &nbsp;|&nbsp; My pet birds like <u><em>nuts</em></u>. (<strong>them</strong> / it)</div>
+          <div class="ws-grid">
+            ${p2.map((x) => {
+              const sel = practiceState.selections[x.id] || "";
+              return `
+                <div class="ws-card ws-row-choice">
+                  <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                  <div class="touch-choices paper-circle-choices" data-choice-key="${x.id}" data-expected="${x.ans}">
+                    ${x.opts.map((o, idx) => `${idx > 0 ? '<span class="paper-slash">/</span>' : ""}<button type="button" class="touch-pill paper-circle-opt ${sel === o ? "selected" : ""}" data-val="${o}">${o}</button>`).join("")}
+                  </div>
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- PART III -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">III. Complete the sentences with the correct form of the verb in (). Use Simple Future.<span class="vi-sub">Phần III. Chia động từ thì Tương lai đơn: (V) will + V • (X) won't / will not + V.</span></h3>
+          <div class="ws-hint"><strong>Examples:</strong> 1. (V) He <u><em>will go</em></u> to school tomorrow. (go) &nbsp;|&nbsp; 2. (X) They <u><em>won't stay</em></u> home this weekend. (stay)</div>
+          <div class="ws-list">
+            ${p3.map((x) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="flex-wrap:wrap;">
+                  <span>${x.pre}</span>
+                  <input class="ipad-text-input" type="text" data-expected-text="${x.ans}" placeholder="will / won't..." autocomplete="off" autocapitalize="off" />
+                  <span>${x.post}</span>
+                </div>
+                <span class="vi-sub">${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART IV -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">IV. Make negative statements with the sentences.<span class="vi-sub">Phần IV. Viết lại câu ở dạng phủ định (đổi will → won't hoặc will not).</span></h3>
+          <div class="ws-hint"><strong>Example:</strong> We will eat sandwiches at the beach. → <u><em>We will not / won't eat sandwiches at the beach.</em></u></div>
+          <div class="ws-list">
+            ${p4.map((x) => `
+              <div class="ws-card">
+                <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                <input class="ipad-text-input" style="width:100%;max-width:480px;" type="text" data-expected-text="${x.ans}" placeholder="Viết lại câu phủ định..." autocomplete="off" autocapitalize="off" />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART V -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">V. Complete the sentences with the plural of the noun in parentheses.<span class="vi-sub">Phần V. Viết dạng số nhiều của danh từ trong ngoặc (thêm -s, -es hoặc đổi y → -ies).</span></h3>
+          <div class="ws-hint"><strong>Example:</strong> We went to three birthday <u><em>parties</em></u>! (party)</div>
+          <div class="ws-grid">
+            ${p5.map((x) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="flex-wrap:wrap;">
+                  <span>${x.pre}</span>
+                  <input class="ipad-text-input" style="width:130px;" type="text" data-expected-text="${x.ans}" placeholder="Số nhiều..." autocomplete="off" autocapitalize="off" />
+                  <span>${x.post}</span>
+                </div>
+                <span class="vi-sub">${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART VI -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">VI. Circle the correct answers.<span class="vi-sub">Phần VI. Chọn đáp án đúng (a / an / danh từ số ít, số nhiều).</span></h3>
+          <div class="ws-hint"><strong>Example:</strong> I have five ___. → <strong>a. presents</strong> &nbsp; b. present &nbsp; c. presentes</div>
+          <div class="ws-grid">
+            ${p6.map((x) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                ${choicePillsHtml(x.id, x.opts, x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART VII -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">VII. Complete the sentences with <em>am</em>, <em>is</em> or <em>are</em>.<span class="vi-sub">Phần VII. Điền am, is hoặc are vào chỗ trống.</span></h3>
+          <div class="ws-hint"><strong>Example:</strong> Omar <u><em>is</em></u> writing.</div>
+          <div class="ws-grid">
+            ${p7.map((x) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                ${choicePillsHtml(x.id, ["am", "is", "are"], x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART VIII -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">VIII. Complete the sentences with the present progressive form of the verbs in parentheses ().<span class="vi-sub">Phần VIII. Chia động từ thì Hiện tại tiếp diễn (am / is / are (+ not) + V-ing).</span></h3>
+          <div class="ws-hint"><strong>Examples:</strong> 1. The teacher <u><em>is talking</em></u>. (talk) &nbsp;|&nbsp; 2. My sister <u><em>is not sleeping / isn't sleeping</em></u>. (not sleep)</div>
+          <div class="ws-list">
+            ${p8.map((x) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="flex-wrap:wrap;">
+                  <span>${x.pre}</span>
+                  <input class="ipad-text-input" style="width:190px;" type="text" data-expected-text="${x.ans}" placeholder="am/is/are + V-ing..." autocomplete="off" autocapitalize="off" />
+                  <span>${x.post}</span>
+                </div>
+                <span class="vi-sub">${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const viBtn = container.querySelector("#togglePaperViBtn");
+    const sheetEl = container.querySelector("#gramPaperSheet");
+    if (viBtn && sheetEl) {
+      viBtn.addEventListener("click", () => {
+        practiceState.showVi = !practiceState.showVi;
+        sheetEl.classList.toggle("show-vi", practiceState.showVi);
+        viBtn.classList.toggle("is-on", practiceState.showVi);
+        viBtn.textContent = practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN";
+      });
+    }
+
+    bindChoicePills(container);
+  }
+
+  // ==================== PAPER B: ĐỀ THI THỬ GRAMMAR B (8 PHẦN I–VIII ĐỔI CÂU MỚI) ====================
+  function renderGrammarPaperB(container) {
+    const p1 = [
+      { pre: "1. My grandparents", post: "the dishes every evening. (wash)", ans: "wash" },
+      { pre: "2. My sister and I", post: "cartoons on TV. (watch)", ans: "watch" },
+      { pre: "3. Dad and I", post: "cupcakes. (not make)", ans: "don't make|do not make" },
+      { pre: "4. Tom and Ben", post: "breakfast together. (not eat)", ans: "don't eat|do not eat" },
+      { pre: "5. They", post: "piano lessons on Thursdays. (not take)", ans: "don't take|do not take" },
+      { pre: "6. We", post: "basketball on Sundays. (play)", ans: "play" }
+    ];
+    const p2 = [
+      { id: "gb2_0", q: "1. <u><em>Anna, Leo, and I</em></u> love ice cream.", opts: ["She", "We"], ans: "We" },
+      { id: "gb2_1", q: "2. The gift is for <u><em>me and my brother</em></u>.", opts: ["us", "you"], ans: "us" },
+      { id: "gb2_2", q: "3. <u><em>David</em></u> doesn't like carrots.", opts: ["He", "They"], ans: "He" },
+      { id: "gb2_3", q: "4. David's parents help <u><em>David</em></u>.", opts: ["him", "them"], ans: "him" },
+      { id: "gb2_4", q: "5. The dog eats <u><em>the bone</em></u>.", opts: ["it", "her"], ans: "it" },
+      { id: "gb2_5", q: "6. I can't find <u><em>the keys</em></u>.", opts: ["us", "them"], ans: "them" },
+      { id: "gb2_6", q: "7. <u><em>Sofia</em></u> calls her aunt on Sundays.", opts: ["She", "I"], ans: "She" },
+      { id: "gb2_7", q: "8. <u><em>Mia and Lucas</em></u> read books.", opts: ["They", "We"], ans: "They" }
+    ];
+    const p3 = [
+      { pre: "1. (V) Emma", post: "a movie tonight. (watch)", ans: "will watch" },
+      { pre: "2. (X) I", post: "you at the park tomorrow. (see)", ans: "won't see|will not see" },
+      { pre: "3. (V) The bus", post: "the station soon. (leave)", ans: "will leave" },
+      { pre: "4. (X) My friends", post: "at the zoo this weekend. (be)", ans: "won't be|will not be" }
+    ];
+    const p4 = [
+      { q: "1. They will play soccer tomorrow.", ans: "they won't play soccer tomorrow|they won't play soccer tomorrow.|they will not play soccer tomorrow|they will not play soccer tomorrow." },
+      { q: "2. I will finish my homework.", ans: "i won't finish my homework|i won't finish my homework.|i will not finish my homework|i will not finish my homework." },
+      { q: "3. You will meet me after school.", ans: "you won't meet me after school|you won't meet me after school.|you will not meet me after school|you will not meet me after school." }
+    ];
+    const p5 = [
+      { pre: "1. My aunt has five", post: ". (dog)", ans: "dogs" },
+      { pre: "2. There are three", post: "on the desk. (watch)", ans: "watches" },
+      { pre: "3. Two", post: "are crying loudly. (baby)", ans: "babies" },
+      { pre: "4. He buys blue", post: ". (ribbon)", ans: "ribbons" },
+      { pre: "5. She has", post: "in her bag. (orange)", ans: "oranges" },
+      { pre: "6. Put the toys in those", post: ". (box)", ans: "boxes" },
+      { pre: "7. We planted four", post: ". (flower)", ans: "flowers" },
+      { pre: "8. Mom washes the", post: ". (dish)", ans: "dishes" }
+    ];
+    const p6 = [
+      { id: "gb6_0", q: "1. She bought ___ new notebook.", opts: ["a. an", "b. a", "c. many"], ans: "b. a" },
+      { id: "gb6_1", q: "2. Many ___ are swimming in the pond.", opts: ["a. ducks", "b. duck", "c. duckes"], ans: "a. ducks" },
+      { id: "gb6_2", q: "3. Would you like ___ orange?", opts: ["a. a", "b. some", "c. an"], ans: "c. an" },
+      { id: "gb6_3", q: "4. We are going to a ___.", opts: ["a. beach", "b. beaches", "c. beachs"], ans: "a. beach" },
+      { id: "gb6_4", q: "5. Is there ___ library near your school?", opts: ["a. a", "b. two", "c. an"], ans: "a. a" },
+      { id: "gb6_5", q: "6. She saw ___ elephant.", opts: ["a. some", "b. a", "c. an"], ans: "c. an" },
+      { id: "gb6_6", q: "7. The ___ are very heavy.", opts: ["a. boxes", "b. box", "c. boxs"], ans: "a. boxes" },
+      { id: "gb6_7", q: "8. Three ___ live on this street.", opts: ["a. babyies", "b. babies", "c. babys"], ans: "b. babies" }
+    ];
+    const p7 = [
+      { id: "gb7_0", q: "1. Sam and Lily ___ reading.", ans: "are" },
+      { id: "gb7_1", q: "2. I ___ writing a story.", ans: "am" },
+      { id: "gb7_2", q: "3. They ___ running fast.", ans: "are" },
+      { id: "gb7_3", q: "4. Minh ___ drawing a dinosaur.", ans: "is" }
+    ];
+    const p8 = [
+      { pre: "1. We", post: "math right now. (study)", ans: "are studying|'re studying" },
+      { pre: "2. I", post: "a cake today. (not make)", ans: "am not making|'m not making" },
+      { pre: "3. My dad", post: "the vegetables. (chop)", ans: "is chopping|'s chopping" },
+      { pre: "4. The children", post: ". (not sleep)", ans: "are not sleeping|aren't sleeping" }
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#f0fdfa;border-color:#5eead4;color:#115e59;">
+        ✏️ <strong>Đề thi thử Grammar B (8 phần I–VIII — 45 câu mới)</strong> — Giữ đúng 100% cấu trúc đề gốc và khớp file <em>Mock-Test-1-Grammar-2.pdf</em>!
+      </div>
+      <div class="ws-section"><h3>I. Write the correct form of the verb in Simple Present.</h3>
+        <div class="ws-list">${p1.map((x) => `<div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>${x.pre}</span><input class="ipad-text-input" type="text" data-expected-text="${x.ans}" placeholder="Nhập động từ..." autocomplete="off" autocapitalize="off" /><span>${x.post}</span></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>II. Circle the correct words to replace the underlined words.</h3>
+        <div class="ws-grid">${p2.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, x.opts, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>III. Complete with Simple Future — (V) will / (X) won't.</h3>
+        <div class="ws-list">${p3.map((x) => `<div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>${x.pre}</span><input class="ipad-text-input" type="text" data-expected-text="${x.ans}" placeholder="will / won't..." autocomplete="off" autocapitalize="off" /><span>${x.post}</span></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>IV. Make negative statements with the sentences.</h3>
+        <div class="ws-list">${p4.map((x) => `<div class="ws-card"><div class="ws-q-text">${x.q}</div><input class="ipad-text-input" style="width:100%;max-width:460px;" type="text" data-expected-text="${x.ans}" placeholder="Viết lại câu phủ định..." autocomplete="off" autocapitalize="off" /></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>V. Complete with the plural of the noun in parentheses.</h3>
+        <div class="ws-grid">${p5.map((x) => `<div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>${x.pre}</span><input class="ipad-text-input" style="width:130px;" type="text" data-expected-text="${x.ans}" placeholder="Số nhiều..." autocomplete="off" autocapitalize="off" /><span>${x.post}</span></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>VI. Circle the correct answers.</h3>
+        <div class="ws-grid">${p6.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, x.opts, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>VII. Complete the sentences with am, is, or are.</h3>
+        <div class="ws-grid">${p7.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, ["am", "is", "are"], x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>VIII. Complete with Present Progressive (am/is/are + V-ing).</h3>
+        <div class="ws-list">${p8.map((x) => `<div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>${x.pre}</span><input class="ipad-text-input" style="width:190px;" type="text" data-expected-text="${x.ans}" placeholder="am/is/are + V-ing..." autocomplete="off" autocapitalize="off" /><span>${x.post}</span></div>`).join("")}</div>
+      </div>
+    `;
+    bindChoicePills(container);
+  }
+
   // ==================== PAPER B: MATH (15 BÀI GIỐNG HỆT PDF) ====================
   function renderMathPaperB(container) {
     const p1 = [
@@ -3868,6 +4203,8 @@
       renderSocialPaperA(container);
     } else if (practiceState.activeSheet === "listeningA") {
       renderListeningPaperA(container);
+    } else if (practiceState.activeSheet === "grammarA") {
+      renderGrammarPaperA(container);
     } else if (practiceState.activeSheet === "mathB") {
       renderMathPaperB(container);
     } else if (practiceState.activeSheet === "scienceB") {
@@ -3876,6 +4213,8 @@
       renderSocialPaperB(container);
     } else if (practiceState.activeSheet === "listeningB") {
       renderListeningPaperB(container);
+    } else if (practiceState.activeSheet === "grammarB") {
+      renderGrammarPaperB(container);
     } else if (practiceState.activeSheet === "speakingB") {
       renderSpeakingPaperB(container);
     } else if (practiceState.activeSheet === "chineseB") {

@@ -387,6 +387,24 @@ const QUIZ_BANK = {
     { q: "Điền vào câu: 下课 ___！(Class is over!)", speak: "下课了", lang: "zh-CN", options: ["有", "她", "了", "书"], answer: "了", explain: "下课了！(Xiàkè le!) = Tan học rồi!" }
   ],
 
+  grammar: [
+    { q: "Simple Present: Mom and I ___ cookies. (not make)", options: ["don't make", "doesn't make", "not make", "making"], answer: "don't make", explain: "Chủ ngữ số nhiều (Mom and I) → phủ định dùng don't + V." },
+    { q: "Simple Present: My parents ___ the car every week. (wash)", options: ["wash", "washes", "washing", "don't washes"], answer: "wash", explain: "My parents là số nhiều → giữ nguyên động từ 'wash'." },
+    { q: "Pronouns: 'Maria, Gina, and I' like candy. Thay bằng:", options: ["She", "We", "They", "Us"], answer: "We", explain: "Có 'and I' ở vị trí chủ ngữ → We." },
+    { q: "Pronouns: The pizza is for 'me and my sister'. Thay bằng:", options: ["we", "us", "you", "them"], answer: "us", explain: "Đứng sau giới từ 'for' và có 'me' → us." },
+    { q: "Pronouns: I don't see 'the children'. Thay bằng:", options: ["us", "them", "they", "him"], answer: "them", explain: "The children là số nhiều ở vị trí tân ngữ → them." },
+    { q: "Simple Future (X): I ___ you at the party. (see)", options: ["will see", "won't see", "don't see", "not see"], answer: "won't see", explain: "Dấu (X) thì tương lai đơn → won't (will not) + V." },
+    { q: "Plural Noun: There are two ___ in my town. (beach)", options: ["beachs", "beaches", "beach", "beachies"], answer: "beaches", explain: "Tận cùng bằng -ch → thêm -es (beaches)." },
+    { q: "Plural Noun: Our three ___ are good friends. (family)", options: ["familys", "familyies", "families", "family"], answer: "families", explain: "Phụ âm + y → đổi y thành -ies (families)." },
+    { q: "Plural Noun: Where are the two ___? (box)", options: ["boxs", "boxes", "boxies", "box"], answer: "boxes", explain: "Tận cùng bằng -x → thêm -es (boxes)." },
+    { q: "Plural Noun: There are beautiful rose ___ in the garden. (bush)", options: ["bushs", "bushes", "bush", "bushies"], answer: "bushes", explain: "Tận cùng bằng -sh → thêm -es (bushes)." },
+    { q: "Chọn đáp án đúng: Do you want ___ apple?", options: ["a", "some", "an", "two"], answer: "an", explain: "'apple' bắt đầu bằng nguyên âm 'a' → dùng 'an'." },
+    { q: "Chọn đáp án đúng: He has ___ egg.", options: ["a", "an", "some", "many"], answer: "an", explain: "'egg' bắt đầu bằng nguyên âm 'e' → dùng 'an'." },
+    { q: "am / is / are: Joel and Katia ___ talking.", options: ["am", "is", "are"], answer: "are", explain: "2 người (số nhiều) → are." },
+    { q: "Present Progressive: My mother ___ apples. (chop)", options: ["is choping", "is chopping", "are chopping", "chopping"], answer: "is chopping", explain: "⚠️ Quy tắc chính tả: chop → chopping (gấp đôi chữ p)!" },
+    { q: "Present Progressive: I ___ a picture. (not take)", options: ["am not takeing", "am not taking", "is not taking", "not taking"], answer: "am not taking", explain: "⚠️ Quy tắc chính tả: take → taking (bỏ e rồi thêm -ing)!" }
+  ],
+
   speaking: [
     {
       q: "In 'The Ugly Duckling', what does the duckling become at the end of the story?",
@@ -724,6 +742,7 @@ const QUIZ_BANK = {
       social: { label: "SOCIAL STUDIES", cls: "subj-social" },
       speaking: { label: "SPEAKING ENGLISH", cls: "subj-speaking" },
       chinese: { label: "CHINESE 中文", cls: "subj-chinese" },
+      grammar: { label: "GRAMMAR", cls: "subj-grammar" },
       vocab: { label: "VOCABULARY", cls: "subj-listening" }
     };
     return map[subj] || { label: "REVIEW", cls: "subj-math" };

@@ -27,6 +27,12 @@ const APP_DATA = {
       color: "listening"
     },
     {
+      id: "grammar",
+      title: "Đề Grammar",
+      file: "GRAMMAR 2 - REVIEW FOR FINAL TEST 1.pdf",
+      color: "grammar"
+    },
+    {
       id: "review-all",
       title: "Đề cương HK1 (Tổng)",
       file: "REVIEW FOR FINAL TERM 1 STARTERS 2.pdf",
@@ -39,6 +45,7 @@ const APP_DATA = {
     { title: "Đề thi thử Science (Mới)", file: "mock-tests/Mock-Test-1-Science-2.pdf" },
     { title: "Đề thi thử Social (Mới)", file: "mock-tests/Mock-Test-1-Social-Studies-2.pdf" },
     { title: "Đề thi thử Listening (Mới)", file: "mock-tests/Mock-Test-1-Listening-2.pdf" },
+    { title: "Đề thi thử Grammar (Mới)", file: "mock-tests/Mock-Test-1-Grammar-2.pdf" },
     { title: "Đề thi thử Chinese (Mới)", file: "mock-tests/Mock-Test-1-Chinese-2.pdf" },
     { title: "Vở Tập Đọc & Viết Chinese (4 trang)", file: "mock-tests/Chinese-Speak-and-Write-Workbook.pdf" },
     { title: "Đáp án Đề thi thử (Phụ huynh)", file: "mock-tests/Mock-Test-1-Answer-Key.pdf" }
@@ -610,6 +617,102 @@ const APP_DATA = {
         { q: "Nhóm chữ đơn 1 chữ", a: "书 (shū), 有 (yǒu), 她 (tā), 下 (xià), 了 (le)" },
         { q: "Nhóm chữ ghép", a: "中国 (Zhōngguó), 妈妈 (māma), 再见 (zàijiàn), 书包 (shūbāo)" },
         { q: "Nhóm số đếm", a: "十一 → 二十 (nhớ kỹ chữ 十 và 二)" }
+      ]
+    }
+  ],
+
+  grammar: [
+    {
+      title: "Part I: Simple Present — Chia động từ thì Hiện tại đơn (6 câu)",
+      tip: "Tất cả 6 câu đều có chủ ngữ số nhiều (My parents, My brother and I, They, We...) → Khẳng định giữ nguyên động từ; Phủ định dùng don't + V.",
+      items: [
+        { q: "1. My parents ___ the car every week. (wash)", a: "wash" },
+        { q: "2. My brother and I ___ the news on TV. (watch)", a: "watch" },
+        { q: "3. Mom and I ___ cookies. (not make)", a: "don't make (hoặc do not make)" },
+        { q: "4. Miguel and Pablo ___ lunch together. (not eat)", a: "don't eat (hoặc do not eat)" },
+        { q: "5. They ___ dance lessons on Tuesdays. (not take)", a: "don't take (hoặc do not take)" },
+        { q: "6. We ___ football on Saturdays. (play)", a: "play" }
+      ]
+    },
+    {
+      title: "Part II: Pronouns — Khoanh đại từ thay thế từ gạch chân (8 câu)",
+      tip: "Đứng đầu câu làm chủ ngữ dùng I/We/He/She/They; đứng sau động từ/giới từ dùng me/us/him/her/it/them.",
+      items: [
+        { q: "1. Maria, Gina, and I like candy. (She / We)", a: "We", explain: "Có 'and I' ở vị trí chủ ngữ → We." },
+        { q: "2. The pizza is for me and my sister. (us / you)", a: "us", explain: "Sau 'for' + có 'me' → us." },
+        { q: "3. Carlos doesn't like vegetables. (He / They)", a: "He", explain: "Carlos là tên con trai (1 người) → He." },
+        { q: "4. Carlos' grandparents visit Carlos. (him / them)", a: "him", explain: "Sau động từ 'visit' + Carlos (nam) → him." },
+        { q: "5. The cat likes the food. (it / her)", a: "it", explain: "The food (đồ ăn, vật) → it." },
+        { q: "6. I don't see the children. (us / them)", a: "them", explain: "The children (số nhiều, không có 'I') → them." },
+        { q: "7. Lorena visits her grandparents on weekends. (She / I)", a: "She", explain: "Lorena là tên con gái → She." },
+        { q: "8. Jim and Maria draw pictures. (They / We)", a: "They", explain: "2 người (không có 'I') → They." }
+      ]
+    },
+    {
+      title: "Part III: Simple Future — Tương lai đơn với (V) will / (X) won't (4 câu)",
+      tip: "Dấu (V) → will + V nguyên mẫu; Dấu (X) → won't (hoặc will not) + V nguyên mẫu.",
+      items: [
+        { q: "1. (V) Sandra ___ TV. (watch)", a: "will watch" },
+        { q: "2. (X) I ___ you at the party. (see)", a: "won't see (hoặc will not see)" },
+        { q: "3. (V) The cat ___ the house. (leave)", a: "will leave" },
+        { q: "4. (X) My family ___ at the festival. (be)", a: "won't be (hoặc will not be)" }
+      ]
+    },
+    {
+      title: "Part IV: Make negative statements — Chuyển sang câu phủ định (3 câu)",
+      tip: "Đổi 'will' thành 'won't' (hoặc 'will not'), giữ nguyên các từ còn lại.",
+      items: [
+        { q: "1. They will study tonight.", a: "They won't / will not study tonight." },
+        { q: "2. I will pass the test.", a: "I won't / will not pass the test." },
+        { q: "3. You will see me later today.", a: "You won't / will not see me later today." }
+      ]
+    },
+    {
+      title: "Part V: Plural Nouns — Viết danh từ số nhiều (8 câu)",
+      tip: "⚠️ Nhớ 3 quy tắc: Thường thêm -s; tận cùng ch/sh/x/s/o thêm -es (beaches, boxes, bushes); phụ âm + y đổi thành -ies (families)!",
+      items: [
+        { q: "1. six ___ (cat)", a: "cats" },
+        { q: "2. two ___ (beach)", a: "beaches", trap: true, explain: "Tận cùng bằng -ch → thêm -es." },
+        { q: "3. three ___ (family)", a: "families", trap: true, explain: "Phụ âm l + y → đổi y thành ies." },
+        { q: "4. red ___ (balloon)", a: "balloons" },
+        { q: "5. ___ for everyone (apple)", a: "apples" },
+        { q: "6. two ___ (box)", a: "boxes", trap: true, explain: "Tận cùng bằng -x → thêm -es." },
+        { q: "7. climb ___ (tree)", a: "trees" },
+        { q: "8. rose ___ (bush)", a: "bushes", trap: true, explain: "Tận cùng bằng -sh → thêm -es." }
+      ]
+    },
+    {
+      title: "Part VI: Circle the correct answers — Chọn a / an / số nhiều (8 câu)",
+      tip: "Dùng 'an' trước nguyên âm (a, e, i, o, u như an apple, an egg); dùng 'a' trước phụ âm số ít; sau 'many / two / are' dùng danh từ số nhiều.",
+      items: [
+        { q: "1. We ate ___ birthday cake.", a: "b. a" },
+        { q: "2. Many ___ are at the park.", a: "a. dogs" },
+        { q: "3. Do you want ___ apple?", a: "c. an" },
+        { q: "4. I am going to a ___.", a: "a. party" },
+        { q: "5. Is there ___ park near here?", a: "a. a" },
+        { q: "6. He has ___ egg.", a: "c. an" },
+        { q: "7. The ___ are beautiful.", a: "a. beaches" },
+        { q: "8. Two ___ live here.", a: "b. families" }
+      ]
+    },
+    {
+      title: "Part VII: Complete with am, is, or are (4 câu)",
+      tip: "I → am | 1 người (Lan) → is | 2 người trở lên (Joel and Katia, They) → are.",
+      items: [
+        { q: "1. Joel and Katia ___ talking.", a: "are" },
+        { q: "2. I ___ listening to my teacher.", a: "am" },
+        { q: "3. They ___ standing.", a: "are" },
+        { q: "4. Lan ___ getting the books.", a: "is" }
+      ]
+    },
+    {
+      title: "Part VIII: Present Progressive — Hiện tại tiếp diễn (4 câu)",
+      tip: "⚠️ Chú ý chính tả V-ing: take → taking (bỏ e); chop → chopping (gấp đôi chữ p)!",
+      items: [
+        { q: "1. We ___ English. (study)", a: "are studying" },
+        { q: "2. I ___ a picture. (not take)", a: "am not taking (hoặc 'm not taking)", trap: true, explain: "take bỏ e rồi thêm -ing → taking." },
+        { q: "3. My mother ___ apples. (chop)", a: "is chopping", trap: true, explain: "chop gấp đôi chữ p → chopping." },
+        { q: "4. The students ___. (not listen)", a: "are not listening (hoặc aren't listening)" }
       ]
     }
   ],

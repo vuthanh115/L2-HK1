@@ -56,6 +56,9 @@
       <button class="tab" data-tab="listening" role="tab" aria-selected="false">
         🎧 Listening &amp; Audio
       </button>
+      <button class="tab" data-tab="grammar" role="tab" aria-selected="false">
+        ✏️ Grammar (8 phần)
+      </button>
       <button class="tab" data-tab="speaking" role="tab" aria-selected="false">
         🗣️ Speaking English <span class="ipad-pill">MỚI</span>
       </button>
@@ -130,6 +133,11 @@
               <span class="qsc-icon">🐼</span>
               <strong>Chinese (中文)</strong>
               <span>Số 11–20, 19 từ vựng &amp; 6 câu Speak/Write</span>
+            </button>
+            <button type="button" class="quiz-subj-card" data-quiz-subject="grammar">
+              <span class="qsc-icon">✏️</span>
+              <strong>Grammar (Ngữ pháp)</strong>
+              <span>Simple Present, Future, Plural, Pronouns, V-ing</span>
             </button>
             <button type="button" class="quiz-subj-card" data-quiz-subject="vocab">
               <span class="qsc-icon">🔤</span>
@@ -244,10 +252,12 @@
           <button type="button" class="pill" data-sheet="scienceA">📄 Đề gốc Science (7 phần)</button>
           <button type="button" class="pill" data-sheet="socialA">📄 Đề gốc Social (6 phần)</button>
           <button type="button" class="pill" data-sheet="listeningA">🎧 Đề gốc Listening (Audio gốc)</button>
+          <button type="button" class="pill" data-sheet="grammarA">✏️ Đề gốc Grammar (8 phần)</button>
           <button type="button" class="pill" data-sheet="mathB">📝 Đề thi thử Math B (15 bài)</button>
           <button type="button" class="pill" data-sheet="scienceB">📝 Đề thi thử Science B (7 phần)</button>
           <button type="button" class="pill" data-sheet="socialB">📝 Đề thi thử Social B (6 phần)</button>
           <button type="button" class="pill" data-sheet="listeningB">🎧 Đề thi thử Listening B (4 phần)</button>
+          <button type="button" class="pill" data-sheet="grammarB">✏️ Đề thi thử Grammar B (8 phần)</button>
           <button type="button" class="pill" data-sheet="speakingB">🗣️ Luyện Speaking English (NCS2)</button>
           <button type="button" class="pill" data-sheet="chineseB">🐼 Đề Chinese (Speak &amp; Write)</button>
           <button type="button" class="pill" data-sheet="math">🎲 Toán đổi số</button>
@@ -449,6 +459,17 @@
       </div>
 
       <div id="listeningContent" class="answer-sections"></div>
+    </section>
+
+    <!-- TAB 5A: GRAMMAR -->
+    <section id="panel-grammar" class="tab-panel" role="tabpanel">
+      <div class="subject-banner banner-grammar">
+        <div>
+          <h2>✏️ Đáp án chi tiết — Grammar 2 (8 phần I–VIII)</h2>
+          <p>Trọn bộ đáp án đề gốc <strong>GRAMMAR 2 - REVIEW FOR FINAL TEST 1</strong> kèm mẹo ghi nhớ các quy tắc dễ sai (số nhiều <code>-es/-ies</code>, <code>a/an</code>, <code>will/won't</code>, chính tả <code>V-ing</code>).</p>
+        </div>
+      </div>
+      <div id="grammarContent" class="answer-sections"></div>
     </section>
 
     <!-- TAB 5B: SPEAKING ENGLISH (NEW CORNERSTONE 2) -->
