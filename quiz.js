@@ -405,6 +405,22 @@ const QUIZ_BANK = {
     { q: "Present Progressive: I ___ a picture. (not take)", options: ["am not takeing", "am not taking", "is not taking", "not taking"], answer: "am not taking", explain: "⚠️ Quy tắc chính tả: take → taking (bỏ e rồi thêm -ing)!" }
   ],
 
+  english: [
+    { q: "Unscramble 'p l c a e':", options: ["place", "plate", "plane", "palce"], answer: "place", explain: "p-l-a-c-e = place (địa điểm)." },
+    { q: "Unscramble 'h v i e b e e':", options: ["beehive", "believe", "beehives", "heebive"], answer: "beehive", explain: "b-e-e-h-i-v-e = beehive (tổ ong)." },
+    { q: "Unscramble 'y t s a':", options: ["stay", "star", "says", "tray"], answer: "stay", explain: "s-t-a-y = stay (ở lại)." },
+    { q: "My dog ran ___. I am sad.", options: ["away", "left", "cool", "roost"], answer: "away", explain: "ran away = chạy mất." },
+    { q: "This ___ makes me hot and tired.", options: ["cool", "heat", "roost", "keep"], answer: "heat", explain: "heat = cái nóng." },
+    { q: "It is ___ at the park under the trees.", options: ["heat", "cool", "away", "left"], answer: "cool", explain: "Dưới tán cây ở công viên trời mát mẻ (cool)." },
+    { q: "A bird must ___.", options: ["roost", "keep", "things", "heat"], answer: "roost", explain: "roost = đậu nghỉ (chim đậu trên cành cây)." },
+    { q: "Chọn chính tả đúng cho 'bữa trưa':", options: ["lanch", "lunch", "lonch", "linch"], answer: "lunch", explain: "lunch (l-u-n-c-h) = bữa trưa." },
+    { q: "Chọn chính tả đúng cho 'xe tải':", options: ["track", "truck", "trock", "trick"], answer: "truck", explain: "truck (t-r-u-c-k) = xe tải." },
+    { q: "Điền nguyên âm magic-e cho 'bánh sinh nhật' (c _ k _):", options: ["cake", "coke", "cute", "cike"], answer: "cake", explain: "c-a-k-e = cake." },
+    { q: "In 'The Ugly Duckling', how does the swan feel at the end?", options: ["sad", "ugly", "thin", "glad"], answer: "glad", explain: "At last he belongs → glad (vui mừng)." },
+    { q: "In 'Fun on a Hot Day', what is Rosa and Joe's solution?", options: ["Stay at home", "Go to Uncle Jake's pool", "Go to school", "Sleep indoors"], answer: "Go to Uncle Jake's pool", explain: "Họ đến nhà chú Jake để bơi trong hồ bơi mát." },
+    { q: "Why does Kate like to check on her beehives?", options: ["She likes to eat honey", "She likes to drink milk", "She likes to ride Rose", "He likes to gather eggs"], answer: "She likes to eat honey", explain: "Kate lấy mật ong từ tổ ong để mang về ăn." }
+  ],
+
   speaking: [
     {
       q: "In 'The Ugly Duckling', what does the duckling become at the end of the story?",
@@ -743,6 +759,7 @@ const QUIZ_BANK = {
       speaking: { label: "SPEAKING ENGLISH", cls: "subj-speaking" },
       chinese: { label: "CHINESE 中文", cls: "subj-chinese" },
       grammar: { label: "GRAMMAR", cls: "subj-grammar" },
+      english: { label: "ENGLISH", cls: "subj-english" },
       vocab: { label: "VOCABULARY", cls: "subj-listening" }
     };
     return map[subj] || { label: "REVIEW", cls: "subj-math" };

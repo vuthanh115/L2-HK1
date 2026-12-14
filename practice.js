@@ -2186,6 +2186,497 @@
     bindChoicePills(container);
   }
 
+  // ==================== PAPER A: ĐỀ GỐC ENGLISH 2 (10 PHẦN — ĐÚNG CẤU TRÚC PDF + DỊCH EN/VN) ====================
+  function renderEnglishPaperA(container) {
+    const p1Bank = ["swan", "cry", "idea", "pool", "horse", "people"];
+    const p1 = [
+      { id: "ea1_0", icon: "😭", hint: "Bé gái đang khóc", ans: "cry" },
+      { id: "ea1_1", icon: "🐴", hint: "Con ngựa", ans: "horse" },
+      { id: "ea1_2", icon: "💡", hint: "Ý tưởng (bóng đèn sáng)", ans: "idea" },
+      { id: "ea1_3", icon: "🏊", hint: "Hồ bơi", ans: "pool" },
+      { id: "ea1_4", icon: "👨‍👩‍👧‍👦", hint: "Mọi người / nhóm người", ans: "people" },
+      { id: "ea1_5", icon: "🦢", hint: "Thiên nga", ans: "swan" }
+    ];
+
+    const p2 = [
+      { letters: "1. p l c a e", ans: "place", vi: "địa điểm / nơi chốn" },
+      { letters: "2. s m o e", ans: "some", vi: "một vài / một ít" },
+      { letters: "3. h v i e b e e", ans: "beehive", vi: "tổ ong" },
+      { letters: "4. e h r", ans: "her", vi: "của cô ấy" },
+      { letters: "5. c l o d", ans: "cold", vi: "lạnh" },
+      { letters: "6. y t s a", ans: "stay", vi: "ở lại" }
+    ];
+
+    const p3Bank = ["keep", "away", "heat", "left", "who", "cool", "things", "roost"];
+    const p3 = [
+      { id: "ea3_0", q: "1. My dog ran ___. I am sad.", ans: "away", vi: "1. Chú chó của tôi đã chạy mất. Tôi rất buồn." },
+      { id: "ea3_1", q: "2. We have one class ___ today.", ans: "left", vi: "2. Hôm nay chúng tôi còn lại một tiết học." },
+      { id: "ea3_2", q: "3. This ___ makes me hot and tired.", ans: "heat", vi: "3. Cái nóng này làm tôi thấy nóng và mệt." },
+      { id: "ea3_3", q: "4. It is ___ at the park under the trees.", ans: "cool", vi: "4. Dưới tán cây ở công viên trời rất mát mẻ." },
+      { id: "ea3_4", q: "5. I will give my sister the red balloon. I will ___ the blue balloon.", ans: "keep", vi: "5. Tôi sẽ đưa em gái quả bóng đỏ. Tôi sẽ giữ quả bóng xanh." },
+      { id: "ea3_5", q: "6. ___ wants to see a honey bee?", ans: "who", vi: "6. Ai muốn xem ong mật nào?" },
+      { id: "ea3_6", q: "7. We can do a lot of ___ at home.", ans: "things", vi: "7. Chúng ta có thể làm rất nhiều việc ở nhà." },
+      { id: "ea3_7", q: "8. A bird must ___.", ans: "roost", vi: "8. Một chú chim phải đậu nghỉ." }
+    ];
+
+    const p4 = [
+      { id: "ea4_0", icon: "🧶", q: "1. Tấm thảm", opts: ["rug", "rog"], ans: "rug" },
+      { id: "ea4_1", icon: "🍱", q: "2. Khay bữa trưa", opts: ["lanch", "lunch"], ans: "lunch" },
+      { id: "ea4_2", icon: "🚚", q: "3. Xe tải", opts: ["truck", "track"], ans: "truck" },
+      { id: "ea4_3", icon: "🪑", q: "4. Cái ghế", opts: ["chair", "chore"], ans: "chair" }
+    ];
+
+    const p5 = [
+      { icon: "🎂", hint: "c _ k _", ans: "cake", vi: "bánh sinh nhật (điền nguyên từ: cake)" },
+      { icon: "🍽️", hint: "p l _ t _", ans: "plate", vi: "cái đĩa (điền nguyên từ: plate)" },
+      { icon: "🎵", hint: "n _ t _", ans: "note", vi: "nốt nhạc (điền nguyên từ: note)" },
+      { icon: "🌹", hint: "r _ s _", ans: "rose", vi: "hoa hồng (điền nguyên từ: rose)" }
+    ];
+
+    const p7Prob = [
+      {
+        id: "ea7_p1",
+        prob: "Problem 1: It is too hot to go outside.",
+        vi: "Vấn đề 1: Trời quá nóng để đi ra ngoài.",
+        opts: [
+          "a. Stay indoors and find things to do at home.",
+          "b. Go outdoors and find things to do outside."
+        ],
+        ans: "a. Stay indoors and find things to do at home."
+      },
+      {
+        id: "ea7_p2",
+        prob: "Problem 2: Rosa and Joe do not want to stay home.",
+        vi: "Vấn đề 2: Rosa và Joe không muốn ở nhà.",
+        opts: [
+          "a. They stay at home.",
+          "b. They go to Uncle Jake's place and swim in the pool."
+        ],
+        ans: "b. They go to Uncle Jake's place and swim in the pool."
+      }
+    ];
+
+    const p8Opts = [
+      "a. She likes to drink milk.",
+      "b. She likes to ride Rose.",
+      "c. He likes to gather eggs from his hens.",
+      "d. She likes to eat honey."
+    ];
+    const p8 = [
+      { id: "ea8_0", q: "1. Joe likes to get up in the morning.", ans: "c. He likes to gather eggs from his hens.", vi: "1. Joe thích dậy sớm buổi sáng." },
+      { id: "ea8_1", q: "2. Kate likes to check on her beehives.", ans: "d. She likes to eat honey.", vi: "2. Kate thích kiểm tra các tổ ong của cô ấy." },
+      { id: "ea8_2", q: "3. Jane likes to milk her cow, Bell.", ans: "a. She likes to drink milk.", vi: "3. Jane thích vắt sữa chú bò Bell." },
+      { id: "ea8_3", q: "4. Jan likes her horse, Rose.", ans: "b. She likes to ride Rose.", vi: "4. Jan thích chú ngựa Rose của cô ấy." }
+    ];
+
+    const p10 = [
+      { id: "ea10_0", q: "1. There are two boys in the picture.", ans: "Yes", vi: "1. Có hai bạn trai trong bức tranh." },
+      { id: "ea10_1", q: "2. They are happy.", ans: "Yes", vi: "2. Các bạn ấy đang vui vẻ." },
+      { id: "ea10_2", q: "3. The children are drinking milk.", ans: "No", vi: "3. Các bạn nhỏ đang uống sữa. (Thực tế: nước cam màu vàng/cam)" },
+      { id: "ea10_3", q: "4. They are in the country.", ans: "No", vi: "4. Họ đang ở nông thôn. (Thực tế: ngoài cửa sổ là nhà cao tầng thành phố)" },
+      { id: "ea10_4", q: "5. They are eating eggs.", ans: "Yes", vi: "5. Họ đang ăn trứng." },
+      { id: "ea10_5", q: "6. It is a rainy day.", ans: "No", vi: "6. Hôm nay trời mưa. (Thực tế: ngoài cửa sổ có ông mặt trời)" }
+    ];
+
+    const breakfastSvg = `
+      <svg viewBox="0 0 260 210" width="240" height="194" style="border:3px solid #93c5fd;border-radius:12px;background:#fef9c3;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Window with city skyline & bright sun -->
+        <rect x="20" y="10" width="220" height="58" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/>
+        <circle cx="205" cy="30" r="14" fill="#facc15" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="28" y="28" width="22" height="40" fill="#1e3a8a"/>
+        <rect x="56" y="20" width="26" height="48" fill="#1d4ed8"/>
+        <rect x="90" y="34" width="20" height="34" fill="#1e3a8a"/>
+        <rect x="118" y="24" width="28" height="44" fill="#1d4ed8"/>
+        <rect x="154" y="32" width="24" height="36" fill="#1e3a8a"/>
+        <!-- Boy 1 (left, happy) -->
+        <circle cx="72" cy="88" r="22" fill="#b45309"/>
+        <circle cx="65" cy="84" r="2.5" fill="#111"/><circle cx="79" cy="84" r="2.5" fill="#111"/>
+        <path d="M63 94 Q72 103 81 94" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M48 128 Q72 108 96 128 Z" fill="#ef4444"/>
+        <!-- Boy 2 (right, happy) -->
+        <circle cx="186" cy="88" r="22" fill="#fed7aa"/>
+        <path d="M164 82 Q186 58 208 82" fill="#1e293b"/>
+        <circle cx="179" cy="85" r="2.5" fill="#111"/><circle cx="193" cy="85" r="2.5" fill="#111"/>
+        <path d="M177 95 Q186 103 195 95" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M162 128 Q186 108 210 128 Z" fill="#f59e0b"/>
+        <!-- Table -->
+        <rect x="10" y="122" width="240" height="82" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+        <!-- Plate 1 with fried egg & toast -->
+        <ellipse cx="75" cy="146" rx="34" ry="15" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+        <ellipse cx="68" cy="144" rx="14" ry="8" fill="#fff"/><circle cx="68" cy="144" r="5" fill="#facc15"/>
+        <rect x="82" y="138" width="18" height="14" rx="3" fill="#fde68a" stroke="#b45309"/>
+        <!-- Plate 2 with fried egg & toast -->
+        <ellipse cx="185" cy="146" rx="34" ry="15" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+        <ellipse cx="180" cy="144" rx="14" ry="8" fill="#fff"/><circle cx="180" cy="144" r="5" fill="#facc15"/>
+        <rect x="194" y="138" width="18" height="14" rx="3" fill="#fde68a" stroke="#b45309"/>
+        <!-- Orange juice glasses -->
+        <rect x="34" y="152" width="12" height="18" rx="2" fill="#fb923c" stroke="#c2410c"/>
+        <rect x="136" y="152" width="12" height="18" rx="2" fill="#fb923c" stroke="#c2410c"/>
+        <!-- Red egg carton -->
+        <rect x="78" y="172" width="84" height="24" rx="5" fill="#f87171" stroke="#b91c1c" stroke-width="1.5"/>
+        <circle cx="94" cy="184" r="6" fill="#fff"/><circle cx="110" cy="184" r="6" fill="#fff"/>
+        <circle cx="126" cy="184" r="6" fill="#fff"/><circle cx="142" cy="184" r="6" fill="#fff"/>
+      </svg>
+    `;
+
+    container.innerHTML = `
+      <div class="paper-sheet ${practiceState.showVi ? "show-vi" : ""}" id="engPaperSheet">
+        <div class="paper-exam-header">
+          <div class="paper-header-top">
+            <div class="paper-exam-title">Review for Final Test 1 – English 2</div>
+            <button type="button" id="togglePaperViBtn" class="btn btn-sm paper-vi-toggle ${practiceState.showVi ? "is-on" : ""}">
+              ${practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN"}
+            </button>
+          </div>
+          <div class="vi-sub" style="text-align:center;margin-bottom:8px;">Ôn tập Kiểm tra Cuối Học kỳ 1 – Môn Tiếng Anh 2 (Đúng 100% cấu trúc 10 phần đề gốc)</div>
+          <div class="paper-exam-meta">
+            <span><strong>Name:</strong> <input type="text" class="paper-meta-input" placeholder="Tên của bé..." /></span>
+            <span><strong>Class:</strong> <input type="text" class="paper-meta-input paper-meta-sm" placeholder="Starters 2" /></span>
+          </div>
+        </div>
+
+        <!-- PART 1 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 1. Look and label the pictures.<span class="vi-sub">Phần 1. Nhìn tranh và chọn từ đúng (Word bank: swan, cry, idea, pool, horse, people).</span></h3>
+          <div class="ws-grid">
+            ${p1.map((x, i) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text" style="font-size:1.8rem;">${i + 1}. ${x.icon} <span class="vi-sub">(${x.hint})</span></div>
+                ${choicePillsHtml(x.id, p1Bank, x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 2. Write the letters in the right order to make a word.<span class="vi-sub">Phần 2. Sắp xếp lại các chữ cái cho đúng chính tả.</span></h3>
+          <div class="ws-grid">
+            ${p2.map((x) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="justify-content:space-between;flex-wrap:wrap;">
+                  <strong style="letter-spacing:2px;">${x.letters}</strong>
+                  <input class="ipad-text-input" style="width:140px;" type="text" data-expected-text="${x.ans}" placeholder="Nhập từ đúng..." autocomplete="off" autocapitalize="off" />
+                </div>
+                <span class="vi-sub">Gợi ý: ${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 3. Write the word that completes each sentence.<span class="vi-sub">Phần 3. Chọn từ thích hợp hoàn thành mỗi câu (keep, away, heat, left, who, cool, things, roost).</span></h3>
+          <div class="ws-list">
+            ${p3.map((x) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                ${choicePillsHtml(x.id, p3Bank, x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 4 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 4. Look at the picture. Circle the correct word.<span class="vi-sub">Phần 4. Nhìn tranh và chọn từ viết đúng chính tả.</span></h3>
+          <div class="ws-grid">
+            ${p4.map((x) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text" style="font-size:1.5rem;">${x.icon} <span style="font-size:0.95rem;">${x.q}</span></div>
+                ${choicePillsHtml(x.id, x.opts, x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 5 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 5. Look at the picture. Complete the word.<span class="vi-sub">Phần 5. Nhìn tranh và gõ đầy đủ từ (chú ý chữ 'e' câm cuối từ: cake, plate, note, rose).</span></h3>
+          <div class="ws-grid">
+            ${p5.map((x, i) => `
+              <div class="ws-card">
+                <div class="ws-inline" style="justify-content:space-between;flex-wrap:wrap;">
+                  <span style="font-size:1.5rem;">${i + 1}. ${x.icon} <strong style="font-size:1.1rem;letter-spacing:2px;">${x.hint}</strong></span>
+                  <input class="ipad-text-input" style="width:120px;" type="text" data-expected-text="${x.ans}" placeholder="Nhập từ..." autocomplete="off" autocapitalize="off" />
+                </div>
+                <span class="vi-sub">${x.vi}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 6 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 6. Read the story. Then answer the questions.<span class="vi-sub">Phần 6. Đọc đoạn truyện (Chú vịt con xấu xí) và trả lời câu hỏi.</span></h3>
+          <div class="ws-hint" style="background:#fffbeb;border-left-color:#f59e0b;color:#1e293b;">
+            "He is not a duckling. He is a swan! Other swans are his friends. People watch him swim and children throw bread to him. He hears them say, 'The new swan is the most beautiful of all.' At last he belongs."
+            <span class="vi-sub">Chú không phải vịt con. Chú là một chú thiên nga! Các chú thiên nga khác là bạn của chú. Mọi người ngắm chú bơi và trẻ em ném bánh mì cho chú. Chú nghe họ nói: "Chú thiên nga mới là đẹp nhất trong tất cả." Cuối cùng chú cũng tìm thấy nơi thuộc về mình.</span>
+          </div>
+          <div class="ws-list">
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">1. What is the duckling now?<span class="vi-sub">1. Chú vịt con bây giờ là con gì?</span></div>
+              ${choicePillsHtml("ea6_0", ["a. a duck", "b. a man", "c. a swan", "d. a child"], "c. a swan")}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+            <div class="ws-card">
+              <div class="ws-inline" style="flex-wrap:wrap;">
+                <span>2. "The new swan is the</span>
+                <input class="ipad-text-input" style="width:180px;" type="text" data-expected-text="most beautiful" placeholder="Điền 2 từ..." autocomplete="off" autocapitalize="off" />
+                <span>of all."</span>
+              </div>
+              <span class="vi-sub">2. Mọi người nói gì về chú thiên nga mới?</span>
+            </div>
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">3. How does he feel at the end of the story?<span class="vi-sub">3. Cuối truyện chú cảm thấy thế nào?</span></div>
+              ${choicePillsHtml("ea6_2", ["a. sad", "b. ugly", "c. thin", "d. glad"], "d. glad")}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 7 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 7. Read and circle the letter of the correct answer.<span class="vi-sub">Phần 7. Đọc đoạn hội thoại (Fun on a Hot Day) và chọn đáp án đúng.</span></h3>
+          <div class="ws-hint" style="background:#f0f9ff;border-left-color:#0ea5e9;color:#1e293b;">
+            <strong>Mom:</strong> It will be too hot to go outside today. We will have to stay indoors. We will find things to do at home.<br/>
+            <strong>Rosa:</strong> I do not want to stay home another day! I want to get out of the house.<br/>
+            <strong>Joe:</strong> Uncle Jake invited us. We can swim in his pool!
+            <span class="vi-sub">Mẹ: Hôm nay trời quá nóng để ra ngoài, ta phải ở trong nhà tìm việc làm. Rosa: Con không muốn ở nhà thêm một ngày nào nữa, con muốn ra khỏi nhà! Joe: Chú Jake mời chúng ta, ta có thể bơi trong hồ nhà chú!</span>
+          </div>
+          <div class="ws-list">
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">1. What will it be like outside?<span class="vi-sub">1. Thời tiết bên ngoài sẽ thế nào?</span></div>
+              ${choicePillsHtml("ea7_0", ["a. It will be very cold.", "b. It will be very hot."], "b. It will be very hot.")}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">2. Where does Mom want to stay?<span class="vi-sub">2. Mẹ muốn ở đâu?</span></div>
+              ${choicePillsHtml("ea7_1", ["a. Mom wants to stay outdoors.", "b. Mom wants to stay indoors."], "b. Mom wants to stay indoors.")}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+            <div class="ws-card ws-row-choice">
+              <div class="ws-q-text">3. What does Rosa want to do?<span class="vi-sub">3. Rosa muốn làm gì?</span></div>
+              ${choicePillsHtml("ea7_2", ["a. Rosa wants to stay in the house.", "b. Rosa wants to get out of the house."], "b. Rosa wants to get out of the house.")}
+              <div class="ws-feedback-line hidden"></div>
+            </div>
+            ${p7Prob.map((pr) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text"><strong>${pr.prob}</strong><span class="vi-sub">${pr.vi}</span></div>
+                ${choicePillsHtml(pr.id, pr.opts, pr.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 8 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 8. Read the sentences then match (What They Like ↔ Why They Like It).<span class="vi-sub">Phần 8. Đọc và nối việc các bạn thích với lý do.</span></h3>
+          <div class="ws-list">
+            ${p8.map((x) => `
+              <div class="ws-card ws-row-choice">
+                <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                ${choicePillsHtml(x.id, p8Opts, x.ans)}
+                <div class="ws-feedback-line hidden"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- PART 9 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 9. Read these stories. Then answer the questions.<span class="vi-sub">Phần 9. Đọc hai đoạn truyện ngắn và điền từ trả lời câu hỏi.</span></h3>
+          <div class="ws-hint" style="background:#fefce8;border-left-color:#eab308;color:#1e293b;">
+            <strong>Story 1:</strong> Who woke up? Kate woke up. Kate is checking the bees in the beehive. Bees live close to flowers. Kate is getting honey from the beehive, and then she will take it home to eat.
+          </div>
+          <div class="ws-list" style="margin-bottom:14px;">
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <span>1.</span>
+              <input class="ipad-text-input" style="width:120px;" type="text" data-expected-text="kate" placeholder="Tên..." autocomplete="off" autocapitalize="off" />
+              <span>woke up.</span>
+            </div>
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <span>2. She checked the</span>
+              <input class="ipad-text-input" style="width:120px;" type="text" data-expected-text="bees" placeholder="Từ..." autocomplete="off" autocapitalize="off" />
+              <span>in the beehive.</span>
+            </div>
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <span>3. She will take it</span>
+              <input class="ipad-text-input" style="width:110px;" type="text" data-expected-text="home" placeholder="Từ 1..." autocomplete="off" autocapitalize="off" />
+              <span>to</span>
+              <input class="ipad-text-input" style="width:110px;" type="text" data-expected-text="eat" placeholder="Từ 2..." autocomplete="off" autocapitalize="off" />
+              <span>.</span>
+            </div>
+          </div>
+          <div class="ws-hint" style="background:#fefce8;border-left-color:#eab308;color:#1e293b;">
+            <strong>Story 2:</strong> He is not a duckling. He is a swan! Other swans are his friends. People watch him swim and children throw bread to him. He hears them say, "The new swan is the most beautiful of all." At last, he belongs.
+          </div>
+          <div class="ws-list">
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <span>1. He is not a duckling. What is he now? He is a</span>
+              <input class="ipad-text-input" style="width:130px;" type="text" data-expected-text="swan" placeholder="Từ..." autocomplete="off" autocapitalize="off" />
+              <span>.</span>
+            </div>
+            <div class="ws-card ws-inline" style="flex-wrap:wrap;">
+              <span>2. What do people say about him? He is the</span>
+              <input class="ipad-text-input" style="width:210px;" type="text" data-expected-text="most beautiful of all|most beautiful" placeholder="Điền cụm từ..." autocomplete="off" autocapitalize="off" />
+              <span>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 10 -->
+        <div class="paper-part">
+          <h3 class="paper-part-title">Part 10. Look at the picture. Write Yes or No.<span class="vi-sub">Phần 10. Nhìn kỹ tranh hai bạn nhỏ ăn sáng và chọn Yes hoặc No.</span></h3>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+            <div style="flex:0 0 auto;margin:0 auto;">${breakfastSvg}</div>
+            <div style="flex:1;min-width:260px;" class="ws-list">
+              ${p10.map((x) => `
+                <div class="ws-card ws-row-choice">
+                  <div class="ws-q-text">${x.q}<span class="vi-sub">${x.vi}</span></div>
+                  ${choicePillsHtml(x.id, ["Yes", "No"], x.ans)}
+                  <div class="ws-feedback-line hidden"></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const viBtn = container.querySelector("#togglePaperViBtn");
+    const sheetEl = container.querySelector("#engPaperSheet");
+    if (viBtn && sheetEl) {
+      viBtn.addEventListener("click", () => {
+        practiceState.showVi = !practiceState.showVi;
+        sheetEl.classList.toggle("show-vi", practiceState.showVi);
+        viBtn.classList.toggle("is-on", practiceState.showVi);
+        viBtn.textContent = practiceState.showVi ? "🇻🇳 Đang hiện dịch EN / VN" : "🌐 Dịch EN / VN";
+      });
+    }
+
+    bindChoicePills(container);
+  }
+
+  // ==================== PAPER B: ĐỀ THI THỬ ENGLISH B (10 PHẦN ĐỔI CÂU MỚI) ====================
+  function renderEnglishPaperB(container) {
+    const p1Bank = ["duck", "smile", "pond", "hen", "bee", "bread"];
+    const p1 = [
+      { id: "eb1_0", icon: "🦆", ans: "duck" },
+      { id: "eb1_1", icon: "😊", ans: "smile" },
+      { id: "eb1_2", icon: "🐝", ans: "bee" },
+      { id: "eb1_3", icon: "🍞", ans: "bread" },
+      { id: "eb1_4", icon: "🐔", ans: "hen" },
+      { id: "eb1_5", icon: "🌊", ans: "pond" }
+    ];
+    const p2 = [
+      { letters: "1. s w n a", ans: "swan" },
+      { letters: "2. p o l o", ans: "pool" },
+      { letters: "3. h n o e y", ans: "honey" },
+      { letters: "4. w r a m", ans: "warm" },
+      { letters: "5. n s e t", ans: "nest" },
+      { letters: "6. g d a l", ans: "glad" }
+    ];
+    const p3Bank = ["swim", "inside", "bread", "cold", "eggs", "milk", "ride", "kind"];
+    const p3 = [
+      { id: "eb3_0", q: "1. Children throw ___ to the swan.", ans: "bread" },
+      { id: "eb3_1", q: "2. It is hot outside, so we stay ___.", ans: "inside" },
+      { id: "eb3_2", q: "3. Joe gathers ___ from his hens.", ans: "eggs" },
+      { id: "eb3_3", q: "4. Jane likes to drink fresh ___.", ans: "milk" },
+      { id: "eb3_4", q: "5. Jan likes to ___ her horse.", ans: "ride" },
+      { id: "eb3_5", q: "6. We can ___ in Uncle Jake's pool.", ans: "swim" },
+      { id: "eb3_6", q: "7. Winter is very ___.", ans: "cold" },
+      { id: "eb3_7", q: "8. Good friends are ___ to each other.", ans: "kind" }
+    ];
+    const p4 = [
+      { id: "eb4_0", icon: "🐛", q: "1. Con bọ", opts: ["bug", "bog"], ans: "bug" },
+      { id: "eb4_1", icon: "🥁", q: "2. Cái trống", opts: ["dram", "drum"], ans: "drum" },
+      { id: "eb4_2", icon: "☀️", q: "3. Mặt trời", opts: ["sun", "son"], ans: "sun" },
+      { id: "eb4_3", icon: "🦆", q: "4. Con vịt", opts: ["duck", "dock"], ans: "duck" }
+    ];
+    const p5 = [
+      { icon: "🪁", hint: "k _ t _", ans: "kite" },
+      { icon: "🦴", hint: "b _ n _", ans: "bone" },
+      { icon: "🪢", hint: "r _ p _", ans: "rope" },
+      { icon: "👃", hint: "n _ s _", ans: "nose" }
+    ];
+    const p8Opts = [
+      "a. She likes to swim in the cool pool.",
+      "b. He likes to read books indoors.",
+      "c. She likes to make honey toast.",
+      "d. He likes to feed the white swans."
+    ];
+    const p8 = [
+      { id: "eb8_0", q: "1. Rosa visits Uncle Jake on a hot day.", ans: "a. She likes to swim in the cool pool." },
+      { id: "eb8_1", q: "2. Tom stays home on a rainy afternoon.", ans: "b. He likes to read books indoors." },
+      { id: "eb8_2", q: "3. Lily buys a jar of sweet honey.", ans: "c. She likes to make honey toast." },
+      { id: "eb8_3", q: "4. Ben brings bread to the lake.", ans: "d. He likes to feed the white swans." }
+    ];
+    const p10 = [
+      { id: "eb10_0", q: "1. Two children are playing in the sunny park.", ans: "Yes" },
+      { id: "eb10_1", q: "2. There is a white swan swimming in the pond.", ans: "Yes" },
+      { id: "eb10_2", q: "3. It is snowing outside.", ans: "No" },
+      { id: "eb10_3", q: "4. A girl is riding a green bicycle.", ans: "Yes" },
+      { id: "eb10_4", q: "5. The children look sad.", ans: "No" },
+      { id: "eb10_5", q: "6. There are trees and grass in the park.", ans: "Yes" }
+    ];
+
+    container.innerHTML = `
+      <div class="paper-b-note" style="background:#eef2ff;border-color:#a5b4fc;color:#312e81;">
+        📖 <strong>Đề thi thử English B (10 phần mới)</strong> — Giữ đúng 100% cấu trúc 10 phần của đề gốc và khớp file <em>Mock-Test-1-English-2.pdf</em>!
+      </div>
+      <div class="ws-section"><h3>Part 1. Look and label the pictures.</h3>
+        <div class="ws-grid">${p1.map((x, i) => `<div class="ws-card ws-row-choice"><div class="ws-q-text" style="font-size:1.8rem;">${i + 1}. ${x.icon}</div>${choicePillsHtml(x.id, p1Bank, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 2. Write the letters in the right order to make a word.</h3>
+        <div class="ws-grid">${p2.map((x) => `<div class="ws-card ws-inline" style="justify-content:space-between;flex-wrap:wrap;"><strong style="letter-spacing:2px;">${x.letters}</strong><input class="ipad-text-input" style="width:140px;" type="text" data-expected-text="${x.ans}" placeholder="Nhập từ đúng..." autocomplete="off" autocapitalize="off" /></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 3. Choose the word that completes each sentence.</h3>
+        <div class="ws-list">${p3.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, p3Bank, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 4. Look at the picture. Circle the correct word.</h3>
+        <div class="ws-grid">${p4.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text" style="font-size:1.5rem;">${x.icon} <span style="font-size:0.95rem;">${x.q}</span></div>${choicePillsHtml(x.id, x.opts, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 5. Complete the word (magic-e: kite, bone, rope, nose).</h3>
+        <div class="ws-grid">${p5.map((x, i) => `<div class="ws-card ws-inline" style="justify-content:space-between;flex-wrap:wrap;"><span style="font-size:1.5rem;">${i + 1}. ${x.icon} <strong style="font-size:1.1rem;letter-spacing:2px;">${x.hint}</strong></span><input class="ipad-text-input" style="width:120px;" type="text" data-expected-text="${x.ans}" placeholder="Nhập từ..." autocomplete="off" autocapitalize="off" /></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 6. Read the story and answer.</h3>
+        <div class="ws-hint">"Spring comes! The ugly duckling sees three white swans on the lake. He looks in the water and sees a beautiful swan. He is not ugly anymore. Now he has many friends and feels very happy."</div>
+        <div class="ws-list">
+          <div class="ws-card ws-row-choice"><div class="ws-q-text">1. When does the duckling see the white swans?</div>${choicePillsHtml("eb6_0", ["a. In winter", "b. In spring", "c. At night"], "b. In spring")}<div class="ws-feedback-line hidden"></div></div>
+          <div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>2. He looks in the water and sees a</span><input class="ipad-text-input" style="width:160px;" type="text" data-expected-text="beautiful swan" placeholder="2 từ..." autocomplete="off" autocapitalize="off" /><span>.</span></div>
+          <div class="ws-card ws-row-choice"><div class="ws-q-text">3. How does he feel now?</div>${choicePillsHtml("eb6_2", ["a. angry", "b. tired", "c. happy"], "c. happy")}<div class="ws-feedback-line hidden"></div></div>
+        </div>
+      </div>
+      <div class="ws-section"><h3>Part 7. Read and choose the Problem &amp; Solution.</h3>
+        <div class="ws-hint"><strong>Dad:</strong> It is raining hard outside. We cannot play soccer in the yard.<br/><strong>Ben:</strong> Oh no! I am bored at home.<br/><strong>Mom:</strong> Let's bake warm cookies and play board games together!</div>
+        <div class="ws-list">
+          <div class="ws-card ws-row-choice"><div class="ws-q-text">1. What is the weather like outside?</div>${choicePillsHtml("eb7_0", ["a. It is sunny.", "b. It is raining hard."], "b. It is raining hard.")}<div class="ws-feedback-line hidden"></div></div>
+          <div class="ws-card ws-row-choice"><div class="ws-q-text">2. Problem: They cannot play soccer outside. What is Mom's solution?</div>${choicePillsHtml("eb7_1", ["a. Bake cookies and play board games indoors.", "b. Run outside in the rain."], "a. Bake cookies and play board games indoors.")}<div class="ws-feedback-line hidden"></div></div>
+        </div>
+      </div>
+      <div class="ws-section"><h3>Part 8. Match What They Do ↔ Why They Like It.</h3>
+        <div class="ws-list">${p8.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, p8Opts, x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+      <div class="ws-section"><h3>Part 9. Read the short story and fill in the blanks.</h3>
+        <div class="ws-hint">"Every morning, Joe wakes up early on the farm. He goes to the barn and feeds his hens. He puts the warm eggs in a basket and brings them to Mom."</div>
+        <div class="ws-list">
+          <div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>1. Who wakes up early?</span><input class="ipad-text-input" style="width:110px;" type="text" data-expected-text="joe" placeholder="Tên..." autocomplete="off" autocapitalize="off" /><span>wakes up early.</span></div>
+          <div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>2. What does he put in a basket? He puts the warm</span><input class="ipad-text-input" style="width:110px;" type="text" data-expected-text="eggs" placeholder="Từ..." autocomplete="off" autocapitalize="off" /><span>in a basket.</span></div>
+          <div class="ws-card ws-inline" style="flex-wrap:wrap;"><span>3. Who does he bring them to? He brings them to</span><input class="ipad-text-input" style="width:110px;" type="text" data-expected-text="mom" placeholder="Từ..." autocomplete="off" autocapitalize="off" /><span>.</span></div>
+        </div>
+      </div>
+      <div class="ws-section"><h3>Part 10. Look at the park scene (☀️ 🌳 🚲👧 🦢🌊 😊) and choose Yes or No.</h3>
+        <div class="ws-list">${p10.map((x) => `<div class="ws-card ws-row-choice"><div class="ws-q-text">${x.q}</div>${choicePillsHtml(x.id, ["Yes", "No"], x.ans)}<div class="ws-feedback-line hidden"></div></div>`).join("")}</div>
+      </div>
+    `;
+    bindChoicePills(container);
+  }
+
   // ==================== PAPER B: MATH (15 BÀI GIỐNG HỆT PDF) ====================
   function renderMathPaperB(container) {
     const p1 = [
@@ -4205,6 +4696,8 @@
       renderListeningPaperA(container);
     } else if (practiceState.activeSheet === "grammarA") {
       renderGrammarPaperA(container);
+    } else if (practiceState.activeSheet === "englishA") {
+      renderEnglishPaperA(container);
     } else if (practiceState.activeSheet === "mathB") {
       renderMathPaperB(container);
     } else if (practiceState.activeSheet === "scienceB") {
@@ -4215,6 +4708,8 @@
       renderListeningPaperB(container);
     } else if (practiceState.activeSheet === "grammarB") {
       renderGrammarPaperB(container);
+    } else if (practiceState.activeSheet === "englishB") {
+      renderEnglishPaperB(container);
     } else if (practiceState.activeSheet === "speakingB") {
       renderSpeakingPaperB(container);
     } else if (practiceState.activeSheet === "chineseB") {

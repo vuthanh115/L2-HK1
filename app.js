@@ -54,6 +54,7 @@
       listening: "Listening",
       speaking: "Speaking",
       grammar: "Grammar",
+      english: "English",
       chinese: "Chinese"
     };
     return map[subj] || subj;
@@ -82,6 +83,7 @@
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialA">🏙️ Đề gốc Social (6 phần)</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningA">🎧 Đề gốc Listening (Audio gốc)</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="grammarA">✏️ Đề gốc Grammar (8 phần)</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="englishA">📖 Đề gốc English (10 phần)</button>
     `;
 
     const ipadQuickButtons = `
@@ -90,6 +92,7 @@
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="socialB">🏙️ Làm Social B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="listeningB">🎧 Làm Listening B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="grammarB">✏️ Làm Grammar B trên iPad</button>
+      <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="englishB">📖 Làm English B trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="speakingB">🗣️ Luyện Speaking English trên iPad</button>
       <button type="button" class="pdf-link pdf-link-ipad" data-open-sheet="chineseB">🐼 Làm Chinese (Speak &amp; Write)</button>
     `;
@@ -244,6 +247,7 @@
     renderAnswerSections("socialContent", APP_DATA.social);
     renderAnswerSections("listeningContent", APP_DATA.listening);
     renderAnswerSections("grammarContent", APP_DATA.grammar);
+    renderAnswerSections("englishContent", APP_DATA.english);
     renderAnswerSections("speakingContent", APP_DATA.speaking);
     renderAnswerSections("chineseContent", APP_DATA.chinese);
   }

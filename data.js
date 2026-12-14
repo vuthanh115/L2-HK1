@@ -33,6 +33,12 @@ const APP_DATA = {
       color: "grammar"
     },
     {
+      id: "english",
+      title: "Đề English",
+      file: "Review for Final Test 1 - English 2.pdf",
+      color: "english"
+    },
+    {
       id: "review-all",
       title: "Đề cương HK1 (Tổng)",
       file: "REVIEW FOR FINAL TERM 1 STARTERS 2.pdf",
@@ -46,6 +52,7 @@ const APP_DATA = {
     { title: "Đề thi thử Social (Mới)", file: "mock-tests/Mock-Test-1-Social-Studies-2.pdf" },
     { title: "Đề thi thử Listening (Mới)", file: "mock-tests/Mock-Test-1-Listening-2.pdf" },
     { title: "Đề thi thử Grammar (Mới)", file: "mock-tests/Mock-Test-1-Grammar-2.pdf" },
+    { title: "Đề thi thử English (Mới)", file: "mock-tests/Mock-Test-1-English-2.pdf" },
     { title: "Đề thi thử Chinese (Mới)", file: "mock-tests/Mock-Test-1-Chinese-2.pdf" },
     { title: "Vở Tập Đọc & Viết Chinese (4 trang)", file: "mock-tests/Chinese-Speak-and-Write-Workbook.pdf" },
     { title: "Đáp án Đề thi thử (Phụ huynh)", file: "mock-tests/Mock-Test-1-Answer-Key.pdf" }
@@ -713,6 +720,120 @@ const APP_DATA = {
         { q: "2. I ___ a picture. (not take)", a: "am not taking (hoặc 'm not taking)", trap: true, explain: "take bỏ e rồi thêm -ing → taking." },
         { q: "3. My mother ___ apples. (chop)", a: "is chopping", trap: true, explain: "chop gấp đôi chữ p → chopping." },
         { q: "4. The students ___. (not listen)", a: "are not listening (hoặc aren't listening)" }
+      ]
+    }
+  ],
+
+  english: [
+    {
+      title: "Part 1: Look and label the pictures (6 hình từ trái sang phải, trên xuống dưới)",
+      tip: "Word bank: swan, cry, idea, pool, horse, people.",
+      items: [
+        { q: "Hàng 1 - Trái: Bé gái đang khóc", a: "cry" },
+        { q: "Hàng 1 - Giữa: Con ngựa", a: "horse" },
+        { q: "Hàng 1 - Phải: Ý tưởng (bóng đèn sáng)", a: "idea" },
+        { q: "Hàng 2 - Trái: Hồ bơi", a: "pool" },
+        { q: "Hàng 2 - Giữa: Nhóm người", a: "people" },
+        { q: "Hàng 2 - Phải: Thiên nga", a: "swan" }
+      ]
+    },
+    {
+      title: "Part 2: Unscramble — Sắp xếp chữ cái thành từ đúng (6 câu)",
+      tip: "Nhắc bé gạch từng chữ cái đã dùng để không bị thiếu chữ (nhất là từ dài 'beehive').",
+      items: [
+        { q: "1. p l c a e", a: "place" },
+        { q: "2. s m o e", a: "some" },
+        { q: "3. h v i e b e e", a: "beehive" },
+        { q: "4. e h r", a: "her" },
+        { q: "5. c l o d", a: "cold" },
+        { q: "6. y t s a", a: "stay" }
+      ]
+    },
+    {
+      title: "Part 3: Điền từ vào câu (keep, away, heat, left, who, cool, things, roost)",
+      tip: "Đọc hiểu ngữ cảnh: ran away (chạy mất), one class left (còn lại 1 tiết), heat (cái nóng), cool (mát mẻ), roost (đậu nghỉ).",
+      items: [
+        { q: "1. My dog ran ___. I am sad.", a: "away" },
+        { q: "2. We have one class ___ today.", a: "left" },
+        { q: "3. This ___ makes me hot and tired.", a: "heat" },
+        { q: "4. It is ___ at the park under the trees.", a: "cool" },
+        { q: "5. I will give my sister the red balloon. I will ___ the blue balloon.", a: "keep" },
+        { q: "6. ___ wants to see a honey bee?", a: "Who" },
+        { q: "7. We can do a lot of ___ at home.", a: "things" },
+        { q: "8. A bird must ___.", a: "roost" }
+      ]
+    },
+    {
+      title: "Part 4: Circle the correct word — Chọn chính tả đúng theo tranh (4 câu)",
+      tip: "Phân biệt nguyên âm ngắn u/o/a và âm đôi ch.",
+      items: [
+        { q: "1. Tấm thảm (rug / rog)", a: "rug" },
+        { q: "2. Bữa trưa (lanch / lunch)", a: "lunch" },
+        { q: "3. Xe tải (truck / track)", a: "truck" },
+        { q: "4. Cái ghế (chair / chore)", a: "chair" }
+      ]
+    },
+    {
+      title: "Part 5: Complete the word — Điền nguyên âm dài magic-e (4 câu)",
+      tip: "Cả 4 từ đều tận cùng bằng chữ 'e' câm (a_e hoặc o_e): cake, plate, note, rose!",
+      items: [
+        { q: "1. Bánh sinh nhật: c _ k _", a: "cake (a, e)" },
+        { q: "2. Cái đĩa: p l _ t _", a: "plate (a, e)" },
+        { q: "3. Nốt nhạc: n _ t _", a: "note (o, e)" },
+        { q: "4. Hoa hồng: r _ s _", a: "rose (o, e)" }
+      ]
+    },
+    {
+      title: "Part 6: Read the story (The Ugly Duckling) & answer (3 câu)",
+      tip: "Tìm đúng câu trong đoạn văn: 'The new swan is the most beautiful of all.'",
+      items: [
+        { q: "1. What is the duckling now?", a: "c. a swan" },
+        { q: "2. 'The new swan is the ___ of all.'", a: "most beautiful" },
+        { q: "3. How does he feel at the end of the story?", a: "d. glad", explain: "At last he belongs → glad (vui mừng)." }
+      ]
+    },
+    {
+      title: "Part 7: Read (Fun on a Hot Day) — Trắc nghiệm & Problem/Solution (5 câu)",
+      tip: "Chú ý bảng Problem (Vấn đề) → Solution (Cách giải quyết).",
+      items: [
+        { q: "1. What will it be like outside?", a: "b. It will be very hot." },
+        { q: "2. Where does Mom want to stay?", a: "b. Mom wants to stay indoors." },
+        { q: "3. What does Rosa want to do?", a: "b. Rosa wants to get out of the house." },
+        { q: "Problem 1: It is too hot to go outside.", a: "a. Stay indoors and find things to do at home." },
+        { q: "Problem 2: Rosa and Joe do not want to stay home.", a: "b. They go to Uncle Jake's place and swim in the pool." }
+      ]
+    },
+    {
+      title: "Part 8: Match — Nối What They Like với Why They Like It (4 câu)",
+      tip: "Joe → hens/eggs; Kate → beehives/honey; Jane → cow/milk; Jan → horse Rose/ride Rose.",
+      items: [
+        { q: "1. Joe likes to get up in the morning.", a: "c. He likes to gather eggs from his hens." },
+        { q: "2. Kate likes to check on her beehives.", a: "d. She likes to eat honey." },
+        { q: "3. Jane likes to milk her cow, Bell.", a: "a. She likes to drink milk." },
+        { q: "4. Jan likes her horse, Rose.", a: "b. She likes to ride Rose." }
+      ]
+    },
+    {
+      title: "Part 9: Read these stories & answer (5 câu)",
+      tip: "Lấy từ chính xác ngay trong 2 đoạn văn ngắn phía trên.",
+      items: [
+        { q: "Story 1 - Q1: ___ woke up.", a: "Kate" },
+        { q: "Story 1 - Q2: She checked the ___ in the beehive.", a: "bees" },
+        { q: "Story 1 - Q3: She will take it ___ to ___.", a: "home / eat" },
+        { q: "Story 2 - Q1: He is a ___.", a: "swan" },
+        { q: "Story 2 - Q2: He is the ___.", a: "most beautiful of all" }
+      ]
+    },
+    {
+      title: "Part 10: Look at the picture. Write Yes or No (6 câu)",
+      tip: "⚠️ Nhìn kỹ chi tiết tranh: 2 bạn trai vui vẻ, ăn trứng + bánh mì, uống nước cam (không phải sữa), ngoài cửa sổ là thành phố + trời nắng!",
+      items: [
+        { q: "1. There are two boys in the picture.", a: "Yes" },
+        { q: "2. They are happy.", a: "Yes" },
+        { q: "3. The children are drinking milk.", a: "No", trap: true, explain: "Trong ly là nước cam màu vàng/cam, không phải sữa." },
+        { q: "4. They are in the country.", a: "No", trap: true, explain: "Ngoài cửa sổ là các tòa nhà cao tầng thành phố (city)." },
+        { q: "5. They are eating eggs.", a: "Yes" },
+        { q: "6. It is a rainy day.", a: "No", explain: "Ngoài cửa sổ có ông mặt trời đang chiếu sáng." }
       ]
     }
   ],

@@ -541,6 +541,7 @@ body {
 .subj-listening { background: var(--listening-bg); color: var(--listening); }
 .subj-chinese { background: #ffe4e6; color: #be123c; }
 .subj-grammar { background: #ccfbf1; color: #0f766e; }
+.subj-english { background: #e0e7ff; color: #3730a3; }
 .subj-speaking { background: #ccfbf1; color: #0f766e; }
 
 .status-btns {
@@ -708,6 +709,7 @@ body {
 .banner-listening { background: var(--listening-bg); border-color: #ddd6fe; color: #4c1d95; }
 .banner-chinese { background: #fff1f2; border-color: #fda4af; color: #881337; }
 .banner-grammar { background: #f0fdfa; border-color: #5eead4; color: #115e59; }
+.banner-english { background: #eef2ff; border-color: #a5b4fc; color: #312e81; }
 .banner-speaking { background: #f0fdfa; border-color: #5eead4; color: #115e59; }
 
 /* Answer Sections */
