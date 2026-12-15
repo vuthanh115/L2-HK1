@@ -4753,14 +4753,19 @@
       }
     });
 
-    // 1b. Text inputs (Listening B Part 3)
+    // 1b. Text inputs (Listening, Grammar, English) — normalize iPad smart apostrophes & extra spaces
+    const normalizeAnswer = (str) =>
+      String(str)
+        .replace(/[\u2018\u2019\u02BC`]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
     container.querySelectorAll(".ipad-text-input").forEach((input) => {
       total++;
-      const accepted = String(input.dataset.expectedText)
-        .toLowerCase()
-        .split("|")
-        .map((s) => s.trim());
-      const val = String(input.value).trim().toLowerCase();
+      const rawAccepted = String(input.dataset.expectedText).split("|").map((s) => s.trim());
+      const accepted = rawAccepted.map(normalizeAnswer);
+      const val = normalizeAnswer(input.value);
       const nextEl = input.nextElementSibling;
       if (nextEl && nextEl.classList.contains("inline-correction")) nextEl.remove();
 
@@ -4772,7 +4777,7 @@
         input.classList.add("input-wrong");
         const corr = document.createElement("span");
         corr.className = "inline-correction";
-        corr.textContent = `→ ${accepted[0]}`;
+        corr.textContent = `→ ${rawAccepted[0]}`;
         input.insertAdjacentElement("afterend", corr);
       }
     });
